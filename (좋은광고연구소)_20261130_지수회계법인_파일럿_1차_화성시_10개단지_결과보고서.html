@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>지수회계법인_파일럿_1차_화성시_10개단지 결과보고서</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F9FAFB;--surface:#FFFFFF;--surface-alt:#F3F4F6;
+  --border:#E5E7EB;--border-light:#F3F4F6;
+  --text:#0D1B3E;--text-secondary:#6B7280;--text-muted:#6B7280;
+  --accent:#2D5DA1;--accent-light:#DBEAFE;--accent-lighter:#DBEAFE;
+  --positive:#0EA47A;--positive-light:#D4EDDA;--positive-bg:#D4EDDA;
+  --negative:#DC3545;--negative-light:#F8D7DA;--negative-bg:#F8D7DA;
+  --warning:#E6940A;--warning-light:#FFF3CD;--warning-bg:#FFF3CD;
+  --orange:#E6940A;--orange-light:#FFF3CD;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.07);
+  --r:14px;
+}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:#E5E7EB;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding:24px 16px}
+.report-page{max-width:1280px;margin:0 auto;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.06)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease both}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.skeleton{background:linear-gradient(90deg,var(--surface-alt) 25%,#E5E7EB 50%,var(--surface-alt) 75%);background-size:200% 100%;animation:pulse 1.5s ease-in-out infinite;border-radius:8px;height:20px}
+.report-header{background:linear-gradient(135deg,#1A1D27 0%,#374151 100%);color:#fff;padding:40px 0;position:relative;overflow:hidden}
+.report-header::before{content:"";position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.03),transparent 70%);pointer-events:none}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 24px;position:relative}
+.header-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.header-title{font-size:2rem;font-weight:900;letter-spacing:-0.04em;line-height:1.2}
+.header-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-top:6px;font-weight:500}
+.header-meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.meta-chip{background:rgba(255,255,255,0.08);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:6px}
+.meta-chip svg{width:14px;height:14px;opacity:0.5}
+.header-logo{position:absolute;top:20px;right:24px}
+.logo-mark{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px}
+.logo-text{font-size:13px;font-weight:900;color:rgba(255,255,255,0.7);letter-spacing:-0.03em}
+.live-indicator{display:inline-flex;align-items:center;gap:6px;background:rgba(5,150,105,0.15);border:1px solid rgba(5,150,105,0.2);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;color:#0EA47A}
+.live-dot{width:6px;height:6px;background:#0EA47A;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px;position:relative;z-index:1}
+.kpi-card{background:var(--surface);border-radius:var(--r);padding:24px 20px;box-shadow:var(--shadow-md);border:1px solid var(--border-light);text-align:center}
+.kpi-value{font-size:2.4rem;font-weight:900;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi-label{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:10px;text-transform:uppercase;letter-spacing:0.04em}
+.kpi-sub{font-size:12px;font-weight:600;margin-top:8px}
+.kpi-card .kpi-value{color:#0D1B3E}
+.kpi-card .kpi-sub{color:#2D5DA1}
+.kpi-card.progress{border-top:3px solid #0EA47A}
+.kpi-card.progress .kpi-value{color:#0EA47A;font-size:2.2rem}
+.kpi-card.progress .kpi-sub{color:#0EA47A}
+.progress-section{margin-top:32px}
+.progress-bar-wrap{background:var(--surface);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--border-light)}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.progress-title{font-size:13px;font-weight:700;color:var(--text-secondary)}
+.progress-pct{font-size:22px;font-weight:900;color:var(--positive)}
+.progress-track{height:14px;background:var(--surface-alt);border-radius:7px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--positive));border-radius:7px;transition:width 0.8s ease}
+.progress-detail{display:flex;gap:24px;margin-top:12px;font-size:12px;color:var(--text-muted);font-weight:600}
+.progress-detail span{display:flex;align-items:center;gap:4px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-done{background:var(--positive)}.dot-remain{background:var(--border)}
+.section{margin-top:36px}
+.section-title{font-size:13px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--border)}
+.region-group{margin-bottom:24px}
+.region-label{font-size:16px;font-weight:800;color:var(--text);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border-light);display:flex;align-items:center;gap:8px}
+.region-count{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-lighter);padding:2px 8px;border-radius:10px}
+.summary-table-wrap{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);overflow:hidden}
+.summary-table{width:100%;border-collapse:collapse}
+.summary-table thead th{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;padding:10px 14px;text-align:left;background:var(--surface-alt);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:5;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+.summary-table thead th:nth-child(n+4){text-align:center}
+.summary-table tbody td{font-size:14px;padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary);vertical-align:middle}
+.summary-table tbody td:first-child{font-weight:700;color:var(--text);text-align:center}
+.summary-table tbody td:nth-child(n+4){text-align:center}
+.summary-table tbody tr:last-child td{border-bottom:none}
+.summary-table tbody tr:hover td{background:var(--accent-lighter)}
+.summary-table tfoot td{font-size:14px;font-weight:800;padding:10px 14px;background:var(--surface-alt);color:var(--text);border-top:1px solid var(--border)}
+.summary-table tfoot td:nth-child(n+4){text-align:center}
+.region-tag{font-size:12px;font-weight:600;color:var(--text-muted)}
+.summary-note{font-size:12px;color:var(--text-muted);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-text{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
+.school-card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);overflow:hidden;margin-bottom:16px;transition:all 0.3s ease}
+.school-card.card-done{opacity:1}
+.school-card.card-pending{opacity:0.7}
+.school-card.card-pending .school-card-header{border-bottom:none}
+.school-card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background 0.15s;gap:12px;user-select:none}
+.school-card-header:hover{background:var(--surface-alt)}
+.card-body{overflow:hidden;transition:max-height 0.35s ease,opacity 0.25s ease}
+.card-body.collapsed{max-height:0!important;opacity:0;padding:0}
+.card-toggle{width:20px;height:20px;flex-shrink:0;transition:transform 0.25s ease;color:var(--text-muted)}
+.card-toggle.open{transform:rotate(180deg)}
+.header-qty{display:flex;align-items:center;gap:12px;margin-left:auto;margin-right:12px;flex-shrink:0}
+.school-info{display:flex;align-items:center;gap:12px}
+.school-num{width:28px;height:28px;background:var(--accent);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.school-name{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.school-addr{font-size:12px;color:var(--text-muted);margin-top:1px}
+.school-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.status-done{background:var(--positive-bg);color:var(--positive)}
+.status-pending{background:var(--surface-alt);color:var(--text-muted)}
+.qty-header{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--border-light);background:var(--surface-alt)}
+.qty-item{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.qty-item .qty-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+.qty-poster{color:#1E3F75}.qty-banner{color:var(--orange)}
+.attach-info{padding:12px 20px;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid var(--border-light)}
+.attach-info-item{display:flex;align-items:center;gap:6px}
+.attach-info-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+.attach-info-value{font-weight:700;color:var(--text)}
+.photo-section{padding:0 20px 16px}
+.photo-label{font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.photo-thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--surface-alt);position:relative;cursor:pointer;border:1px solid var(--border-light)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.2s}
+.photo-thumb:hover img{transform:scale(1.05)}
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;flex-direction:column;gap:4px}
+.photo-placeholder svg{width:24px;height:24px;opacity:0.3}
+.drive-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;padding:4px 10px;border-radius:8px;transition:background 0.15s}
+.drive-link:hover{background:var(--accent-lighter)}
+.drive-link svg{width:14px;height:14px}
+.loading-wrap{text-align:center;padding:80px 20px}
+.loading-spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--text-muted);font-weight:600}
+.error-wrap{text-align:center;padding:80px 20px;color:var(--negative)}
+.refresh-btn{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit}
+.report-footer{margin-top:48px;padding:28px 0;border-top:1px solid var(--border);text-align:left}
+.footer-inner{display:flex;align-items:center;gap:16px}
+.footer-logo{font-size:13px;font-weight:800;color:var(--text-muted);letter-spacing:-0.01em;flex-shrink:0}
+.footer-info{font-size:12px;color:var(--text-muted)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.lightbox-close{position:fixed;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@media(max-width:768px){
+  body{padding:0}
+  .report-page{border-radius:0;box-shadow:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+  .kpi-value{font-size:1.5rem}
+  .header-title{font-size:1.5rem}
+  .container{padding:0 16px}
+  .report-header{padding:28px 0}
+  .header-logo{position:static;margin-bottom:14px}
+  .school-card-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .photo-thumb{min-height:120px}
+  .attach-info{flex-direction:column;gap:6px}
+}
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .kpi-card{padding:18px 14px}
+  .kpi-value{font-size:1.3rem}
+  .header-title{font-size:1.3rem}
+  .progress-detail{flex-direction:column;gap:6px}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff!important;color:#1A1D27!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0!important}
+  .report-page{box-shadow:none!important;border-radius:0!important;max-width:none!important;background:#FFFFFF!important}
+  .map-wrap{display:none!important}
+  .kpi-card,.progress-bar-wrap,.summary-table-wrap,.school-card{background:#F9FAFB!important;border:1px solid #E5E7EB!important;box-shadow:none!important}
+  .summary-table thead th,.summary-table tfoot td{background:#F3F4F6!important}
+  .school-card-header{background:transparent!important}
+  .report-header,.kpi-grid,.progress-section{break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{break-before:page;page-break-before:always}
+  .section:first-of-type{break-before:auto;page-break-before:auto}
+  .school-card{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin-bottom:8mm}
+  .photo-thumb{break-inside:avoid;page-break-inside:avoid;aspect-ratio:4/3;width:100%;height:auto;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+  .photo-grid .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;max-height:none}
+  .photo-grid{grid-template-columns:repeat(4,1fr);gap:3mm}
+  .header-sub{display:none!important}
+  #metaSchools{display:none!important}
+  .school-card-header{flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px}
+  .school-info{flex:1 1 auto;min-width:0}
+  .header-qty,.school-status,.card-toggle{flex-shrink:0}
+  .lightbox,.live-indicator,.refresh-btn,.no-print,button.no-print{display:none!important}
+  .kpi-card,.progress-bar-wrap,.summary-table-wrap,.school-card{box-shadow:none}
+  .kpi-card,.progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card-body.collapsed{max-height:none!important;opacity:1}
+  a[href]::after{content:none!important}
+}
+a:hover,.summary-table a:hover{text-decoration:underline}
+.drive-link:hover{text-decoration:underline;background:var(--accent-lighter)}
+.kpi-label,.kpi-sub,.progress-detail,.summary-note,.region-tag,.school-addr,.school-status,.qty-item .qty-label,.attach-info-label,.photo-label,.drive-link,.footer-info{font-size:13px}
+a[target="_blank"]::after{content:" \2197";color:var(--text-muted);font-size:.9em}
+</style>
+</head>
+<body>
+<script>(function(){try{
+  var BUILD_TS=1796009637787;
+  // v3.9.10: 무한 새로고침 방지 — 세션당 1회만 체크, 플래그를 "체크 시작 시점"에 바로 세팅.
+  if(sessionStorage.getItem("__verChecked"))return;
+  sessionStorage.setItem("__verChecked","1");
+  fetch(location.pathname+"?_="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
+    var lm=r.headers.get("last-modified");
+    if(!lm)return;
+    var srvTs=new Date(lm).getTime();
+    if(srvTs>BUILD_TS+30000){location.replace(location.pathname+"?v="+srvTs);}
+  }).catch(function(){});
+}catch(e){}})();</script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<div class="report-page">
+<div class="report-header">
+  <div class="header-inner">
+    <div class="header-label">Campaign Report</div>
+    <div class="header-title">지수회계법인_파일럿_1차_화성시_10개단지 결과보고서</div>
+    <div class="header-sub">좋은광고연구소 광고 게첨 실시간 현황</div>
+    <div class="header-meta">
+      <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>마감 : 11월 10일 화요일</div>
+      <div class="meta-chip" id="metaSchools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>로딩 중...</div>
+      <div class="live-indicator"><span class="live-dot"></span>실시간</div>
+      <div class="meta-chip" id="metaManager" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="managerName"></span></div>
+      <div class="meta-chip" id="metaUpdated" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="updatedText"></span></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+<div id="printBanner" class="no-print" style="display:none;background:#DBEAFE;border:1px solid #4A8ED6;border-radius:12px;padding:16px 20px;margin:28px 0 16px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"></div>
+<div id="reportContent">
+  <div class="loading-wrap"><div class="loading-spinner"></div><div class="loading-text">데이터를 불러오는 중...</div></div>
+</div>
+<div class="report-footer" style="text-align:left;padding:32px 16px 40px">
+  <div class="footer-inner">
+    <div><img src="https://lh3.googleusercontent.com/d/1bRxTWK1OzoQl4CiX5Wri_dT-swSHxLuU" alt="좋은광고연구소" style="height:19px;object-fit:contain"></div>
+    <div class="footer-info">주식회사 좋은광고연구소 ㅣ goodadlab@goodadlab.co.kr ㅣ 1522-3235</div>
+  </div>
+</div>
+</div>
+</div>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=gcvbnnigi1"></script>
+<script>
+window.__INITIAL_REPORT_DATA__ = {"status":"ok","updatedAt":"2026년 11월 30일 12시 33분","campDriveUrl":"https://drive.google.com/drive/folders/1HtEthQYEnIDtWpQldkjPf1Yxw6L69u4E","manager":"박시현ㅣ 010-5905-3274 ㅣ sh.park@goodadlab.co.kr","stats":{"totalSchools":13,"totalPoster":657,"totalBanner":0,"donePoster":622,"doneBanner":0,"doneSchools":12,"remainSchools":1,"pct":92,"regionText":"경기 13"},"schools":[{"name":"힐스테이트 동탄","addr":"경기도 화성시 동탄구 목동 491","addrClean":"경기도 화성시 동탄구 목동 491","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":75,"bQty":0,"postDate":"2026년 11월 17일 11시 28분","note":"힐스테이트 동탄(75장/110000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1Ln-E5bFvpNWryHE5-eZq-BCv2nuq_d4Q=w1200","https://lh3.googleusercontent.com/d/183ur_s0wii6SSxOLB85HGeq3oio8LiMx=w1200","https://lh3.googleusercontent.com/d/1k8eMhkKvMcV1ZnvZJ_SR8IxEHBhs2Xl6=w1200","https://lh3.googleusercontent.com/d/150Js2zePqKV5qqhJch0QWmEhGauQPGub=w1200","https://lh3.googleusercontent.com/d/17EdWRv4A1WEmaTTQhk4t8Q_tIyFWlp4R=w1200","https://lh3.googleusercontent.com/d/1GJxwQt7TwJdCGMuuRhqzdnKfvuJ-UbLb=w1200","https://lh3.googleusercontent.com/d/1UgifmnGbM3ORSF-7B-QGIil76-OIZ0rS=w1200","https://lh3.googleusercontent.com/d/1HoEJVd8cNntnsP7B15AyMhCsAsEmREsL=w1200","https://lh3.googleusercontent.com/d/10jOkrMdEvVXTIySvt44t6c0D_GRwvyp1=w1200","https://lh3.googleusercontent.com/d/1LGvHwVVC-Jy43xDvr9Z7GlFakdtCxM5W=w1200","https://lh3.googleusercontent.com/d/1jfnQkBqN-pp-C2lrsQxzM1q73dHHnDOH=w1200","https://lh3.googleusercontent.com/d/1qFzGcfyx_Iv-E2sKVclcE_s1hqA_B2ac=w1200","https://lh3.googleusercontent.com/d/1jmDFjncnxf_9rmsPKlDsWBX5AVKMALWj=w1200","https://lh3.googleusercontent.com/d/1zxzpGgPLAOxY_m-cxUDAS0xsWC87PJ-P=w1200","https://lh3.googleusercontent.com/d/1o9DRbyOwlHSd8QlLnAveV13A6LhjP0Z-=w1200","https://lh3.googleusercontent.com/d/1MX5AIVlhsRfDG_ApRfiaTOoDaVgN1YkV=w1200","https://lh3.googleusercontent.com/d/1W4T4tcb1kKqNLZOHgd3RNgOPA6RFZ3gd=w1200","https://lh3.googleusercontent.com/d/1Fr96IkU9oDKkaExt6xWobiwUJx0rWUSx=w1200","https://lh3.googleusercontent.com/d/1GqwdVZvwmm2BK4RI7WfC2SPTWZt_DV-N=w1200","https://lh3.googleusercontent.com/d/1YqRbIKcOLr2u_z84qMBw_DTgxenC80jV=w1200","https://lh3.googleusercontent.com/d/1RxeY30X3S8gp1QcITJY0LeAjRhUWRI3d=w1200","https://lh3.googleusercontent.com/d/1HzRfZLu6k66TaF1aWj8PcMzsaI6lh6a7=w1200","https://lh3.googleusercontent.com/d/1-qnHKJO0YWwacvS1E7CfJM2nZzrJ_hJk=w1200","https://lh3.googleusercontent.com/d/1n-5x-Cy4y4_U-2EAr1YiqpQmfP4n-C-1=w1200","https://lh3.googleusercontent.com/d/1PBI3iswp-KiGIz5mPVPqbHpZjhzXafF0=w1200","https://lh3.googleusercontent.com/d/1z1dz6-C7UNuejLwfkK9-uLWizoXump8t=w1200","https://lh3.googleusercontent.com/d/1W21uDzghGIkqNX_vyeC8_6TMVEQVxTX0=w1200","https://lh3.googleusercontent.com/d/1hh-WOXBmuwCsmPz9qhU7x2cKXciRFK99=w1200","https://lh3.googleusercontent.com/d/1w5Zx8aR6argL71AwolztKukj_uzZaTHN=w1200","https://lh3.googleusercontent.com/d/1DxMQVCXDRGo-uLyt_RrU3DtpodaO_iO5=w1200","https://lh3.googleusercontent.com/d/1_TrklIUWp0gS2MvX0fxZGGz0HMJ8YT9Q=w1200","https://lh3.googleusercontent.com/d/1Faqgr3fB6ULqqSQvFvX-6o1GYNnBBhFj=w1200","https://lh3.googleusercontent.com/d/1Hgifwlo9-t5NQGb-d3NKGIb-1HXqAJQc=w1200","https://lh3.googleusercontent.com/d/1rm7WGElmbyifdFsh65eZQS3e1F2Sol2a=w1200","https://lh3.googleusercontent.com/d/1KTaTHjsEhzvR4QLS6QEaKD3RddfFlf3i=w1200","https://lh3.googleusercontent.com/d/1g9tC2NnkTCSxFuOcL3DZvuky_Kl_lYYD=w1200","https://lh3.googleusercontent.com/d/1yIhxe7jPiA7a_2t1Y9wBTfLAYM8-e66-=w1200","https://lh3.googleusercontent.com/d/13NgfFY1iuQTsa-VQkJFK47bIDmTDhxBC=w1200","https://lh3.googleusercontent.com/d/1pJLdtx6uhSTgalHwdXIC7L0EbmEGHxdw=w1200","https://lh3.googleusercontent.com/d/1B3MqCRM8f1xdzgcQF75W9MXvEKVg_6JR=w1200","https://lh3.googleusercontent.com/d/1kCC-biZVHKJpVhU8Uoc5c6VvKj-XDREH=w1200","https://lh3.googleusercontent.com/d/1hrulz_0Z3Wb7FJvghes7_JP_oZylqvu7=w1200","https://lh3.googleusercontent.com/d/1BQ5L-taGLBQuCJTiVNJtf7EUrCkMoBC_=w1200","https://lh3.googleusercontent.com/d/1-cIOXgkswbmpXpMjKRsBrsASxXPu35H1=w1200","https://lh3.googleusercontent.com/d/1jAwZZwLiZIe8RwpwNlP0QvcMV7dDxo27=w1200","https://lh3.googleusercontent.com/d/1T3H6r8jCRc4knxyHhncf72ne7GQHeo_B=w1200","https://lh3.googleusercontent.com/d/1Pejr-dg2zyueS9wX0yl6xqdXMLwvWSIf=w1200","https://lh3.googleusercontent.com/d/1xQGlq6A-4_tPO1BoLnXBL7my7C5EBTNo=w1200","https://lh3.googleusercontent.com/d/1o-z6OssYXD3fGRK26lBQeTimXYp4u3s6=w1200","https://lh3.googleusercontent.com/d/1Fvw5iTJY08hrIohY2QzgJTtZ5cgFzJtw=w1200","https://lh3.googleusercontent.com/d/1iKrpr3Bpl8VdsjO5mnv2Fhgol9G6fOp_=w1200","https://lh3.googleusercontent.com/d/19md7C24BCjywcpIRY8PZJyw3IYEkeu8j=w1200","https://lh3.googleusercontent.com/d/1TTuO0Wv6JOdMVsGvNFpv8q4YMXc_RNH1=w1200","https://lh3.googleusercontent.com/d/1jCeHXx5wHH7cZ3dIPMrz3yma6NzfBTKj=w1200","https://lh3.googleusercontent.com/d/1qpKVNuf5fYTaPZdp-5_wrHbzU4Pp0rBz=w1200","https://lh3.googleusercontent.com/d/1JHtmMCOHkLri-K9wBmv9tRQIhdOJiLQJ=w1200","https://lh3.googleusercontent.com/d/1lSLvNHYbbUsmWhcoGn-PNxT4v-GEDXdT=w1200","https://lh3.googleusercontent.com/d/1fRji6TJ2MH3TtrUB7UNIFNA4EldA-gkC=w1200","https://lh3.googleusercontent.com/d/1cRbZ1J6IkP3B1f2U1nHp_R7fDXUnO8we=w1200","https://lh3.googleusercontent.com/d/1t6d2am1v2k38it_ckanhJ7tBEcPqDjv0=w1200","https://lh3.googleusercontent.com/d/1Cj-Nid6G__mOq7x4uG6HYnzUMKq1S8Kz=w1200","https://lh3.googleusercontent.com/d/1qVb7QDIGEVFyrLmdMpbCBBSIacWw8CtN=w1200","https://lh3.googleusercontent.com/d/1wnHGu_pLpjJaC4m829hitJMmudDmIn42=w1200","https://lh3.googleusercontent.com/d/1OIPwHpMdRBhc9lojaWlIXzT9pFCIBv54=w1200","https://lh3.googleusercontent.com/d/1l9uGFaNgYVYJrU96HYI_JGnGEGtgAmA6=w1200","https://lh3.googleusercontent.com/d/1vo2nMej3Pw7G8_0a-owKGgRMgXGvea5w=w1200","https://lh3.googleusercontent.com/d/1SW4SePGELeiZKcbBEVJSzbzuDPpFyGnm=w1200","https://lh3.googleusercontent.com/d/1HCq_uBzSYoySl9HKkrranjj0BDmZFm_w=w1200","https://lh3.googleusercontent.com/d/1iOr2w_Z470SdF9O3wtqLPahCK-blbYBN=w1200","https://lh3.googleusercontent.com/d/1m-vEsWp0K1dpxbZFb_Uii-P7qz41osJh=w1200","https://lh3.googleusercontent.com/d/1WxQ2jCEc8907LnXnWNozaIx_5A5nwl7M=w1200","https://lh3.googleusercontent.com/d/1f6nPEvOComVci7u4pJiZ7kj1EA9fqpMz=w1200","https://lh3.googleusercontent.com/d/1kjeNy5-GKaxQfWASLFxUZcy_05HTyKLE=w1200","https://lh3.googleusercontent.com/d/1Af7IdwQEU7IdOvJ_PrTHcYael51fN4rS=w1200","https://lh3.googleusercontent.com/d/1YVq2MGqw2r1UwgOKPbGULHRGTu8m9RQl=w1200","https://lh3.googleusercontent.com/d/1GlWOb-xqvR5v8jzBA5aAdIWui2eWGlyU=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1eZWhthQQo-t73sJtKKdOYxRSX8gvOZSB","gps":{"poster":[{"lat":37.184672799999994,"lng":127.12268109972221},{"lat":37.183653299999996,"lng":127.12198939999999},{"lat":37.18590689972222,"lng":127.12054309999999},{"lat":37.18590689972222,"lng":127.12054309999999},{"lat":37.184797499999995,"lng":127.12201479999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.185646399999996,"lng":127.12191889972222},{"lat":37.18542769972222,"lng":127.12275789972222},{"lat":37.18761409972222,"lng":127.12033059999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.184785399999996,"lng":127.12271549972222},{"lat":37.18589059999999,"lng":127.12267609999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.18675919972222,"lng":127.12267609999999},{"lat":37.184968999999995,"lng":127.12151899999999},{"lat":37.18761409972222,"lng":127.12033059999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.18575489972222,"lng":127.12075729972221},{"lat":37.185124699999996,"lng":127.1206253},{"lat":37.185124699999996,"lng":127.1206253},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.18527509972222,"lng":127.11991069999999},{"lat":37.18527509972222,"lng":127.11991069999999},{"lat":37.18527509972222,"lng":127.11991069999999},{"lat":37.18761409972222,"lng":127.12033059999999},{"lat":37.18461799999999,"lng":127.11939109999999},{"lat":37.18461799999999,"lng":127.11939109999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.184344499999995,"lng":127.12127479972222},{"lat":37.18761409972222,"lng":127.12033059999999},{"lat":37.18761409972222,"lng":127.12033059999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.18417279972222,"lng":127.12215579999999},{"lat":37.186623299999994,"lng":127.12066569999999},{"lat":37.18382269999999,"lng":127.12187889972222},{"lat":37.183096799999994,"lng":127.12175899972222},{"lat":37.183334499999994,"lng":127.12096469999999},{"lat":37.18334649972222,"lng":127.12085759972221},{"lat":37.18334649972222,"lng":127.12085759972221},{"lat":37.184106799999995,"lng":127.12038619972222},{"lat":37.186623299999994,"lng":127.12066569999999}],"banner":[]}},{"name":"그린힐 반도유보라 아이비파크 10.0","addr":"경기도 화성시 동탄구 산척동 744","addrClean":"경기도 화성시 동탄구 산척동 744","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":50,"bQty":0,"postDate":"2026년 11월 2일 14시 34분","note":"그린힐 반도 유보라 아이비파크 10.0(50장/220000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1aO8RVdcDC-GW5TRDisf9_5WIiBi4Lc_c=w1200","https://lh3.googleusercontent.com/d/1r1eoMLGF8sR-eszjMAl7XLQbmsqEQiFI=w1200","https://lh3.googleusercontent.com/d/1Zc_JUUCW3ZD9XhGmFIZoODidC4NH8ZAN=w1200","https://lh3.googleusercontent.com/d/1_YuTbGK1Kt2Prg-tbSx0LYgEP1N4V9B6=w1200","https://lh3.googleusercontent.com/d/1Wxu-L2AidfEWSOzDBx3y_RNF669rqwhs=w1200","https://lh3.googleusercontent.com/d/18IIHdT0D5PZuG0ZFW8k3hx2CJOPXN7J5=w1200","https://lh3.googleusercontent.com/d/1gmMf8QakWmv9EpPLAfYFSJfF8eQAHr75=w1200","https://lh3.googleusercontent.com/d/1pG2KEKoKAXD0ZrEN3wv3I_IkzHmZrr--=w1200","https://lh3.googleusercontent.com/d/1J9BjNiWg6LHgpIMD5cKmay1ziltP9irV=w1200","https://lh3.googleusercontent.com/d/1NEVicl-0wMr40fRAzySI6NJUIxjFxrte=w1200","https://lh3.googleusercontent.com/d/1zGsTqtW_cF1-4eayKIBxnXRxg27l4nz7=w1200","https://lh3.googleusercontent.com/d/1rKPBFezFe55FOZGSe2CFECrawHF269qq=w1200","https://lh3.googleusercontent.com/d/1lZliOT7uSPtHWF_nyoKx_mHEFhFe7IH7=w1200","https://lh3.googleusercontent.com/d/1TwA3j-QvI3cP9qTPpxFN0kxNML7MLPl_=w1200","https://lh3.googleusercontent.com/d/1oCD47IdKXb3esxR4_Y_XtIht7byNNYUv=w1200","https://lh3.googleusercontent.com/d/1bGyQXOWZM7VWS8BtgjI3-Mz7fsny0qw-=w1200","https://lh3.googleusercontent.com/d/1ULrMXMkRCOElKGQZbNI7lkEMz7vzxeyV=w1200","https://lh3.googleusercontent.com/d/1kkB-hBVriIlehxdHcKMF2II5zV1iBMAw=w1200","https://lh3.googleusercontent.com/d/1_XZ9F1ai4hLR1GQjWWFR9VweUuiO7t4N=w1200","https://lh3.googleusercontent.com/d/1tKmrdfuBhwpfzlnvVMM-XQxNcAHT9ZXC=w1200","https://lh3.googleusercontent.com/d/1KnxCNGyYRMrgBXM7TgvFyWSmaThvRGP-=w1200","https://lh3.googleusercontent.com/d/1AQ46ODRyZ4gqBfb8id2yiTsW31JiLvDO=w1200","https://lh3.googleusercontent.com/d/1ZEuqZvpPzWQgOK31tjsvo_0GomDu6vH3=w1200","https://lh3.googleusercontent.com/d/1ISCZqXLVwXfWkipjHmx5DYzmUxla2_OW=w1200","https://lh3.googleusercontent.com/d/1f736Ts8BirpmBUibywwzA5iBpExe2AVt=w1200","https://lh3.googleusercontent.com/d/1G2m-mlqXEP2J802wYsUy6SWDHwWm8bEr=w1200","https://lh3.googleusercontent.com/d/1U1DP8QPlrNe_-4wpvkWtWu02iUPEWPmE=w1200","https://lh3.googleusercontent.com/d/1nQOpUCTUCkoXNmbzwMHv5ob84iMhlNGJ=w1200","https://lh3.googleusercontent.com/d/17hAK6IKmsrM-n1nSdMQ_JhGVeMm8NSQj=w1200","https://lh3.googleusercontent.com/d/1y0WWk76Yy22NYacZGnajXDZM4ifzI7be=w1200","https://lh3.googleusercontent.com/d/1THwkBs-tv-1md5e92i3SnoQFujd-FRRO=w1200","https://lh3.googleusercontent.com/d/14vCpQosPTZSnkqS9uqa1oT6LdgnIy3_e=w1200","https://lh3.googleusercontent.com/d/12_bf7Mtk2ZdgoT1adjUlNJDldfqZRWIL=w1200","https://lh3.googleusercontent.com/d/1w_U9hf7dCYNfQVmz8JJ0dI2vmCP6cpTC=w1200","https://lh3.googleusercontent.com/d/1VIVL3M_CEhA9FI5b0ibYrTH-qaMLLg5w=w1200","https://lh3.googleusercontent.com/d/16XOgXLMM7mDukFT2Fd63Z3VetNwpUjQC=w1200","https://lh3.googleusercontent.com/d/13vV6j3Wwp7UP77HEeNoK85pbP-7_RlGj=w1200","https://lh3.googleusercontent.com/d/1W6v9YXXP_en2Yu2p8aMPB-xHAPhm0nSJ=w1200","https://lh3.googleusercontent.com/d/10NJWUTJLOEF-lmOVQfHRblDLKFbYhgUS=w1200","https://lh3.googleusercontent.com/d/1sQofSTqOChx9Lg3KRVZncpESZSmfix0n=w1200","https://lh3.googleusercontent.com/d/1XrW4HpFTIUaw8Li-qJlCabMMGJMk_R7j=w1200","https://lh3.googleusercontent.com/d/1kUvCF4IhmDPu2bQpEfJFJoxlEJ1r9wzU=w1200","https://lh3.googleusercontent.com/d/1bl6RgFU_euSnuMXdsEKRAICZepD4rh9y=w1200","https://lh3.googleusercontent.com/d/1uOTQBdetDyemx3CO1S8Kc7rtJXS7rykn=w1200","https://lh3.googleusercontent.com/d/1ogzmaZiy0lSGQhHKWEflCGso4mOq1tJ9=w1200","https://lh3.googleusercontent.com/d/1WXPT4eXZJXeJLlUykVD3CxW_o7-1H_X4=w1200","https://lh3.googleusercontent.com/d/1sL-rVUXoLZy-MnuGbSnYpGFd3cGlHjR5=w1200","https://lh3.googleusercontent.com/d/1XCKIZmeDorIwHZbPD0eoGtIS21EZ6ZXP=w1200","https://lh3.googleusercontent.com/d/14NSBGgkfHBlANjQQrQ9WVlbHMmdFGbaI=w1200","https://lh3.googleusercontent.com/d/1fJae91KK_dZwspNX79V0qeElFg6znCI3=w1200","https://lh3.googleusercontent.com/d/1pGZ352oFLVIuYzs-2AHnSxrHJDPnayXw=w1200","https://lh3.googleusercontent.com/d/12NwXw2V2mqFTgh5zQKLYWplefss6NEw9=w1200","https://lh3.googleusercontent.com/d/1VSaz_NCPnB0Ihvm5nrs9VXOnC554KmoJ=w1200","https://lh3.googleusercontent.com/d/1upF-g8x5OSryjUmDEc74GlOXofm7D2AO=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1sDNCqta7AH3ET7-MwDxsTO1JYoEX_Sbs","gps":{"poster":[{"lat":37.1667693,"lng":127.1276904},{"lat":37.1674021,"lng":127.130162},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.167428,"lng":127.1304386},{"lat":37.1674624,"lng":127.1263618},{"lat":37.16742,"lng":127.1193253},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674058,"lng":127.1169797},{"lat":37.1674058,"lng":127.1169797}],"banner":[]}},{"name":"그린힐 반도유보라 아이비파크 10.0_재작업","addr":"경기도 화성시 동탄구 산척동 744","addrClean":"경기도 화성시 동탄구 산척동 744","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":50,"bQty":0,"postDate":"2026년 11월 4일 15시 10분","note":"그린힐 반도 유보라 아이비파크(50장/220000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1rllsECFr11_329R2cCNxRiKKG-1uL9RA=w1200","https://lh3.googleusercontent.com/d/1iytoR5ReJECBqN3c_U4A3TP1rA0X9peU=w1200","https://lh3.googleusercontent.com/d/1D37TggP29tZX_IsdIIwx3YpHWPv8HsDq=w1200","https://lh3.googleusercontent.com/d/1HD59TER8z2bEpAXpheBqVsaTXzhEG2u-=w1200","https://lh3.googleusercontent.com/d/1WvPXKF05_Z9OgiXd3_bvP1abnfyZpUu7=w1200","https://lh3.googleusercontent.com/d/1tgOiY3dtNi6B3cvrsgMpcix5mc7fDxhE=w1200","https://lh3.googleusercontent.com/d/1Ou53JAiePRSHg9LIjgfUiU9y2wz0S2x1=w1200","https://lh3.googleusercontent.com/d/1DVaBgN4QF7DZZWsKK9Lhr6ynf_9ZZoyZ=w1200","https://lh3.googleusercontent.com/d/1vZLiP4sguzwKrepV1hybcbQA6SMR5MvR=w1200","https://lh3.googleusercontent.com/d/1TqNTD49MboxBzY9hNwHONd2bLAGl3L7d=w1200","https://lh3.googleusercontent.com/d/1Chp_6UYVeD-ygEo7O-7v-edC0w_iHTTg=w1200","https://lh3.googleusercontent.com/d/1OLrRGhcJcw_E04kv-1tDpHqXZY73tp8_=w1200","https://lh3.googleusercontent.com/d/1wQN1xn3XJIxwbq7_680GPK1QoDpeyNjn=w1200","https://lh3.googleusercontent.com/d/1G1axm-LbixYJfLmWZSg6g9fwgFcVb06k=w1200","https://lh3.googleusercontent.com/d/1f_VzqkKhLTwATrlOngmS9wzluoYO23Wu=w1200","https://lh3.googleusercontent.com/d/1Fw3IzBH2AHcpgTYneU-f73eHjotx6ifm=w1200","https://lh3.googleusercontent.com/d/1In_ZYjK60ESZWjNKMMiWfsuvYjl7kabg=w1200","https://lh3.googleusercontent.com/d/1dlY_NkhRXwxIaEeLfXEAZ6TUJfL9kUGa=w1200","https://lh3.googleusercontent.com/d/16xCyiMslhByZUNkvKoygBPCXIAPs4P9_=w1200","https://lh3.googleusercontent.com/d/17RNkTiX-xKDtFVuNSZOcRtk9LbFRrDPX=w1200","https://lh3.googleusercontent.com/d/1sOfgfxge0RmgplWyZk7hFpd0UmDvjt9O=w1200","https://lh3.googleusercontent.com/d/1eEN-1aO2bY1trChjd9Kcw8uEOKEjP0ku=w1200","https://lh3.googleusercontent.com/d/1TpQ0N90SlVxe5POAib4a0TwGSWNSOFow=w1200","https://lh3.googleusercontent.com/d/1Jcn0QrGpnltRgXjqt1aaEFboCXBEqZ-T=w1200","https://lh3.googleusercontent.com/d/1gUXQdmhabnKGgfmOoDZ-xxfFSkm7I8TB=w1200","https://lh3.googleusercontent.com/d/1pYDLJ5F__Xg0tIK5sXQ9uJSRbzmn0e4K=w1200","https://lh3.googleusercontent.com/d/1bubTm27za_crTGCDcf-rAXpJjLFV7bXK=w1200","https://lh3.googleusercontent.com/d/1fM2zQ7r-KkvEvAiRbC0Q1ofz7x5HDcJk=w1200","https://lh3.googleusercontent.com/d/1pZHZWU-EeugfctAqApsvnFXNET_Ywe2T=w1200","https://lh3.googleusercontent.com/d/1pX9jkyoVdQZOBQ13TnFW0MWWjVUHlbZG=w1200","https://lh3.googleusercontent.com/d/1VV7FlQR8CbdO6JPQfGGos27s4rES17Ru=w1200","https://lh3.googleusercontent.com/d/1GiFL8YI25vGOy-eA6duePoKDVpcDPZ_Z=w1200","https://lh3.googleusercontent.com/d/1X59Req5W96UCJRwH-NkRIvH6ovAIQWCA=w1200","https://lh3.googleusercontent.com/d/1HuXflDaSdbhfPmacaU9GGRQv_rP_PgLS=w1200","https://lh3.googleusercontent.com/d/1TrTyKhZdRgzGu18ib-EDwNPCdmehWE-4=w1200","https://lh3.googleusercontent.com/d/1U5u0iO9RWVzPaM9eZtugcU8Q_jzTpQcl=w1200","https://lh3.googleusercontent.com/d/1n5a5ClmLW_LqUPJWdJ5S4WQwnloDFTt0=w1200","https://lh3.googleusercontent.com/d/10Pr8VKLX_wkJdp6pb5OlxIm1pfmCNnAo=w1200","https://lh3.googleusercontent.com/d/1Kl1h42-tTsrV8oPPXZ-9CwKHc2Tu4ul1=w1200","https://lh3.googleusercontent.com/d/1j7R3APpqin8mJdrSDMnzZfdn4U1l3SDE=w1200","https://lh3.googleusercontent.com/d/18wbDLwaB_e7FM3Fvf5TeMExJA1dRDcDd=w1200","https://lh3.googleusercontent.com/d/1h7opBY8-v-_9lxojtKgqMU1S7gLe9lXS=w1200","https://lh3.googleusercontent.com/d/1uojKJd8AVWuoBRIDoLKlz4DHhVIZ92-5=w1200","https://lh3.googleusercontent.com/d/1tEBsbCRmrroCK_DyOCgxl03YU9q-h0WP=w1200","https://lh3.googleusercontent.com/d/1WiN2uEI01GPUXXPGlduw4nfuFKoNg-eb=w1200","https://lh3.googleusercontent.com/d/1dmF8ilTwt6yqmSNCFLNAMAGFo715nKPd=w1200","https://lh3.googleusercontent.com/d/1nTegI_857ALhGcy9woso5vUz2LdwSyPX=w1200","https://lh3.googleusercontent.com/d/1dGj5BxUqNQCpQqTmk6JtHMVc9mh3Udcw=w1200","https://lh3.googleusercontent.com/d/1cJ0EsDyFfl04iwMe8xWzJkYizN-Fnajj=w1200","https://lh3.googleusercontent.com/d/1rFCKSQp-fbJhAF3cCbSdS3IqLZDwB000=w1200","https://lh3.googleusercontent.com/d/1NQoeCfs2oA603PvPmUvYoYq0OQsPMJbJ=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1WhRrF_DnveKj24ytkU0Vt9Ld2f0T7CQI","gps":{"poster":[{"lat":37.1666435,"lng":127.1275137},{"lat":37.1678232,"lng":127.1303548},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1673872,"lng":127.1304292},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1674624,"lng":127.1263618},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671616,"lng":127.1176499},{"lat":37.1671032,"lng":127.1303146},{"lat":37.1671616,"lng":127.1176499}],"banner":[]}},{"name":"동탄2신도시 하우스디 더 레이크","addr":"경기도 화성시 동탄구 송동 693","addrClean":"경기도 화성시 동탄구 송동 693","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":29,"bQty":0,"postDate":"2026년 11월 2일 16시 02분","note":"동탄2신도시 하우스디 더레이크(29장/110000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1TgX4kiLDymhXtoMPjAj0lwmwj2y62PHM=w1200","https://lh3.googleusercontent.com/d/1-WC3H7OP0m6g-ohAeFzVR5OHt8wHGwUi=w1200","https://lh3.googleusercontent.com/d/19Z2l2H3iYFgLzxT3_3Eu-yNbWiECMHa3=w1200","https://lh3.googleusercontent.com/d/1s6PYHWnl1D8GD_9ULlk9b6PDHCG9LyXM=w1200","https://lh3.googleusercontent.com/d/13B_aXdJ2s2DzFAYk0UfSSM2DWNpzkz1P=w1200","https://lh3.googleusercontent.com/d/1NLPaYM6VcsLK1E5xjZvIf2TR31SskyVi=w1200","https://lh3.googleusercontent.com/d/19M5hVCjOk29dvcMCQI_-Csmq4W_ytT0N=w1200","https://lh3.googleusercontent.com/d/1IDFwgTAZopstQ19BEisoNn-MYmdsLSr9=w1200","https://lh3.googleusercontent.com/d/1V4v8lQfv2zOiJLcUvwIwtRVbq6WVT4eP=w1200","https://lh3.googleusercontent.com/d/1vG8ySiD7Op2vhBfCuJP5tM9J2wKf8uOo=w1200","https://lh3.googleusercontent.com/d/1wcTFZH_ADApkXcldDJjRpdRGlcvp3Zhe=w1200","https://lh3.googleusercontent.com/d/1465-_6ac6Hdl-1e3acmAOMv5Y2OfRMKC=w1200","https://lh3.googleusercontent.com/d/1_7ytLREZVr24bWk6UG5JGRU8z49R5NxG=w1200","https://lh3.googleusercontent.com/d/1oC9B1U0LDvX0JcGKAqIDXn631F1vMBeg=w1200","https://lh3.googleusercontent.com/d/1FGtrX80YVuWxl4V9Vf8KDcJv_-YU58_t=w1200","https://lh3.googleusercontent.com/d/1-DevY-x2eGgj_GK9FPQY3acugVsNnvcY=w1200","https://lh3.googleusercontent.com/d/1ShXRUJ0HUe4TVEZFc-0qPuIwYGhTlMfJ=w1200","https://lh3.googleusercontent.com/d/1HQTLxdnSf2gKod6xMzbUT69wdLgRYyKu=w1200","https://lh3.googleusercontent.com/d/15beFs_TJMDnJ_x9gkIBBdwAMywcWV5ox=w1200","https://lh3.googleusercontent.com/d/1lfHvT6sjwMBMeeijonytFyLviNvltmdi=w1200","https://lh3.googleusercontent.com/d/1_OzQyxHiE9M4FX_ajVL8Pq1QkoKPDtjI=w1200","https://lh3.googleusercontent.com/d/1VI8xYqk0LmPK0y4c9mTFUSw1rFlU1Ctr=w1200","https://lh3.googleusercontent.com/d/1VJiPzwEAyyncian3XDxaOR32TLe_Au3O=w1200","https://lh3.googleusercontent.com/d/1FiGMW6e3juqlfIyTt357aKvQV2-MZ5ib=w1200","https://lh3.googleusercontent.com/d/1blnPKCUSO6vIcmxfUtghWcZm4plfj1g7=w1200","https://lh3.googleusercontent.com/d/1kKTYUEpdG6-WpXKSFezFzfaJvThKFAiW=w1200","https://lh3.googleusercontent.com/d/1WO7L1QlI1mg79tiASkHpApofZJVtpog5=w1200","https://lh3.googleusercontent.com/d/16sw0762MGP6atkTsrD6C5vaI0HMO-Dzx=w1200","https://lh3.googleusercontent.com/d/1x5YNhJ_qahY43KTCJv6a7Dw82H1QACfM=w1200","https://lh3.googleusercontent.com/d/1ruBOUlu_X8ygOfYg9JkL63xfGnWxu7KU=w1200","https://lh3.googleusercontent.com/d/1QJvQ9OUPqIsPfH6n-FEkS42CZEfMoTUy=w1200","https://lh3.googleusercontent.com/d/1qZSKNkxjcP3HelphOXdnQfU959tiX_CO=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1zJaOp_-ZCs9wWFSFF_TKVVtNbBru0GxZ","gps":{"poster":[{"lat":37.172661,"lng":127.1053723},{"lat":37.1742726,"lng":127.1040749},{"lat":37.1742272,"lng":127.1041341},{"lat":37.1727603,"lng":127.1062558},{"lat":37.1745943,"lng":127.102879},{"lat":37.1749317,"lng":127.1023551},{"lat":37.1733561,"lng":127.1022339},{"lat":37.1746057,"lng":127.1035745},{"lat":37.1727603,"lng":127.1062558},{"lat":37.174244,"lng":127.103034},{"lat":37.1746057,"lng":127.1035745},{"lat":37.1746057,"lng":127.1035745},{"lat":37.1727603,"lng":127.1062558},{"lat":37.1746057,"lng":127.1035745},{"lat":37.1732155,"lng":127.1041381},{"lat":37.1730463,"lng":127.1041223},{"lat":37.1730374,"lng":127.1048928},{"lat":37.1732632,"lng":127.1048208},{"lat":37.1727603,"lng":127.1062558},{"lat":37.173599,"lng":127.1056233},{"lat":37.1727603,"lng":127.1062558},{"lat":37.1727603,"lng":127.1062558},{"lat":37.1747465,"lng":127.1045555},{"lat":37.1747465,"lng":127.1045555},{"lat":37.1727603,"lng":127.1062558}],"banner":[]}},{"name":"동탄2신도시 하우스디 더 레이크_재작업","addr":"경기도 화성시 동탄구 송동 693","addrClean":"경기도 화성시 동탄구 송동 693","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":29,"bQty":0,"postDate":"2026년 11월 3일 18시 31분","note":"동탄2신도시 하우스디 더레이크(29장/220000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1cPbByORdeV4EL62e-eWzaKATZkz-pm6t=w1200","https://lh3.googleusercontent.com/d/1EWft2ByBDuB5ElevtYw08POr2BGR60fJ=w1200","https://lh3.googleusercontent.com/d/1h-D9Fo9MRYtflKTE4nZiBvAVdfJiiXlf=w1200","https://lh3.googleusercontent.com/d/1CCKx7EL_O00bhNNK5SvNFOAMhuDfUIzv=w1200","https://lh3.googleusercontent.com/d/1rUJEkuz0twX1aE1ZGom_1gF3rbA-rm_d=w1200","https://lh3.googleusercontent.com/d/1b0S0ibmj52MM6wQNs1TzIioR5ktV-ofK=w1200","https://lh3.googleusercontent.com/d/181zAxiKC8RJWsVSJbixSKmkMpcqammLP=w1200","https://lh3.googleusercontent.com/d/1jP5huALj5jE7TjF_cCbjUHce7UFoaHt2=w1200","https://lh3.googleusercontent.com/d/1aSlvoCkPukytXmVL8ggKxJd_dShbhO2I=w1200","https://lh3.googleusercontent.com/d/130mHgZET1y1DSn6Rk35wN4wv6f1WT22i=w1200","https://lh3.googleusercontent.com/d/1r2FCd18vR5wfc6XRhAkTiuQ_G2VH8RIT=w1200","https://lh3.googleusercontent.com/d/1AKi8aR60KaDni8K4hsfc9fq-xXT__rrx=w1200","https://lh3.googleusercontent.com/d/1dZExdnKKeKKAq7fJN6kI7jqjfOJVWSAr=w1200","https://lh3.googleusercontent.com/d/1LdQYfr7ip-LF8xyZNE5BTzI1RZ3GDA8-=w1200","https://lh3.googleusercontent.com/d/1ZjhaHfSP1H3jZfCb_-kRLI_n6cXzsr3I=w1200","https://lh3.googleusercontent.com/d/1q-n2daOKDDdxlLph0XjouT5eeisoisjt=w1200","https://lh3.googleusercontent.com/d/1LsHo7Nrq6Bt8aGXwOoO_2vAQXAoAuXGC=w1200","https://lh3.googleusercontent.com/d/1-rkIUmopqvalWgMcpiKaMiKRvj8c--3F=w1200","https://lh3.googleusercontent.com/d/1mlT9QWz2CyLwzxMzNFGkbeSekzazVtoX=w1200","https://lh3.googleusercontent.com/d/1MTWMIkcmKOEhKCdJMvEGowh2x3ISPmGB=w1200","https://lh3.googleusercontent.com/d/1qztDZMRUB3i38Had6Fdfe5cQyQc63iX0=w1200","https://lh3.googleusercontent.com/d/1pFzqb4ozu4Um76hkjkCuywHXckeIYkCZ=w1200","https://lh3.googleusercontent.com/d/1sKflAumqXUaTsYrMFd86NfX5amXUpo9C=w1200","https://lh3.googleusercontent.com/d/1VR-hqxA0Fx6QlxOhIF3rJdBmIuvLy1ip=w1200","https://lh3.googleusercontent.com/d/19DUUlCBwisMfCnRBV1vJPH6bYRiWtqr3=w1200","https://lh3.googleusercontent.com/d/1LnOaZa1mCRgVUSpiZhjLVtUq1lBi719U=w1200","https://lh3.googleusercontent.com/d/1xvl1BTQdlQPF2Gk4mfVHII15JfE-ZGZl=w1200","https://lh3.googleusercontent.com/d/1HN1H4KbXHQhmTou3lGkIMik2z7fFxRpD=w1200","https://lh3.googleusercontent.com/d/1dqH8xVpd07z92XO15qtEeMuPjeDNJZzf=w1200","https://lh3.googleusercontent.com/d/15G4ksUcktaqN812de2s27_AMjn-ufeU5=w1200","https://lh3.googleusercontent.com/d/1LtM_Oqcep_z_hTr7PXc-LH29Z1AakzzK=w1200","https://lh3.googleusercontent.com/d/1p0-B6TLSO43UbkYXmvhY-iU9PWOU2MuF=w1200"],"driveUrl":"https://drive.google.com/drive/folders/129BcAdrLupNAX6upmMXhEIWsnB7MTQtZ","gps":{"poster":[{"lat":37.1750482,"lng":127.1038753},{"lat":37.1743769,"lng":127.10427},{"lat":37.1733561,"lng":127.1022339},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1748539,"lng":127.1023574},{"lat":37.1744173,"lng":127.1039503},{"lat":37.1744173,"lng":127.1039503},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1745601,"lng":127.1029042},{"lat":37.1736537,"lng":127.1027234},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1745601,"lng":127.1029042},{"lat":37.1732263,"lng":127.1041358},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1732602,"lng":127.1055287},{"lat":37.1723486,"lng":127.1065909},{"lat":37.1728058,"lng":127.1069261},{"lat":37.1728058,"lng":127.1069261},{"lat":37.1735973,"lng":127.1056168}],"banner":[]}},{"name":"동탄역 포레너스","addr":"경기도 화성시 동탄구 영천동 720","addrClean":"경기도 화성시 동탄구 영천동 720","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":39,"bQty":0,"postDate":"2026년 11월 5일 11시 23분","note":"동탄역 포레니스(39장/154000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1_Tif4VGVXgFLmzPEuKtk2k-ODz8icC_-=w1200","https://lh3.googleusercontent.com/d/1uXOP3WstzIAUA5p3VDqrcR6oU_CAmhs4=w1200","https://lh3.googleusercontent.com/d/11HmmcTCgVuPTMnH_e4yZSH66N2QWvkuj=w1200","https://lh3.googleusercontent.com/d/1uripePAPvp9hoZhmzsw-hbnQqxKAncXs=w1200","https://lh3.googleusercontent.com/d/1DPKooVNjCsI-qi0Li-G5tbDVaJk82UKo=w1200","https://lh3.googleusercontent.com/d/1ykZchF-0q_zznKDxRJSZ6y-hJ9vPRAs5=w1200","https://lh3.googleusercontent.com/d/16AMxGhQQkVNiQ1hfm8m7ZXm2pdG9lV5x=w1200","https://lh3.googleusercontent.com/d/1rLjffajy9fDfILUThuL2K69AxSR2hlYQ=w1200","https://lh3.googleusercontent.com/d/1VS4c5XUjlM2lcegP5qLnjogcSomLI3Ad=w1200","https://lh3.googleusercontent.com/d/1U2KZlSgY1i4Yy-bx54oY-8at2mEYbMFG=w1200","https://lh3.googleusercontent.com/d/1MiWbD4LSP18MVR1NBjqTqH8_r9eNK0Hq=w1200","https://lh3.googleusercontent.com/d/13Z88XP1XIyHADkJ0V9E-q_I0hsohrPKw=w1200","https://lh3.googleusercontent.com/d/1tlz2q5qXgiaHP8T33-TgmVIDF5c6gaos=w1200","https://lh3.googleusercontent.com/d/1RI6Ly4FutiOVWhy86D8OY5MOsr2rTOyQ=w1200","https://lh3.googleusercontent.com/d/1k9AAdRtNtNqzz2GD5gbYALTtUQdEW91v=w1200","https://lh3.googleusercontent.com/d/1L5LouZ7LIRNydRw89QdIzjdbuRsKc8h4=w1200","https://lh3.googleusercontent.com/d/1qKUvVTN0T8SpCyn5N6gxDuKllm8BSFr-=w1200","https://lh3.googleusercontent.com/d/1JF3y1TTMyzOccX593pYBqiMbFnHmdeST=w1200","https://lh3.googleusercontent.com/d/1pW9NN6QhtgvBqufx4kzVDOXW51L4DXgd=w1200","https://lh3.googleusercontent.com/d/1MHRy-TYBN5-QuSjY5LTcwpoyKrBmwIIQ=w1200","https://lh3.googleusercontent.com/d/1tBukybd10Qc-y-PFjFhyQxBVG8Ka7gRq=w1200","https://lh3.googleusercontent.com/d/1cRWDXxxkEh098zpp6G9XeRLa8EzXF2v7=w1200","https://lh3.googleusercontent.com/d/1k7XQOceca04aelCvVxVxkS2LmXsb2rZK=w1200","https://lh3.googleusercontent.com/d/14Z8cqrou9suHsQ8hwrApoeF9L77edLwq=w1200","https://lh3.googleusercontent.com/d/13niLVlVcdeMpH8BksHppwgYnsGBXXAAR=w1200","https://lh3.googleusercontent.com/d/1f067ppjS9ch2TN3S6ht0cKcaGY0ZreIk=w1200","https://lh3.googleusercontent.com/d/1_9TJgvY1nL_XWjIu47ykJ_ar9vHbjxnc=w1200","https://lh3.googleusercontent.com/d/1Mjv-U49SSdmvVKKc2IrvMbcB-hmBFG4O=w1200","https://lh3.googleusercontent.com/d/1isHypg5ynKLCHOUj4_UZmbyBMUl4wxF-=w1200","https://lh3.googleusercontent.com/d/1Nkn_gv2UpN4jq46sxpCpzHeOCFiI1rmF=w1200","https://lh3.googleusercontent.com/d/1JfzA5qDTqgeeEuw2mYnjKbmLWpc3_6EL=w1200","https://lh3.googleusercontent.com/d/1TVIyCo5y-vnRZuVxGRZpIl5sMBI2Cbi8=w1200","https://lh3.googleusercontent.com/d/1TkAOapmUrDEZ6_Pb0_L6ny1DhlWQB3ug=w1200","https://lh3.googleusercontent.com/d/1PS3aCgxkMYxyFXM-vL-wATmRZQ53dlYK=w1200","https://lh3.googleusercontent.com/d/1fEne8s96HTXKQghAGo-NnLVVsn1t5_1q=w1200","https://lh3.googleusercontent.com/d/1jiHeObZ623YTNiZqtwnNaQSHIHYJzYFH=w1200","https://lh3.googleusercontent.com/d/11URr9CMI1CbMpbeyGp0v5K_z1_82iKya=w1200","https://lh3.googleusercontent.com/d/1N43iOJJQye463RKPZWgrQV3JOQfDc4dK=w1200","https://lh3.googleusercontent.com/d/1Q2kz1c50T3yH1Or48RNNStE42oqseBPB=w1200","https://lh3.googleusercontent.com/d/1sLtBXAr58nBOEAG47sGD7wR2KnSUoLuB=w1200","https://lh3.googleusercontent.com/d/1wi3oOOVA7ohk4OytfQF5y-yVmR6DC454=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1xDvfIiVmQl6ybXf6gnxFCG3PC2bxjA_7","gps":{"poster":[{"lat":37.206048,"lng":127.1156571},{"lat":37.2068309,"lng":127.1160312},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2097021,"lng":127.1174853},{"lat":37.2063009,"lng":127.111953},{"lat":37.2063009,"lng":127.111953},{"lat":37.2072936,"lng":127.1164573},{"lat":37.2063009,"lng":127.111953},{"lat":37.2100595,"lng":127.1183201},{"lat":37.2063009,"lng":127.111953},{"lat":37.2073185,"lng":127.1157114},{"lat":37.2063009,"lng":127.111953},{"lat":37.2063009,"lng":127.111953},{"lat":37.2062933,"lng":127.1163902},{"lat":37.2060042,"lng":127.1162085},{"lat":37.2062164,"lng":127.1168602},{"lat":37.2063009,"lng":127.111953},{"lat":37.2055852,"lng":127.1167789},{"lat":37.2063009,"lng":127.111953},{"lat":37.2063009,"lng":127.111953},{"lat":37.2056386,"lng":127.1172926},{"lat":37.2063009,"lng":127.111953},{"lat":37.2059207,"lng":127.1168672},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2063009,"lng":127.111953},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2061336,"lng":127.1116179},{"lat":37.2063009,"lng":127.111953}],"banner":[]}},{"name":"동탄레이크파크 자연&e편한세상","addr":"경기도 화성시 동탄구 장지동 970","addrClean":"경기도 화성시 동탄구 장지동 970","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":38,"bQty":0,"postDate":"2026년 11월 5일 13시 59분","note":"동탄 레이크파크 자연&이편한세상(38장/110000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1PZOiuxcuF9lE5-3eKzx-ukEzs6U8JHNO=w1200","https://lh3.googleusercontent.com/d/1wtc9g1AR08zrQq4edHvw9GEPP1GD-X77=w1200","https://lh3.googleusercontent.com/d/13EOibyVnMsbxFNJwNcFQpjhbDopQ0QDz=w1200","https://lh3.googleusercontent.com/d/1RxsYRqUi4wJy5LpUCv3zAgzLp5Opqv_j=w1200","https://lh3.googleusercontent.com/d/1981pUjW7mp0sXJWV7b-1ws3ya3x5emSh=w1200","https://lh3.googleusercontent.com/d/17VLEYGH2fFxc5pJg9xRiF1A4fLDY63ir=w1200","https://lh3.googleusercontent.com/d/1-xb7uBbFWr8f_RenkgVCNH8sL3OlXNUt=w1200","https://lh3.googleusercontent.com/d/1bJg9VzoomjBu_COAvCfVtGcn0TzDjjMr=w1200","https://lh3.googleusercontent.com/d/1OAGiQiok1auph1U0aXOZvW15haIJ2SkR=w1200","https://lh3.googleusercontent.com/d/1mwL4kpBV2WmwT0VsJiYbe_8Rf9E_U5wC=w1200","https://lh3.googleusercontent.com/d/1YLyBuRJwR81z_rSer0Lafbs3oSimK1zp=w1200","https://lh3.googleusercontent.com/d/1jXLSUVUiag-oXIysH01XmGDqXPvCxEwA=w1200","https://lh3.googleusercontent.com/d/1_atlPt1MjK2KcZvlr-l3I9cCsA5WAioU=w1200","https://lh3.googleusercontent.com/d/1JKu5gmcBaPGRGxDruwM5XZbma16l77xu=w1200","https://lh3.googleusercontent.com/d/1uUdN1SIDQFnjccEVjVx1L2UZV2q5diBa=w1200","https://lh3.googleusercontent.com/d/1toiZY4dRTfGadCZatulVFOQ99waYH_z9=w1200","https://lh3.googleusercontent.com/d/1_LRAdjthv-yRolSpZfHvqGnW6amOxOkj=w1200","https://lh3.googleusercontent.com/d/11hc0FFWvAqrfrC3HovS6bz28BLDqEiI1=w1200","https://lh3.googleusercontent.com/d/1KiWh4jA8VoVRpW90Kqi0DMb15LymtQl9=w1200","https://lh3.googleusercontent.com/d/13v04CUNnKM_pU_DVLGg30V2plDv7n2qp=w1200","https://lh3.googleusercontent.com/d/1Vjnlpv1pATpzJyDiwdQL0jQTt72-0Cns=w1200","https://lh3.googleusercontent.com/d/16t54U9hXqCOiRtHeCriHmfeqT-56DkqN=w1200","https://lh3.googleusercontent.com/d/1xZb3uyHvjNtW_zufTrxy-w6wFLIi2etM=w1200","https://lh3.googleusercontent.com/d/14MnpZrn37MPIJQLN1R4Lxp2N-MITZKFm=w1200","https://lh3.googleusercontent.com/d/1G_E08p5U44l9TBnxzapeEyb1dAh3cJOE=w1200","https://lh3.googleusercontent.com/d/1Rg4DIXo23X-KdkMqyt8UvS3KHV-gTnK7=w1200","https://lh3.googleusercontent.com/d/1xD2X0-sXFIcMITMnqNk6zCR2sSqaQgBm=w1200","https://lh3.googleusercontent.com/d/16MNRS38yH0HENNRow_fuo3wd5A3doCTL=w1200","https://lh3.googleusercontent.com/d/14rw6pkQHPNmrm2gFDhOgvjEj8adgU4e_=w1200","https://lh3.googleusercontent.com/d/1U_qRKziWpXgfEVFBaRYvX72flFgjOUZt=w1200","https://lh3.googleusercontent.com/d/1qE4X9VXrvxPVoA5p3dI3B38l7k1LOJb5=w1200","https://lh3.googleusercontent.com/d/1YnncJTOCaaNksDiHz30A8-jZupC70J2o=w1200","https://lh3.googleusercontent.com/d/1tnpVdKa3TcOC0bK3pZki0sSNvk7nVJlJ=w1200","https://lh3.googleusercontent.com/d/1cC7C5NS2tABMD6Rp813_gSR3lTN_eQ7y=w1200","https://lh3.googleusercontent.com/d/1xRmB-NTAy0GAG8NmibEVut8cu1PMROFz=w1200","https://lh3.googleusercontent.com/d/1ufXbmzOcuGtY7iY6diHMgphkmbyEnkda=w1200","https://lh3.googleusercontent.com/d/1PZIPw3cwWUqYQJH2AswOv6iYG6bjHufM=w1200","https://lh3.googleusercontent.com/d/1FstrkZyEW_zIGQ4iql1CZOWnOsG7hSZS=w1200","https://lh3.googleusercontent.com/d/1KMkEPeW7T0fBRWV3BQ1F7xKooecUaaWR=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1jcfSRvGCPEViCBOsthguqXHvPYscNo0k","gps":{"poster":[{"lat":37.1634107,"lng":127.1107048},{"lat":37.1633768,"lng":127.1108176},{"lat":37.1633416,"lng":127.1110933},{"lat":37.1633416,"lng":127.1110933},{"lat":37.1638469,"lng":127.1110116},{"lat":37.1637724,"lng":127.1099555},{"lat":37.1633055,"lng":127.1130067},{"lat":37.1634851,"lng":127.114018},{"lat":37.1638007,"lng":127.1141149},{"lat":37.1637948,"lng":127.1145553},{"lat":37.1634265,"lng":127.1137694},{"lat":37.1627451,"lng":127.1144854},{"lat":37.162909,"lng":127.1141111},{"lat":37.162909,"lng":127.1141111},{"lat":37.1630961,"lng":127.1129638},{"lat":37.1630701,"lng":127.1131795},{"lat":37.1625988,"lng":127.1127303},{"lat":37.1622457,"lng":127.1145661},{"lat":37.162286,"lng":127.1141415},{"lat":37.1622472,"lng":127.1133173},{"lat":37.1629756,"lng":127.1129558},{"lat":37.1626622,"lng":127.1121639},{"lat":37.1624158,"lng":127.1118893},{"lat":37.1629128,"lng":127.1116921},{"lat":37.1627142,"lng":127.1114725},{"lat":37.1627245,"lng":127.1120173},{"lat":37.1628648,"lng":127.111953},{"lat":37.164273,"lng":127.111769},{"lat":37.164273,"lng":127.111769}],"banner":[]}},{"name":"동탄역 센트럴푸르지오","addr":"경기도 화성시 동탄구 청계동 538","addrClean":"경기도 화성시 동탄구 청계동 538","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":30,"bQty":0,"postDate":"2026년 11월 4일 17시 05분","note":"동탄역 센트럴 푸르지오(30장/110000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/19lAmzW9wu6FJ7oTVliTtX6XzcvhHiIOf=w1200","https://lh3.googleusercontent.com/d/1Xgld7RKCcnJ_RNVz-7xD3L_vNCLXScH8=w1200","https://lh3.googleusercontent.com/d/1naK7o_JKjtmtCIyqEvjJw7H7vB4w4-iT=w1200","https://lh3.googleusercontent.com/d/1shjviX9FcJFF50gBq61EaA72nbQgMz7k=w1200","https://lh3.googleusercontent.com/d/1RbwW3yIXYmNftn7ed6f5YeIJM8qbHdF7=w1200","https://lh3.googleusercontent.com/d/1hy_2XJ5xfh_DLJCIPMG9VvsUPV0QGIEZ=w1200","https://lh3.googleusercontent.com/d/1aVq_zh-6nCAsndd85rQ8pKATRjI-0cgU=w1200","https://lh3.googleusercontent.com/d/1tWSYIxux7Ri4pHj4YfS3hoYRA4hVuYbo=w1200","https://lh3.googleusercontent.com/d/1zgOpFmaVPMDetvVWTrznkziUnl7D1Smg=w1200","https://lh3.googleusercontent.com/d/1hZtarCTg522Y0kSxzd-umxZvtKBGOOtx=w1200","https://lh3.googleusercontent.com/d/1-HRMPnR2B0zv5r-H5VJ_V3Ol-JD278dp=w1200","https://lh3.googleusercontent.com/d/1uXZ1Bv1DNuwo2uwwfC51l6DCEn-L9zqM=w1200","https://lh3.googleusercontent.com/d/1u0MHhK49oS2Z_51E1fZzUir4DEUT6yHx=w1200","https://lh3.googleusercontent.com/d/134qY2U-yWbtaAG97v_5ChpdTT6cE4AOc=w1200","https://lh3.googleusercontent.com/d/1vEmx6DTVjkrSEHKDH3rljrTjW8J2nZf8=w1200","https://lh3.googleusercontent.com/d/1lSppZ4k-6f0XoHgfTtwd1jKv7R4HNoA7=w1200","https://lh3.googleusercontent.com/d/1efcEF1hASfQPcw8-5Jm6IhO9_9bD3gHf=w1200","https://lh3.googleusercontent.com/d/1EKFPuGrOaBR4kQy_jB_zayDjciP42GrG=w1200","https://lh3.googleusercontent.com/d/1ELa_peQpmPr3AlGj08stYy6OePVPGjHD=w1200","https://lh3.googleusercontent.com/d/1e_HwoM_NAWHn9dyKb6bLX0akk2Zd3Rvf=w1200","https://lh3.googleusercontent.com/d/1hIO3SykMCtmdDTqRM6V6Ep8VaszxiEwU=w1200","https://lh3.googleusercontent.com/d/1OmVCbAQ8HXRSbf7J-8KSi0jf5A06bV4-=w1200","https://lh3.googleusercontent.com/d/1DC9qMvLeJC3fc77LzcDSBBVg9fw4DTcF=w1200","https://lh3.googleusercontent.com/d/1iUHtYvvAF1ih4VR99eHhLk7h1bxnfU9d=w1200","https://lh3.googleusercontent.com/d/1bGWW44R2FrX4aW_m7Ym7WDqYamTsNh7e=w1200","https://lh3.googleusercontent.com/d/18l6BwFq_Z-aqc_2Il4yW9eSa85I_qTCg=w1200","https://lh3.googleusercontent.com/d/1l_ZHeuyAop7Hm80OqUE5GmVGcqJvvHJi=w1200","https://lh3.googleusercontent.com/d/1lMucSF-cVuv03YBvEfTZdRcAwODVBSCk=w1200","https://lh3.googleusercontent.com/d/11Uu6AZxwd4OW-o9Mrwer1G4n4IRGJMcX=w1200","https://lh3.googleusercontent.com/d/1UQmeQcp3RTbInUFngamI3H7u7mJLKwXa=w1200","https://lh3.googleusercontent.com/d/1mUo8EqIMwOVi72aHm-zMw9nBzhgTqTwy=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1ZtYyp8l_Ekx5EihRIi-Eu_EUR9ydJx8x","gps":{"poster":[{"lat":37.1973882,"lng":127.1157264},{"lat":37.1970735,"lng":127.1165986},{"lat":37.1975897,"lng":127.1150229},{"lat":37.1977201,"lng":127.1156393},{"lat":37.1980028,"lng":127.115101},{"lat":37.1977201,"lng":127.1156393},{"lat":37.1973974,"lng":127.1168004},{"lat":37.1973318,"lng":127.1166114},{"lat":37.1973318,"lng":127.1166114},{"lat":37.1967229,"lng":127.1174789},{"lat":37.1971863,"lng":127.1163095},{"lat":37.1959333,"lng":127.1169731},{"lat":37.1969607,"lng":127.1159701},{"lat":37.1977201,"lng":127.1156393},{"lat":37.1990908,"lng":127.1166446},{"lat":37.1966784,"lng":127.1149224},{"lat":37.1990908,"lng":127.1166446},{"lat":37.1973121,"lng":127.1155686}],"banner":[]}},{"name":"나노시티역 롯데캐슬_1주차","addr":"경기도 화성시 병점구 반월동 973","addrClean":"경기도 화성시 병점구 반월동 973","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":35,"bQty":0,"postDate":"","note":"11/24 자리없음","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1rS-LgbJSp-fmu1S9PEn8_wm6Ri7khEet","gps":{"poster":[],"banner":[]}},{"name":"나노시티역 롯데캐슬_2주차","addr":"경기도 화성시 병점구 반월동 973","addrClean":"경기도 화성시 병점구 반월동 973","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":35,"bQty":0,"postDate":"2026년 11월 10일 09시 46분","note":"나노시티역 롯데캐슬(24장/55000원/직접게시/1주접수 완료)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1kT5EKOowzgnO2eopUP5OyYPKOuv4mv5X=w1200","https://lh3.googleusercontent.com/d/1E_osjTaDxZQtFS74PxmucSDM3wt6-o1t=w1200","https://lh3.googleusercontent.com/d/1imo73QsLMYRoneVju9swHcW26Qww7l6K=w1200","https://lh3.googleusercontent.com/d/1_abzs4x95bvTNCdvwVVoM2qQMygyrq-f=w1200","https://lh3.googleusercontent.com/d/1UWbdDzY4yGWaqc7_OSbQDlOPUg11VTKQ=w1200","https://lh3.googleusercontent.com/d/1DRRlU5rCHG20vsJAIW-bPuohLWgHB14q=w1200","https://lh3.googleusercontent.com/d/1bPxSNyyaFZHnnZ9Z-z_SBqEKc2R6-7uV=w1200","https://lh3.googleusercontent.com/d/10E0lkQPPCJU3V6F3euCf6q-xOzG5nbRF=w1200","https://lh3.googleusercontent.com/d/1I6Zg9c1EFd7WYWc_75NaqE29NsFCdRIk=w1200","https://lh3.googleusercontent.com/d/10ggfJQnadiwMnddl0affKNdGULyaw-pm=w1200","https://lh3.googleusercontent.com/d/1DULlMx840q_4udSTPRXqyeQ3Gr4yVmAF=w1200","https://lh3.googleusercontent.com/d/1aQPV-1Y63sm378ne0DUQ-Nf0ayHdQazC=w1200","https://lh3.googleusercontent.com/d/1YrF_Fc8eKMYaGpQ1wLiDmRjHkNyMSLVP=w1200","https://lh3.googleusercontent.com/d/13KPUaC1eaF5kLqi28P2cLolrz8Uw_hr7=w1200","https://lh3.googleusercontent.com/d/10kvVD-tNKRKHj77U5mdohWA8TfZtGoLR=w1200","https://lh3.googleusercontent.com/d/1qWYGtQnTbe4Ul4NrUe9feD7Uqw3_IFZN=w1200","https://lh3.googleusercontent.com/d/1LNR0ffgLA92Vih_CJasBBvZuZJ92wugO=w1200","https://lh3.googleusercontent.com/d/158685zreuLiW06NO5Cy5F4dctAi3vu99=w1200","https://lh3.googleusercontent.com/d/1PxdZQUeN7XhpQQCBZOOpDo6TMZ-E-3Eo=w1200","https://lh3.googleusercontent.com/d/1XQbwNSf_3zOJsd9ORPgJq3wZnWGrX8O6=w1200","https://lh3.googleusercontent.com/d/1WRlVJBvtmgbe9HyBgpl04muKl8GeXb6o=w1200","https://lh3.googleusercontent.com/d/1_2qreh2rhiRLUuJ0jeLFLvemDEtxRBdn=w1200","https://lh3.googleusercontent.com/d/1aKgfuEAH1wwzxZUZ1uXeRcMvgEuaIw8T=w1200","https://lh3.googleusercontent.com/d/1OPrqOEReUsUvEi32D-YDNOjhYv6Alokj=w1200","https://lh3.googleusercontent.com/d/1d-ln_5jPjE3AG9VSsHEKWQtIS4Aefo7V=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1k4ETpSNdFOYbyGk9ktEoahkElqfULX_R","gps":{"poster":[{"lat":37.2271763,"lng":127.0623887},{"lat":37.2276233,"lng":127.0608956},{"lat":37.2279772,"lng":127.0618215},{"lat":37.2279772,"lng":127.0618215},{"lat":37.2279529,"lng":127.0619545},{"lat":37.2278482,"lng":127.0611954},{"lat":37.2279446,"lng":127.0607097},{"lat":37.2279301,"lng":127.0604159},{"lat":37.2276887,"lng":127.0597999},{"lat":37.2276796,"lng":127.0597746},{"lat":37.2273894,"lng":127.0591661},{"lat":37.2278666,"lng":127.0604825},{"lat":37.2274701,"lng":127.0601625},{"lat":37.2270811,"lng":127.0601232},{"lat":37.2275401,"lng":127.0608541},{"lat":37.2275401,"lng":127.0608541},{"lat":37.2273628,"lng":127.0612436},{"lat":37.2295463,"lng":127.0640148},{"lat":37.2295463,"lng":127.0640148},{"lat":37.2276467,"lng":127.0621206},{"lat":37.2275034,"lng":127.0620364}],"banner":[]}},{"name":"신동탄 포레자이","addr":"경기도 화성시 병점구 반월동 974","addrClean":"경기도 화성시 병점구 반월동 974","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":72,"bQty":0,"postDate":"2026년 11월 3일 16시 04분","note":"신동탄 포레자이(2장/220000원/전자게시판 접수)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1esZo-wOK90f-5xB5V9ZoJ8g2mny-oTW2=w1200","https://lh3.googleusercontent.com/d/1TEaQ_3y1d0KX3Xc-LovfMKfQSt415poP=w1200","https://lh3.googleusercontent.com/d/19ujkrw3LQnRQDDWv6QOyWUqq5oq1aVYD=w1200","https://lh3.googleusercontent.com/d/11vWlD2_QQ6t_nxcV_YcNQN3g6AALwJ_Y=w1200","https://lh3.googleusercontent.com/d/12SHeireB7bLqe_iKPunea5MVDhYeUUPU=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1aWGn7IH2nklK41cQMxWDIzcCnQ444yTG","gps":{"poster":[{"lat":37.2374963,"lng":127.063781},{"lat":37.2394895,"lng":127.0658576},{"lat":37.2396395,"lng":127.0660186},{"lat":37.2396395,"lng":127.0660186},{"lat":37.2396202,"lng":127.0660026}],"banner":[]}},{"name":"반정아이파크캐슬 5단지","addr":"경기도 화성시 병점구 반정동 637","addrClean":"경기도 화성시 병점구 반정동 637","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":90,"bQty":0,"postDate":"2026년 11월 4일 11시 43분","note":"동탄역 센트럴 푸르지오(30장/110000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1wvKSlhJ7nLh1RBLu23DATwjN33mBtAY0=w1200","https://lh3.googleusercontent.com/d/19DO6da6oEqrEd12f7gM-9Lme0hSOsMMd=w1200","https://lh3.googleusercontent.com/d/1vgTqdl4cpi1COfRKG8vloFdFcJ-SYHOr=w1200","https://lh3.googleusercontent.com/d/10SnU--dMELA7wKBoVDjpfLAAUXWjaLGy=w1200","https://lh3.googleusercontent.com/d/1hpOXZGaOfHUWuCti6WcXD5fzsr0p8QJl=w1200","https://lh3.googleusercontent.com/d/157HNFp5bGLbYTu2haUCEBXWVWogCo7FM=w1200","https://lh3.googleusercontent.com/d/1_4TTkdezQD7g3WIqInETU2hm-M5xnShs=w1200","https://lh3.googleusercontent.com/d/13qd5goOXoq_l4xzU4GQ-UZ9M1g7JeSWw=w1200","https://lh3.googleusercontent.com/d/1TQqgsShiAr4Ky31fILfvDhQjCJsb-zhw=w1200","https://lh3.googleusercontent.com/d/1DMYwCO89GKwfYeuWgb0QXEjlfn783QqT=w1200","https://lh3.googleusercontent.com/d/1Cve5Bv7fCCBhiRzj_KJRelbKeMkyuiwi=w1200","https://lh3.googleusercontent.com/d/1a-KS_b9PN9Q0H7ByXc6UzygtQlgWnFZ9=w1200","https://lh3.googleusercontent.com/d/1pCKZQfksPaItt2mEj0c6X2JCup_J58Os=w1200","https://lh3.googleusercontent.com/d/1n1dL9Ddebmc11sOM19Cao4V6qOqCDxH9=w1200","https://lh3.googleusercontent.com/d/1z3KkeFgJdXSec8scqt4gcDyW0XAab3QP=w1200","https://lh3.googleusercontent.com/d/1C1aBHEHemAiti_Q4UhRdhMrHwj-yBzep=w1200","https://lh3.googleusercontent.com/d/1ieDOgkaGk5mZIqzDoO8M0iIjEdaA9hvw=w1200","https://lh3.googleusercontent.com/d/1o14b7SRIZeV2QzUEhroLUqS5VLNqCNgg=w1200","https://lh3.googleusercontent.com/d/1bFApCw3ASNavht9FKm8qPgTweyGNmVYH=w1200","https://lh3.googleusercontent.com/d/1WsjGZ-SwoRgzdQW6l0bGki22OLms5OmQ=w1200","https://lh3.googleusercontent.com/d/1JktdlA3SHzlL6jAlkdbmjU7LT1Xm79Ev=w1200","https://lh3.googleusercontent.com/d/16zJrAZ2UQUV2wWQpfhAk9vcw68DM8IEB=w1200","https://lh3.googleusercontent.com/d/17zFSM59rdddX665P2yosKQTgC1QeLFhi=w1200","https://lh3.googleusercontent.com/d/1ZpYxEbiAfA-TtXSafcdPoVCwcj_zxawP=w1200","https://lh3.googleusercontent.com/d/1TfW5X8Z4Mu1I27Qx-vAF_6eNhEQJ3WMO=w1200","https://lh3.googleusercontent.com/d/1ElHFBX7Qba_v5z5tc3FT-QrdhNCQlWK2=w1200","https://lh3.googleusercontent.com/d/13NfXloQX0sGnaRVJfBgfu51um7bgHnGE=w1200","https://lh3.googleusercontent.com/d/1YwbGT8Vl2AshTgnGyysm_xQaZoCP0Xs5=w1200","https://lh3.googleusercontent.com/d/1357KAUIzSGWPjeAaO6JhzSQyZOpyJniV=w1200","https://lh3.googleusercontent.com/d/1u04qanXGZEXwsie3LfxX7NmnNv8SaNZr=w1200","https://lh3.googleusercontent.com/d/1Cu4xUxXi-a7F9a-JwZrCvcaslLbTe1er=w1200","https://lh3.googleusercontent.com/d/1RsEYEglIyrnLLVFhuxQx8j5IIP2RYVOA=w1200","https://lh3.googleusercontent.com/d/1ifrp8SHHE_QuydxnGZfLyUoyA97n3-Ky=w1200","https://lh3.googleusercontent.com/d/1o_kMFV0ilYQMIuGVxncmPnmVa6NCqlwR=w1200","https://lh3.googleusercontent.com/d/1TIRFyJPYmIoPWfKQsAs_6OjIvvf6DfWq=w1200","https://lh3.googleusercontent.com/d/1leZRf9_qclZEjm5f5Z3NpdTYKeDnZyNz=w1200","https://lh3.googleusercontent.com/d/1BKKVjn9y34E4JEfH_cqcfHB8v6CseBCh=w1200","https://lh3.googleusercontent.com/d/1uV2Z4qJsa18kLoROy42TSWwVzhJx-fGe=w1200","https://lh3.googleusercontent.com/d/1rfR11EuOAhosAl4nENWxTLnoQC8zFCTn=w1200","https://lh3.googleusercontent.com/d/1-vWiCDGj1CgMC5U8AdcDV3GM-jCwYDIF=w1200","https://lh3.googleusercontent.com/d/1FDLdX1wlmy1clPK6cLVItvdA7yUSvNl9=w1200","https://lh3.googleusercontent.com/d/1mT-febV-vb2FSng29RgZ0l-RG6HlnR_K=w1200","https://lh3.googleusercontent.com/d/18nSPlwUeYObEJJnt54fNia7F5lZpAO-W=w1200","https://lh3.googleusercontent.com/d/13dCU8TyKe1w4lzCW43PkHBg7nCTh8AnV=w1200","https://lh3.googleusercontent.com/d/1DHGsc_Gn_oWDIt_ZPX1TfVCTh46vODuh=w1200","https://lh3.googleusercontent.com/d/1R0jLCOyPnVVmW-Zg1plF1bJjqQtatklz=w1200","https://lh3.googleusercontent.com/d/1z5a3PGq93mH344rgDw3PBAgRv4jFk-uB=w1200","https://lh3.googleusercontent.com/d/1cnQPU0523HDi9FZEVyvEX_FfY7rx_-q5=w1200","https://lh3.googleusercontent.com/d/1s_6LxOr01cq9Bsz7BDHi3tcLXb_2MvMF=w1200","https://lh3.googleusercontent.com/d/1d5l2b5PLg3Bf_euGecPijNYqp0-3Neie=w1200","https://lh3.googleusercontent.com/d/1qMwrpjuzx0fJNpucm3DUJIEottLOguWW=w1200","https://lh3.googleusercontent.com/d/11CAnVDYhriARTlYV0EojXmCI2A5kb6PC=w1200","https://lh3.googleusercontent.com/d/13gGY2O6d_OPjmlwgr4LkcEPJPXt_c-RG=w1200","https://lh3.googleusercontent.com/d/1pgv_s1sm_cquBAHNsjbXXtpL3VMvxqiB=w1200","https://lh3.googleusercontent.com/d/1gpHxifvFlwugYCMDjkXNNH2EWvOHUnMR=w1200","https://lh3.googleusercontent.com/d/1XPbJljjH1NKuvm33lIMUpzo5nJWrymFQ=w1200","https://lh3.googleusercontent.com/d/1uRbeB1guJvvfsQhPBoDMB5Uo2vhlc4jt=w1200","https://lh3.googleusercontent.com/d/13kf_hosZDB3YA2jN1wCNoJOQbf3JUImM=w1200","https://lh3.googleusercontent.com/d/13UUvSIvEWx_oqODk9B3ML0x-yRTsA13V=w1200","https://lh3.googleusercontent.com/d/1itgCyvYaUe9AyHhxXu8Y5FglAWoZ8-TJ=w1200","https://lh3.googleusercontent.com/d/14uDdtPY8UCOs6ZVofyxuyajscEww3qPz=w1200","https://lh3.googleusercontent.com/d/1PPtvVKtXQzz2LcjIUwrmkSTIWR0kdeiV=w1200","https://lh3.googleusercontent.com/d/14mUmJf3YbPX4CjwytU2oxiyoVBBDwpzi=w1200","https://lh3.googleusercontent.com/d/1qXuy1VVbH9gaYNk-eA_HojN-Scovkbgr=w1200","https://lh3.googleusercontent.com/d/1iRTPhVe3D7TYV4-eYi_uA7P_sPrh_elI=w1200","https://lh3.googleusercontent.com/d/1RtZIqU9ngK7Hnb5DqfFscEhxWGYXs_aB=w1200","https://lh3.googleusercontent.com/d/1OqeL-zBgNNgIlaaxl6Eh_EHguTT_azLe=w1200","https://lh3.googleusercontent.com/d/1MBLv7JZe5PIKf2lRTGu7-gRoz3ytdBJr=w1200","https://lh3.googleusercontent.com/d/1nIDMZlLsFCa5bEjIOeod_1fUS4nHNZnM=w1200","https://lh3.googleusercontent.com/d/18OOW2w-ncT3YEy_J4zD_r3aHWyKdYy8s=w1200","https://lh3.googleusercontent.com/d/1MAAAAEa04AKWHB0zJ7OEpGlqidjDwFJz=w1200","https://lh3.googleusercontent.com/d/1FQms7tAX3xXBCJbhSxIeL5MsuRmxHk2w=w1200","https://lh3.googleusercontent.com/d/1sASNGUEWIPF-WGpD5b08h54dnFRz2jJ-=w1200","https://lh3.googleusercontent.com/d/1-901GERqpRMw8MliXDcp1AKOKvW3IaZ4=w1200","https://lh3.googleusercontent.com/d/1XplAL7YLnLnzAGLimK-iMKFL3g2tBcNR=w1200","https://lh3.googleusercontent.com/d/1NE5qvnY2VRrUSheZKaK4EPQ8-euf8dLE=w1200","https://lh3.googleusercontent.com/d/14Xl6_OuF6Gao1pyBA4XzePmiyoTPSgcj=w1200","https://lh3.googleusercontent.com/d/1Dpex3JCOzEgsTDwfNd1iGV8uBY0UXfLu=w1200","https://lh3.googleusercontent.com/d/1PSkmEPyA06nPdOlzXQ-L2iilH4hM6Osc=w1200","https://lh3.googleusercontent.com/d/1X_7fzEuqxI-PsQjuCGj1pJt4PADmdebB=w1200","https://lh3.googleusercontent.com/d/1upD_sBwFUzjG9I-bQnva-nzc9VKFzD6G=w1200","https://lh3.googleusercontent.com/d/1xBSxl46vKBjVOjsAgK0WtHYHLXaPLXv1=w1200","https://lh3.googleusercontent.com/d/13B01ikiPK8Sz20Au19aOMEGujBZGRuZ9=w1200","https://lh3.googleusercontent.com/d/13gioJFDcKdliE9EgwlXvsd2Ny8n4Zzl1=w1200","https://lh3.googleusercontent.com/d/1BhAUz71kMyNW9OHfIxB2h41L4njm_Sk3=w1200","https://lh3.googleusercontent.com/d/1hyGlDG8gHnhoCHyQKzorQHXWb1-EJzOq=w1200","https://lh3.googleusercontent.com/d/1DVUuh_WY7ARJr-IUPC-hrL3ZAiePzRcm=w1200","https://lh3.googleusercontent.com/d/1ahqgGy87Z7FzcTHrdOCCdOgt97Zs6gmI=w1200","https://lh3.googleusercontent.com/d/1Tu7cGTGjrFn5z2fBPXynZjAtUSXZPluL=w1200","https://lh3.googleusercontent.com/d/1YhjUd6jXB37aWZiJnI79jghVwEf8A2R7=w1200","https://lh3.googleusercontent.com/d/1EFBUAVR4Cm-Ke8uzu4OaQveBN8A7bOJX=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1L4WhI-Yrtg8IRedOedQgMCFkYpQF6w2U","gps":{"poster":[{"lat":37.2352742,"lng":127.0434938},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2362381,"lng":127.0432954},{"lat":37.2368966,"lng":127.0422143},{"lat":37.2362114,"lng":127.042542},{"lat":37.2363736,"lng":127.0423513},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2373344,"lng":127.0420607},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381005,"lng":127.0429974},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2385812,"lng":127.04302},{"lat":37.2386438,"lng":127.0428035},{"lat":37.2381541,"lng":127.0430243},{"lat":37.2383448,"lng":127.0431927},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2383448,"lng":127.0431927},{"lat":37.23645,"lng":127.0433874},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2359664,"lng":127.0455686},{"lat":37.2359664,"lng":127.0455686},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2381766,"lng":127.0418788},{"lat":37.2361519,"lng":127.0452623},{"lat":37.2361519,"lng":127.0452623},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2359664,"lng":127.04556859972222},{"lat":37.2356306,"lng":127.04513459972222},{"lat":37.2340615,"lng":127.04523319972222},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2345917,"lng":127.0450907},{"lat":37.2381766,"lng":127.04187879999999},{"lat":37.2360872,"lng":127.04360979972222}],"banner":[]}},{"name":"힐스테이트 봉담 프라이드시티","addr":"경기도 화성시 효행구 봉담읍 내리 882","addrClean":"경기도 화성시 효행구 봉담읍 내리 882","region":"경기","regionOrd":2,"subAddr":"화성시","pQty":85,"bQty":0,"postDate":"2026년 11월 10일 17시 44분","note":"힐스테이트 봉담 프라이드시티(85장/176000원/직접게시)","isDone":true,"photos":["https://lh3.googleusercontent.com/d/12tsEqFcX6HIwTy_LK0w8rujwjbksA2iG=w1200","https://lh3.googleusercontent.com/d/1QL5wFqf7N0EpH5mr6BXPuKWEeHo5zSVQ=w1200","https://lh3.googleusercontent.com/d/1vTIF7tUB46SAWR46F8RTcwoHKPvPAnE5=w1200","https://lh3.googleusercontent.com/d/1DlJ546Oxl5XF41V24dHRAfpvxYOVxlrc=w1200","https://lh3.googleusercontent.com/d/1gg1Kxswkvh9pzsmDKbTE8gyfkH4ywtv8=w1200","https://lh3.googleusercontent.com/d/1WxcSHkHrGZz9JdsE3rZbs57ytDO6kA_P=w1200","https://lh3.googleusercontent.com/d/1XjjJsUJcd-Vdwa5Nv8gWIWEu5AUiPdLj=w1200","https://lh3.googleusercontent.com/d/1aQUnOFC4pQLqBlMgO-eV9bkfe7yVLAQJ=w1200","https://lh3.googleusercontent.com/d/1IE4iEakpXNMBuD_kekZ6z1KG-mPpJ1UU=w1200","https://lh3.googleusercontent.com/d/1lzceJSgg61YLMj3YQS7XqQw3-ITD4_f6=w1200","https://lh3.googleusercontent.com/d/1WU86APCkS_-o0UU9spVwTS04ectTWNLi=w1200","https://lh3.googleusercontent.com/d/1CalJZLcwW-qiURUdzp_OZ6ChFO8_Y0Pw=w1200","https://lh3.googleusercontent.com/d/1q_wTT_YuBuZvbuQRd5Lzkao7MZjANMqJ=w1200","https://lh3.googleusercontent.com/d/1i8LJJREpJZ5fop33_4DN7ZLOrEAJ_0Nn=w1200","https://lh3.googleusercontent.com/d/1BujFhhNTwU0b5X0H98IiOim-1qsWvUKK=w1200","https://lh3.googleusercontent.com/d/1fwWOofeEXBwYpWYCOhFe0FtPaLj4HfQK=w1200","https://lh3.googleusercontent.com/d/1Yz95S1_3kZzPsGJA24JCRUm6mJJS2Yz9=w1200","https://lh3.googleusercontent.com/d/1h_-dIlaFdp4EkoxRoTYD5hWeRiPGQDbU=w1200","https://lh3.googleusercontent.com/d/1TGlNQlwIjHRFeVhu-INR1KaXnR4TkS1B=w1200","https://lh3.googleusercontent.com/d/19NfxH7WlwYdxsUFh-oa3-jrwYZhq_lWp=w1200","https://lh3.googleusercontent.com/d/1MMbfr2uDgG8FIsEW3IwGNNe8_WuhgAi5=w1200","https://lh3.googleusercontent.com/d/1JW7F9tENeMtw_M0U-b8FWmFK5r-9WrzK=w1200","https://lh3.googleusercontent.com/d/1FffxoYhlgO6nniqu34sb-EeXSx4HzosM=w1200","https://lh3.googleusercontent.com/d/1rX85z0yLtdSYvl5WGGFIOA7i5yV4PWw4=w1200","https://lh3.googleusercontent.com/d/1EaygnS3nb7VShAb2fOg8D5vooiEy_6uQ=w1200","https://lh3.googleusercontent.com/d/1oWELs_fq-DaJAO1WUbsUhIyu_sNOU6z1=w1200","https://lh3.googleusercontent.com/d/1IckIVsf0TkX46V14-8fWWe9mKrvtmNVR=w1200","https://lh3.googleusercontent.com/d/1VLdJLwEw62V-Bxhyo5-OgOaOHrjpmdiY=w1200","https://lh3.googleusercontent.com/d/1gyiI3k3AgwKIcyczo0ywEcjGi6F_4Jgz=w1200","https://lh3.googleusercontent.com/d/12obWSveFeVTPfXj84RXQglyHJXLuwqAX=w1200","https://lh3.googleusercontent.com/d/1iZE4we19c0AJarn13cNf-_D5YbFGMt6w=w1200","https://lh3.googleusercontent.com/d/1IIOMsiTxImlAo-lWSUne36WcQzRK88d-=w1200","https://lh3.googleusercontent.com/d/17ZWbodyApdI9Rg99VZEI19Djbfj1khC-=w1200","https://lh3.googleusercontent.com/d/1mVky-pMtly1Dq7kxcFCVqi_UtclLLLLe=w1200","https://lh3.googleusercontent.com/d/1IaubcxTZX9Qb4NzAd_ywj7YYCZ3kzmCc=w1200","https://lh3.googleusercontent.com/d/1bPf_be0wbM6uVbYktLVVUpyXXxf-4y1P=w1200","https://lh3.googleusercontent.com/d/1MZ9Z72u27mOEBOWhWwFN8iKhu9w6HJoP=w1200","https://lh3.googleusercontent.com/d/17JxdBK2xdSodi3Sm09q_uAWy3cLF3oEl=w1200","https://lh3.googleusercontent.com/d/1ctS3jFvsdS2ohEga8CCtebFBspap6NTd=w1200","https://lh3.googleusercontent.com/d/1qVLg8zYBrT1fH_7Bo3uaesK52fWc7Row=w1200","https://lh3.googleusercontent.com/d/1fahbE_aMaU1ex5hkwWFXaQcsjeZrnoe0=w1200","https://lh3.googleusercontent.com/d/14yG3s0P4HD6PrRknDqN8rHip9Xcfdrkr=w1200","https://lh3.googleusercontent.com/d/1IfSGPEUObgrIEnJbo-UlYa3ZUe25sLUs=w1200","https://lh3.googleusercontent.com/d/13yKBK1YGzELaxNRjlhVI30BrhO4qALMM=w1200","https://lh3.googleusercontent.com/d/142d0-zKqQUlwmuIeiseO57WY07tUt31s=w1200","https://lh3.googleusercontent.com/d/1EvrZXAY8kjc_Znq98JoZvWcUycnDt2-Z=w1200","https://lh3.googleusercontent.com/d/13s25noUzy9wjy25MsDqxuehhPbWIffvz=w1200","https://lh3.googleusercontent.com/d/1CMNVe7BL-JmBz_B6Oxa4AVqPUCscLs3_=w1200","https://lh3.googleusercontent.com/d/1YWZlfF18vH1s-v3n5GDzZs25YUO0dV0D=w1200","https://lh3.googleusercontent.com/d/1VbJPXcSCikqqtyEUiNpbZOc0YA2Swc3u=w1200","https://lh3.googleusercontent.com/d/1D7kkbd8e_wy8uzIxBLCctEvBUvhAnvlo=w1200","https://lh3.googleusercontent.com/d/1p6Qkri7iRNXdRhr3P99yoRS3Esvq2xtC=w1200","https://lh3.googleusercontent.com/d/1BLSCVSaOwpI7PcIfTWJeInpEHHTIaGgf=w1200","https://lh3.googleusercontent.com/d/1pHJTnYv807x4OK1GhzNnqSu5boFwmnek=w1200","https://lh3.googleusercontent.com/d/1wTQV127fPr2TWyCGdpq1G3EB3j8f5-ZG=w1200","https://lh3.googleusercontent.com/d/19eTu7504qD2GI1li_FrIuSoGK3s0jTaM=w1200","https://lh3.googleusercontent.com/d/1VW1g_s2tuK5jRgqoW2gAANRVlrceG5gL=w1200","https://lh3.googleusercontent.com/d/1FjRXulecaBf9thjb6YcJg9wrGjBf85a6=w1200","https://lh3.googleusercontent.com/d/1Y9fz8vSNJGPl6YBUDcmfrW5jWAm_vK73=w1200","https://lh3.googleusercontent.com/d/1RBAS9QtMgjgBA7Ff2HZ8Pc7OJehju9R2=w1200","https://lh3.googleusercontent.com/d/1Qvzn3UYD-pUFQJ7I7J-UcTHjv5lxiv-V=w1200","https://lh3.googleusercontent.com/d/1JDCDnpMIag5IkwV0H1KxtYRMSShnry6z=w1200","https://lh3.googleusercontent.com/d/1Q_IFXT7LlM54EUbdAYgq1DWjlz6oV6JD=w1200","https://lh3.googleusercontent.com/d/12nLx14JGyBD_u273azCutblVQYlpG1B5=w1200","https://lh3.googleusercontent.com/d/1kPOfsGNUmeOdYnZYUX8N_ApBlNv-s0JY=w1200","https://lh3.googleusercontent.com/d/1ptv346SfxLX27RY5TvkU4SXai4VxEj_Q=w1200","https://lh3.googleusercontent.com/d/1jYjpI23Kj9GdLyBDxE0DTvGhK6OSC2I_=w1200","https://lh3.googleusercontent.com/d/1xp9DjfQZKNMfQw6zeZB60BTtlv9zy169=w1200","https://lh3.googleusercontent.com/d/1TB7NrhUN9dLajkkGeKPPc6IAnSCyZjAO=w1200","https://lh3.googleusercontent.com/d/1ur9epmrCF98HDBblRkdd1JfkDVB4zwTR=w1200","https://lh3.googleusercontent.com/d/1KQVn1ROHb5q_sWScs9r561Ne-676tPL7=w1200","https://lh3.googleusercontent.com/d/16vNz8w7c1CE4_fAvhvG5ZNDw9B8RaBGq=w1200","https://lh3.googleusercontent.com/d/1bFRy8vQC0rbVXQn1QYdaycc9blSvVG1u=w1200","https://lh3.googleusercontent.com/d/1s4mzlAeVHAg7LIE76n7hNnbLQojzq5D6=w1200","https://lh3.googleusercontent.com/d/1iyDAll0IZbLxGlthx8IFjeQ4MKVI2Dz0=w1200","https://lh3.googleusercontent.com/d/1kNu_wpKnbd4XNPPvxSYjzqmBKShgKvaY=w1200","https://lh3.googleusercontent.com/d/18Pr62DIDDPQLYr3ii03HkMXoL9mg0irp=w1200","https://lh3.googleusercontent.com/d/1xmfi9cNrK3EX7uXGIxpY2fQjsiUNM972=w1200","https://lh3.googleusercontent.com/d/1DCF_G-adQAVIyklmUj2S6hwAzvwf47ZC=w1200","https://lh3.googleusercontent.com/d/1y_qyPLq3H66HwoR6jOTvFlHb6jKe50oY=w1200","https://lh3.googleusercontent.com/d/1DTyzNiWIytKUZ3zL2seWU9X2-vx3TTw6=w1200","https://lh3.googleusercontent.com/d/1wkMKd-SEPYobPTsGzxo2WlI8v_hZahrN=w1200","https://lh3.googleusercontent.com/d/1rhnY8i5AcAZQpB76iUiZdxx9Mc8hRLNE=w1200","https://lh3.googleusercontent.com/d/1BZqzeFBdb6WRsM_bL_GZcTugbG8IJQCH=w1200","https://lh3.googleusercontent.com/d/1PkXJK6NJTAFNLy17IoVYRXEvQIVGQ_km=w1200","https://lh3.googleusercontent.com/d/1O13ej2bD6bUMGR1_gSzUl2qM0tvWcK99=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1gGDL3O-VVkwYknl4QvIyhqQpoML5J6oA","gps":{"poster":[{"lat":37.2233368,"lng":126.9244744},{"lat":37.2245355,"lng":126.9239078},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2243599,"lng":126.9230064},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2252742,"lng":126.9257222},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2251059,"lng":126.9253862},{"lat":37.2253958,"lng":126.9253862}],"banner":[]}}]};
+window.fetch = function(){
+  return Promise.resolve({
+    json: function(){ return Promise.resolve(window.__INITIAL_REPORT_DATA__); },
+    text: function(){ return Promise.resolve(JSON.stringify(window.__INITIAL_REPORT_DATA__)); }
+  });
+};
+var WEB_APP_URL = "";
+var CAMP_KEY = "지수회계법인_파일럿_1차_화성시_10개단지";
+var NAVER_CLIENT_ID = "gcvbnnigi1";
+var AUTO_REFRESH_SEC = 300;
+
+function escHtml(s){if(!s)return"";return s.toString().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+// 인쇄용 모드: URL에 ?print=1 이 있으면 학교당 사진 4장으로 제한 + eager 로드
+try{window._printMode=(new URLSearchParams(location.search)).get("print")==="1";}catch(e){window._printMode=false;}
+if(window._printMode){
+  document.documentElement.classList.add("print-mode");
+  document.body&&document.body.classList.add("print-mode");
+  document.addEventListener("DOMContentLoaded",function(){
+    var b=document.getElementById("printBanner");if(!b)return;
+    b.style.display="flex";
+    b.innerHTML='<div style="flex:1;min-width:240px"><div style="font-size:14px;font-weight:700;color:#1E3F75;margin-bottom:4px">📄 인쇄용 보고서 모드</div><div style="font-size:12px;color:#374151;line-height:1.5">학교당 사진을 <b>대표 8장</b>으로 제한해 PDF 저장이 빨라지도록 구성했습니다. 전체 사진은 일반 보고서 화면에서 확인 가능합니다.</div></div><button onclick="window.print()" style="display:inline-flex;align-items:center;gap:8px;background:#0D1B3E;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:inherit;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>인쇄 / PDF 저장 (Ctrl+P)</button>';
+  });
+}
+function openPrintMode(){
+  try{var u=new URL(location.href);u.searchParams.set("print","1");window.open(u.toString(),"_blank");}
+  catch(e){window.open(location.href+(location.search?"&":"?")+"print=1","_blank");}
+}
+// 인쇄 직전 lazy 사진 강제 로드 (Ctrl+P / 메뉴 인쇄 대응)
+window.addEventListener("beforeprint",function(){
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading="eager";});
+});
+
+function loadReportData(){
+  fetch(WEB_APP_URL+"?action=report_data&camp="+encodeURIComponent(CAMP_KEY))
+  .then(function(r){return r.json()})
+  .then(function(json){
+    if(json.status!=="ok"){showError(json.message||"데이터 로딩 실패");return}
+    renderReport(json);
+  })
+  .catch(function(err){showError("네트워크 오류: "+err.message)})
+}
+
+function showError(msg){
+  document.getElementById("reportContent").innerHTML=
+    '<div class="error-wrap"><div style="font-size:48px;margin-bottom:16px">⚠️</div>'
+    +'<div style="font-size:16px;font-weight:700">'+escHtml(msg)+'</div>'
+    +'<button class="refresh-btn" onclick="loadReportData()">다시 시도</button></div>';
+}
+
+function renderReport(data){
+  window._reportData=data;
+  var s=data.stats, schools=data.schools;
+  var mgrEl=document.getElementById("metaManager");if(data.manager){mgrEl.style.display="";document.getElementById("managerName").textContent="담당: "+data.manager;}else{mgrEl.style.display="";document.getElementById("managerName").textContent="좋은광고연구소";}
+  if(data.updatedAt){var updEl=document.getElementById("metaUpdated");updEl.style.display="";document.getElementById("updatedText").textContent="업데이트: "+data.updatedAt;}
+  var schoolsEl=document.getElementById("metaSchools");if(schoolsEl)schoolsEl.textContent=s.totalSchools+"개교 ("+s.regionText+")";
+  var h="";
+  h+='<div class="kpi-grid fade-in">';
+  h+='<div class="kpi-card schools"><div class="kpi-value">'+s.totalSchools+'</div><div class="kpi-label">대상 학교</div></div>';
+  h+='<div class="kpi-card poster"><div class="kpi-value">'+s.totalPoster+'</div><div class="kpi-label">포스터 (장)</div><div class="kpi-sub">완료 '+s.donePoster+' / 잔여 '+(s.totalPoster-s.donePoster)+'</div></div>';
+  h+='<div class="kpi-card banner"><div class="kpi-value">'+s.totalBanner+'</div><div class="kpi-label">현수막 (장)</div><div class="kpi-sub">완료 '+s.doneBanner+' / 잔여 '+(s.totalBanner-s.doneBanner)+'</div></div>';
+  h+='<div class="kpi-card progress"><div class="kpi-value">'+s.pct+'%</div><div class="kpi-label">진행률</div><div class="kpi-sub">'+s.doneSchools+'/'+s.totalSchools+'개교 완료</div></div>';
+  h+='</div>';
+  h+='<div class="progress-section fade-in" style="animation-delay:0.1s"><div class="progress-bar-wrap">';
+  h+='<div class="progress-header"><span class="progress-title">전체 진행 현황</span><span class="progress-pct">'+s.pct+'%</span></div>';
+  h+='<div class="progress-track"><div class="progress-fill" style="width:'+s.pct+'%"></div></div>';
+  h+='<div class="progress-detail"><span><span class="dot dot-done"></span>완료 '+s.doneSchools+'개교</span>';
+  h+='<span><span class="dot dot-remain"></span>잔여 '+s.remainSchools+'개교</span>';
+  h+='<span style="margin-left:auto;color:var(--text-secondary)">최종 업데이트 : '+data.updatedAt+'</span></div></div></div>';
+  var campDriveUrlSaved=data.campDriveUrl||"";
+  h+='<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap">';
+  if(campDriveUrlSaved){
+    h+='<a href="'+campDriveUrlSaved+'" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm);transition:opacity 0.15s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>전체 원본 사진 다운로드</a>';
+  }
+  if(!window._printMode){
+    h+='<button class="no-print" onclick="openPrintMode()" style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;color:#0D1B3E;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid #0D1B3E;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-sm);transition:opacity 0.15s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>인쇄용 보고서 (PDF용)</button>';
+  }
+  h+='</div>';
+  var gpsPoints=[];
+  for(var gi=0;gi<schools.length;gi++){
+    var gd=schools[gi].gps;
+    if(gd){
+      var pts=gd.poster||[];
+      for(var gj=0;gj<pts.length;gj++){
+        if(pts[gj].lat&&pts[gj].lng&&schools[gi].isDone)gpsPoints.push({name:schools[gi].name,lat:pts[gj].lat,lng:pts[gj].lng});
+      }
+    }
+  }
+  if(gpsPoints.length>0 && !window._printMode){
+    h+='<div class="section fade-in" style="animation-delay:0.11s"><div class="section-title">부착 위치 현황</div>';
+    h+='<div style="margin:0 16px 14px;padding:14px 16px;background:#FFF8E1;border:1px solid #FFE0B2;border-left:4px solid #E6940A;border-radius:8px;display:flex;gap:12px;align-items:flex-start">';
+    h+='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6940A" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+    h+='<div style="flex:1;font-size:13px;line-height:1.6;color:#7A5A00"><b style="display:block;font-size:13px;font-weight:800;color:#0D1B3E;margin-bottom:4px">부착 위치 현황 — 시범 운영 안내</b>본 지도는 현재 시범 운영 단계로, 일부 학교의 GPS 정보가 수집되지 않을 수 있는 점 양해 부탁드립니다. 정확한 부착 현장은 아래 <b>학교별 상세 사진</b>을 참고해 주시기 바라며, 지속적인 시스템 안정화를 통해 모든 학교의 위치 정보를 제공할 수 있도록 개선해 나가겠습니다.</div>';
+    h+='</div>';
+    h+='<div class="map-wrap" style="padding:0 16px 16px"><div id="reportMap" style="width:100%;height:520px;border-radius:12px;border:1px solid var(--border);overflow:hidden"></div>';
+    h+='<div style="margin-top:10px;padding:10px 14px;background:#D4EDDA;border:1px solid #D4EDDA;border-radius:8px;font-size:12px;color:#0EA47A;display:flex;align-items:center;gap:8px">';
+    h+='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0EA47A" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>';
+    h+='GPS 및 사진은 1시간 간격으로 자동 업데이트 됩니다.<br><span style="color:#6B7280;font-weight:500">실내 깊은곳에서는 GPS가 수집되지 않습니다.</span>';
+    h+='</div></div></div>';
+  }
+  h+='<div class="section fade-in" style="animation-delay:0.12s"><div class="section-title">전체 학교 요약</div>';
+  h+='<div class="summary-table-wrap"><div style="overflow-x:auto"><table class="summary-table">';
+  h+='<thead><tr><th>No.</th><th>학교이름</th><th>주소</th><th>포스터</th><th>현수막</th><th>부착일시</th><th>상태</th><th>부착장소 및 특이사항</th></tr></thead><tbody>';
+  var SVG_DONE='<span class="school-status status-done" style="display:inline-flex;font-size:12px;padding:2px 8px"><svg width="12" height="12" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#0EA47A"/><path d="M7 11l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>';
+  var SVG_PENDING='<span class="school-status status-pending" style="display:inline-flex;font-size:12px;padding:2px 8px"><svg width="12" height="12" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#D1D5DB" stroke-width="2"/></svg>대기</span>';
+  for(var i=0;i<schools.length;i++){
+    var sc=schools[i];
+    var pq=typeof sc.pQty==="number"&&sc.pQty>0?sc.pQty:"-";
+    var bq=typeof sc.bQty==="number"&&sc.bQty>0?sc.bQty:"-";
+    var dateCell=sc.postDate?'<td class="date-text">'+escHtml(sc.postDate)+'</td>':'<td style="color:var(--text-muted)">-</td>';
+    var noteText=sc.note||"";
+    var noteCell=noteText?'<td class="summary-note">'+escHtml(noteText)+'</td>':'<td class="summary-note" style="color:var(--text-muted)">-</td>';
+    h+='<tr><td>'+(i+1)+'</td><td><a href="#school-'+(i+1)+'" style="color:var(--accent);text-decoration:none;font-weight:700;cursor:pointer" onclick="event.preventDefault();var el=document.getElementById(\'school-'+(i+1)+'\');if(el)el.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+escHtml(sc.name)+'</a></td><td class="region-tag">'+escHtml(sc.region+" "+sc.subAddr)+'</td>';
+    h+='<td'+(pq!=="-"?' class="qty-poster"':"")+">"+pq+'</td>';
+    h+='<td'+(bq!=="-"?' class="qty-banner"':"")+">"+bq+'</td>';
+    h+=dateCell+'<td>'+(sc.isDone?SVG_DONE:SVG_PENDING)+'</td>'+noteCell+'</tr>';
+  }
+  h+='</tbody><tfoot><tr><td></td><td>합계 '+s.totalSchools+'개교</td><td></td><td class="qty-poster">'+s.totalPoster+'장</td><td class="qty-banner">'+s.totalBanner+'장</td><td></td><td></td><td></td></tr></tfoot></table></div></div>';
+  h+='</div>';
+  h+='<div class="section fade-in" style="animation-delay:0.15s"><div class="section-title">학교별 부착 결과</div>';
+  var curRegion="", regionCounts={};
+  for(var rc=0;rc<schools.length;rc++)regionCounts[schools[rc].region]=(regionCounts[schools[rc].region]||0)+1;
+  var doneRegionCounts={};
+  for(var drc=0;drc<schools.length;drc++){if(schools[drc].isDone)doneRegionCounts[schools[drc].region]=(doneRegionCounts[schools[drc].region]||0)+1;}
+  var TOGGLE_SVG='<svg class="card-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  for(var si=0;si<schools.length;si++){
+    var sc2=schools[si];
+    if(sc2.region!==curRegion){if(curRegion)h+='</div>';curRegion=sc2.region;h+='<div class="region-group"><div class="region-label">'+curRegion+' <span class="region-count">'+regionCounts[curRegion]+'개교 (완료 '+(doneRegionCounts[curRegion]||0)+')</span></div>'}
+    var numBg=sc2.isDone?"var(--accent)":"var(--text-muted)";
+    var statusHtml2=sc2.isDone?'<div class="school-status status-done"><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#0EA47A"/><path d="M7 11l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</div>':'<div class="school-status status-pending"><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#D1D5DB" stroke-width="2"/></svg>대기</div>';
+    var qtyHtml2="";
+    if(sc2.pQty)qtyHtml2+='<div class="qty-item"><span class="qty-label">포스터</span><span class="qty-poster">'+sc2.pQty+'장</span></div>';
+    if(sc2.bQty)qtyHtml2+='<div class="qty-item"><span class="qty-label">현수막</span><span class="qty-banner">'+sc2.bQty+'장</span></div>';
+    var cardClass=sc2.isDone?"school-card card-done":"school-card card-pending";
+    var collapsed=sc2.isDone?"":"collapsed";
+    var toggleOpen=sc2.isDone?"open":"";
+    h+='<div id="school-'+(si+1)+'" class="'+cardClass+'">';
+    h+='<div class="school-card-header" onclick="toggleCard(this)"><div class="school-info"><div class="school-num" style="background:'+numBg+'">' +(si+1)+'</div><div><div class="school-name">'+escHtml(sc2.name)+'</div><div class="school-addr">'+escHtml(sc2.addr)+'</div></div></div><div class="header-qty">'+qtyHtml2+'</div>'+statusHtml2+TOGGLE_SVG+'</div>';
+    h+='<div class="card-body '+collapsed+'">';
+    if(sc2.isDone){
+      var noteText2=sc2.note||"";
+      h+='<div class="attach-info">';
+      if(sc2.postDate){h+='<div class="attach-info-item"><span class="attach-info-label">부착일시</span><span class="attach-info-value">'+escHtml(sc2.postDate)+'</span>';
+        h+='</div>';}
+      if(noteText2)h+='<div class="attach-info-item"><span class="attach-info-label">부착장소 및 특이사항</span><span class="attach-info-value">'+escHtml(noteText2)+'</span></div>';
+      h+='</div>';
+      var photos=sc2.photos||[];
+      if(photos.length>0){
+        var sc2GpsForLink=(sc2.gps&&sc2.gps.poster)||[];
+        h+='<div class="photo-section" style="padding-top:12px"><div class="photo-label" style="display:flex;align-items:center;gap:12px"><span>부착 사진</span>';
+        if(sc2GpsForLink.length>0)h+='<a href="javascript:void(0)" class="drive-link" onclick="event.stopPropagation();openSchoolMap(\''+escHtml(sc2.name)+'\','+JSON.stringify(sc2GpsForLink).replace(/"/g,"&quot;")+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>지도보기</a>';
+        h+='</div><div class="photo-grid">';
+        var maxPhotos=window._printMode?Math.min(photos.length,8):photos.length;
+        var loadingAttr=window._printMode?"eager":"lazy";
+        for(var pi=0;pi<maxPhotos;pi++){h+='<div class="photo-thumb" onclick="openLightbox(\''+photos[pi]+'\')"><img src="'+photos[pi]+'" alt="'+escHtml(sc2.name)+' 부착사진 '+(pi+1)+'" loading="'+loadingAttr+'" decoding="async" onerror="handleImgError(this)"></div>'}
+        h+='</div></div>';
+      }
+    } else {
+      h+='<div class="attach-info"><div class="attach-info-item"><span class="attach-info-label">상태</span><span class="attach-info-value" style="color:var(--text-muted)">부착 대기 중</span></div></div>';
+    }
+    h+='</div></div>';
+  }
+  if(curRegion)h+='</div>';
+  h+='</div>';
+  document.getElementById("reportContent").innerHTML=h;
+  if(gpsPoints.length>0&&typeof naver!=="undefined"&&naver.maps){
+    var mapEl=document.getElementById("reportMap");
+    if(mapEl){
+      var bounds=new naver.maps.LatLngBounds();
+      var map=new naver.maps.Map(mapEl,{center:new naver.maps.LatLng(36.5,127.5),zoom:7,zoomControl:false,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}});
+      (function addMapControls(){
+        mapEl.style.position="relative";
+        var btnStyle="position:absolute;right:10px;background:#fff;border:1px solid #D1D5DB;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.15);z-index:100;padding:0";
+        var fsBtn=document.createElement("button");fsBtn.type="button";fsBtn.title="전체화면";
+        fsBtn.style.cssText=btnStyle+";top:10px";
+        fsBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+        var fsExitSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>';
+        var fsEnterSvg=fsBtn.innerHTML;
+        fsBtn.onclick=function(){
+          var doc=document;
+          var isFs=doc.fullscreenElement||doc.webkitFullscreenElement;
+          if(isFs){var ex=doc.exitFullscreen||doc.webkitExitFullscreen;if(ex)ex.call(doc);}
+          else{var req=mapEl.requestFullscreen||mapEl.webkitRequestFullscreen;if(req)req.call(mapEl);else alert("전체화면 지원 안됨");}
+        };
+        function onFsChange(){
+          var isFs=document.fullscreenElement||document.webkitFullscreenElement;
+          fsBtn.innerHTML=isFs?fsExitSvg:fsEnterSvg;
+          setTimeout(function(){try{naver.maps.Event.trigger(map,"resize");}catch(e){}},200);
+        }
+        document.addEventListener("fullscreenchange",onFsChange);
+        document.addEventListener("webkitfullscreenchange",onFsChange);
+        mapEl.appendChild(fsBtn);
+        var locBtn=document.createElement("button");locBtn.type="button";locBtn.title="내 위치";
+        locBtn.style.cssText=btnStyle+";top:58px";
+        locBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>';
+        var myLocMarker=null;
+        locBtn.onclick=function(){
+          if(!navigator.geolocation){alert("이 브라우저는 위치 정보를 지원하지 않습니다");return;}
+          locBtn.disabled=true;locBtn.style.opacity="0.5";
+          navigator.geolocation.getCurrentPosition(function(pos){
+            var ll=new naver.maps.LatLng(pos.coords.latitude,pos.coords.longitude);
+            map.setCenter(ll);map.setZoom(15);
+            if(myLocMarker)myLocMarker.setMap(null);
+            var dot=document.createElement("div");
+            dot.style.cssText="width:16px;height:16px;background:#4A8ED6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(59,130,246,0.2),0 2px 6px rgba(0,0,0,0.3)";
+            myLocMarker=new naver.maps.Marker({position:ll,map:map,icon:{content:dot,anchor:new naver.maps.Point(8,8)},zIndex:999});
+            locBtn.disabled=false;locBtn.style.opacity="1";
+          },function(err){
+            alert("위치를 가져올 수 없습니다. 위치 권한을 확인해 주세요.");
+            locBtn.disabled=false;locBtn.style.opacity="1";
+          },{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+        };
+        mapEl.appendChild(locBtn);
+      })();
+      var activeInfoOverlay=null;
+      var allMarkerDots=[];
+      function getMarkerSize(z){return z<=7?10:z<=9?13:z<=11?16:18;}
+      for(var mi=0;mi<gpsPoints.length;mi++){
+        var pos=new naver.maps.LatLng(gpsPoints[mi].lat,gpsPoints[mi].lng);
+        bounds.extend(pos);
+        (function(pos2,name,map2){
+          var sz=getMarkerSize(map2.getZoom());
+          var color="#0EA47A";
+          var wrap=document.createElement("div");
+          wrap.style.cssText="width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer";
+          var dot=document.createElement("div");
+          dot.style.cssText="width:"+sz+"px;height:"+sz+"px;background:"+color+";border:2px solid #fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.35);transition:width .25s ease,height .25s ease";
+          wrap.appendChild(dot);
+          allMarkerDots.push(dot);
+          var marker=new naver.maps.Marker({position:pos2,map:map2,icon:{content:wrap,anchor:new naver.maps.Point(12,12)}});
+          var infoEl=document.createElement("div");
+          infoEl.style.cssText="padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.15)";
+          infoEl.textContent=name;
+          var infoOverlay=new naver.maps.Marker({position:pos2,map:map2,icon:{content:infoEl,anchor:new naver.maps.Point(0,30)},visible:false});
+          naver.maps.Event.addListener(marker,"click",function(e){if(activeInfoOverlay)activeInfoOverlay.setVisible(false);if(activeInfoOverlay===infoOverlay){activeInfoOverlay=null}else{infoOverlay.setVisible(true);activeInfoOverlay=infoOverlay}});
+        })(pos,gpsPoints[mi].name,map);
+      }
+      naver.maps.Event.addListener(map,"zoom_changed",function(){var ns=getMarkerSize(map.getZoom());for(var di=0;di<allMarkerDots.length;di++){allMarkerDots[di].style.width=ns+"px";allMarkerDots[di].style.height=ns+"px";}});
+      naver.maps.Event.addListener(map,"click",function(){if(activeInfoOverlay){activeInfoOverlay.setVisible(false);activeInfoOverlay=null}});
+      map.fitBounds(bounds);
+    }
+  }
+}
+
+function buildPlaceholder(text){
+  return '<div class="photo-thumb"><div class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>'+(text||"")+'</span></div></div>';
+}
+
+function openSchoolMap(name,gpsArr){
+  var existing=document.getElementById("schoolMapOverlay");
+  if(existing)existing.remove();
+  var overlay=document.createElement("div");
+  overlay.id="schoolMapOverlay";
+  overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+  var popup=document.createElement("div");
+  popup.style.cssText="background:#fff;border-radius:16px;width:90vw;max-width:700px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3)";
+  var header=document.createElement("div");
+  header.style.cssText="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #E5E7EB";
+  var titleDiv=document.createElement("div");
+  titleDiv.style.cssText="font-size:14px;font-weight:800";
+  titleDiv.innerHTML=escHtml(name)+" <span style=\"color:#0EA47A;font-size:12px\">GPS "+gpsArr.length+"건</span>";
+  var closeBtn=document.createElement("button");
+  closeBtn.textContent="\u2715";
+  closeBtn.style.cssText="background:none;border:none;font-size:20px;cursor:pointer;color:#9CA3AF;padding:4px";
+  closeBtn.addEventListener("click",function(){var el=document.getElementById("schoolMapOverlay");if(el)el.remove()});
+  header.appendChild(titleDiv);
+  header.appendChild(closeBtn);
+  var mapDiv=document.createElement("div");
+  mapDiv.style.cssText="width:100%;height:520px";
+  popup.appendChild(header);
+  popup.appendChild(mapDiv);
+  overlay.appendChild(popup);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.remove()});
+  document.body.appendChild(overlay);
+  var map=new naver.maps.Map(mapDiv,{center:new naver.maps.LatLng(gpsArr[0].lat,gpsArr[0].lng),zoom:15});
+  var bounds=new naver.maps.LatLngBounds();
+  for(var i=0;i<gpsArr.length;i++){
+    var pos=new naver.maps.LatLng(gpsArr[i].lat,gpsArr[i].lng);
+    bounds.extend(pos);
+    var el=document.createElement("div");
+    el.style.cssText="width:16px;height:16px;background:#0EA47A;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.3)";
+    new naver.maps.Marker({position:pos,map:map,icon:{content:el,anchor:new naver.maps.Point(8,8)}});
+  }
+  if(gpsArr.length>1)map.fitBounds(bounds);
+  var labelEl=document.createElement("div");
+  labelEl.style.cssText="padding:4px 10px;font-size:11px;font-weight:700;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.1)";
+  labelEl.textContent=name+" ("+gpsArr.length+"건)";
+  new naver.maps.Marker({position:new naver.maps.LatLng(gpsArr[0].lat,gpsArr[0].lng),map:map,icon:{content:labelEl,anchor:new naver.maps.Point(0,30)}});
+}
+
+function handleImgError(img){
+  var src=img.src;
+  var idMatch=src.match(/\/d\/([^=\/]+)/) || src.match(/[?&]id=([^&]+)/);
+  if(idMatch&&!img.dataset.retried){
+    img.dataset.retried="1";
+    img.src="https://drive.google.com/thumbnail?id="+idMatch[1]+"&sz=w1200";
+    return;
+  }
+  // v3.9.7: 재시도도 실패 → Drive에서 삭제된 사진이므로 썸네일 자체를 제거 + 번호 재카운트
+  try{
+    var thumb=img.closest(".photo-thumb");
+    var grid=thumb&&thumb.parentNode;
+    if(thumb)thumb.remove();
+    if(grid){
+      var remaining=grid.querySelectorAll(".photo-thumb img");
+      for(var i=0;i<remaining.length;i++){
+        var alt=remaining[i].alt||"";
+        remaining[i].alt=alt.replace(/\s\d+$/," "+(i+1));
+      }
+      if(remaining.length===0){var sec=grid.closest(".photo-section");if(sec)sec.style.display="none";}
+    }
+  }catch(e){}
+}
+function toggleCard(headerEl){
+  var card=headerEl.parentElement;
+  var body=card.querySelector(".card-body");
+  var toggle=headerEl.querySelector(".card-toggle");
+  if(body.classList.contains("collapsed")){
+    body.classList.remove("collapsed");
+    body.style.maxHeight=body.scrollHeight+"px";
+    if(toggle)toggle.classList.add("open");
+    setTimeout(function(){body.style.maxHeight="none"},350);
+  } else {
+    body.style.maxHeight=body.scrollHeight+"px";
+    body.offsetHeight;
+    body.classList.add("collapsed");
+    if(toggle)toggle.classList.remove("open");
+  }
+}
+function openLightbox(src){var lb=document.getElementById("lightbox");document.getElementById("lightbox-img").src=src;lb.classList.add("show");document.body.style.overflow="hidden"}
+function closeLightbox(){document.getElementById("lightbox").classList.remove("show");document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox()});
+
+loadReportData();
+if(!window._printMode){setInterval(loadReportData, AUTO_REFRESH_SEC * 1000);}
+
+</script>
+</body></html>
