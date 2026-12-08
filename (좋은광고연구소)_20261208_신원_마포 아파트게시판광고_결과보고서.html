@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>신원_마포 아파트게시판광고 결과보고서</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F9FAFB;--surface:#FFFFFF;--surface-alt:#F3F4F6;
+  --border:#E5E7EB;--border-light:#F3F4F6;
+  --text:#0D1B3E;--text-secondary:#6B7280;--text-muted:#6B7280;
+  --accent:#2D5DA1;--accent-light:#DBEAFE;--accent-lighter:#DBEAFE;
+  --positive:#0EA47A;--positive-light:#D4EDDA;--positive-bg:#D4EDDA;
+  --negative:#DC3545;--negative-light:#F8D7DA;--negative-bg:#F8D7DA;
+  --warning:#E6940A;--warning-light:#FFF3CD;--warning-bg:#FFF3CD;
+  --orange:#E6940A;--orange-light:#FFF3CD;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.07);
+  --r:14px;
+}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:#E5E7EB;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding:24px 16px}
+.report-page{max-width:1280px;margin:0 auto;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.06)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease both}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.skeleton{background:linear-gradient(90deg,var(--surface-alt) 25%,#E5E7EB 50%,var(--surface-alt) 75%);background-size:200% 100%;animation:pulse 1.5s ease-in-out infinite;border-radius:8px;height:20px}
+.report-header{background:linear-gradient(135deg,#1A1D27 0%,#374151 100%);color:#fff;padding:40px 0;position:relative;overflow:hidden}
+.report-header::before{content:"";position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.03),transparent 70%);pointer-events:none}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 24px;position:relative}
+.header-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.header-title{font-size:2rem;font-weight:900;letter-spacing:-0.04em;line-height:1.2}
+.header-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-top:6px;font-weight:500}
+.header-meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.meta-chip{background:rgba(255,255,255,0.08);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:6px}
+.meta-chip svg{width:14px;height:14px;opacity:0.5}
+.header-logo{position:absolute;top:20px;right:24px}
+.logo-mark{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px}
+.logo-text{font-size:13px;font-weight:900;color:rgba(255,255,255,0.7);letter-spacing:-0.03em}
+.live-indicator{display:inline-flex;align-items:center;gap:6px;background:rgba(5,150,105,0.15);border:1px solid rgba(5,150,105,0.2);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;color:#0EA47A}
+.live-dot{width:6px;height:6px;background:#0EA47A;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px;position:relative;z-index:1}
+.kpi-card{background:var(--surface);border-radius:var(--r);padding:24px 20px;box-shadow:var(--shadow-md);border:1px solid var(--border-light);text-align:center}
+.kpi-value{font-size:2.4rem;font-weight:900;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi-label{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:10px;text-transform:uppercase;letter-spacing:0.04em}
+.kpi-sub{font-size:12px;font-weight:600;margin-top:8px}
+.kpi-card .kpi-value{color:#0D1B3E}
+.kpi-card .kpi-sub{color:#2D5DA1}
+.kpi-card.progress{border-top:3px solid #0EA47A}
+.kpi-card.progress .kpi-value{color:#0EA47A;font-size:2.2rem}
+.kpi-card.progress .kpi-sub{color:#0EA47A}
+.progress-section{margin-top:32px}
+.progress-bar-wrap{background:var(--surface);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow-sm);border:1px solid var(--border-light)}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.progress-title{font-size:13px;font-weight:700;color:var(--text-secondary)}
+.progress-pct{font-size:22px;font-weight:900;color:var(--positive)}
+.progress-track{height:14px;background:var(--surface-alt);border-radius:7px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--positive));border-radius:7px;transition:width 0.8s ease}
+.progress-detail{display:flex;gap:24px;margin-top:12px;font-size:12px;color:var(--text-muted);font-weight:600}
+.progress-detail span{display:flex;align-items:center;gap:4px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-done{background:var(--positive)}.dot-remain{background:var(--border)}
+.section{margin-top:36px}
+.section-title{font-size:13px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--border)}
+.region-group{margin-bottom:24px}
+.region-label{font-size:16px;font-weight:800;color:var(--text);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border-light);display:flex;align-items:center;gap:8px}
+.region-count{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-lighter);padding:2px 8px;border-radius:10px}
+.summary-table-wrap{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);overflow:hidden}
+.summary-table{width:100%;border-collapse:collapse}
+.summary-table thead th{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;padding:10px 14px;text-align:left;background:var(--surface-alt);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:5;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+.summary-table thead th:nth-child(n+4){text-align:center}
+.summary-table tbody td{font-size:14px;padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary);vertical-align:middle}
+.summary-table tbody td:first-child{font-weight:700;color:var(--text);text-align:center}
+.summary-table tbody td:nth-child(n+4){text-align:center}
+.summary-table tbody tr:last-child td{border-bottom:none}
+.summary-table tbody tr:hover td{background:var(--accent-lighter)}
+.summary-table tfoot td{font-size:14px;font-weight:800;padding:10px 14px;background:var(--surface-alt);color:var(--text);border-top:1px solid var(--border)}
+.summary-table tfoot td:nth-child(n+4){text-align:center}
+.region-tag{font-size:12px;font-weight:600;color:var(--text-muted)}
+.summary-note{font-size:12px;color:var(--text-muted);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-text{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
+.school-card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);overflow:hidden;margin-bottom:16px;transition:all 0.3s ease}
+.school-card.card-done{opacity:1}
+.school-card.card-pending{opacity:0.7}
+.school-card.card-pending .school-card-header{border-bottom:none}
+.school-card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background 0.15s;gap:12px;user-select:none}
+.school-card-header:hover{background:var(--surface-alt)}
+.card-body{overflow:hidden;transition:max-height 0.35s ease,opacity 0.25s ease}
+.card-body.collapsed{max-height:0!important;opacity:0;padding:0}
+.card-toggle{width:20px;height:20px;flex-shrink:0;transition:transform 0.25s ease;color:var(--text-muted)}
+.card-toggle.open{transform:rotate(180deg)}
+.header-qty{display:flex;align-items:center;gap:12px;margin-left:auto;margin-right:12px;flex-shrink:0}
+.school-info{display:flex;align-items:center;gap:12px}
+.school-num{width:28px;height:28px;background:var(--accent);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.school-name{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.school-addr{font-size:12px;color:var(--text-muted);margin-top:1px}
+.school-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.status-done{background:var(--positive-bg);color:var(--positive)}
+.status-pending{background:var(--surface-alt);color:var(--text-muted)}
+.qty-header{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--border-light);background:var(--surface-alt)}
+.qty-item{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.qty-item .qty-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+.qty-poster{color:#1E3F75}.qty-banner{color:var(--orange)}
+.attach-info{padding:12px 20px;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid var(--border-light)}
+.attach-info-item{display:flex;align-items:center;gap:6px}
+.attach-info-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+.attach-info-value{font-weight:700;color:var(--text)}
+.photo-section{padding:0 20px 16px}
+.photo-label{font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.photo-thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--surface-alt);position:relative;cursor:pointer;border:1px solid var(--border-light)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.2s}
+.photo-thumb:hover img{transform:scale(1.05)}
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;flex-direction:column;gap:4px}
+.photo-placeholder svg{width:24px;height:24px;opacity:0.3}
+.drive-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;padding:4px 10px;border-radius:8px;transition:background 0.15s}
+.drive-link:hover{background:var(--accent-lighter)}
+.drive-link svg{width:14px;height:14px}
+.loading-wrap{text-align:center;padding:80px 20px}
+.loading-spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--text-muted);font-weight:600}
+.error-wrap{text-align:center;padding:80px 20px;color:var(--negative)}
+.refresh-btn{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit}
+.report-footer{margin-top:48px;padding:28px 0;border-top:1px solid var(--border);text-align:left}
+.footer-inner{display:flex;align-items:center;gap:16px}
+.footer-logo{font-size:13px;font-weight:800;color:var(--text-muted);letter-spacing:-0.01em;flex-shrink:0}
+.footer-info{font-size:12px;color:var(--text-muted)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.lightbox-close{position:fixed;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@media(max-width:768px){
+  body{padding:0}
+  .report-page{border-radius:0;box-shadow:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+  .kpi-value{font-size:1.5rem}
+  .header-title{font-size:1.5rem}
+  .container{padding:0 16px}
+  .report-header{padding:28px 0}
+  .header-logo{position:static;margin-bottom:14px}
+  .school-card-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .photo-thumb{min-height:120px}
+  .attach-info{flex-direction:column;gap:6px}
+}
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .kpi-card{padding:18px 14px}
+  .kpi-value{font-size:1.3rem}
+  .header-title{font-size:1.3rem}
+  .progress-detail{flex-direction:column;gap:6px}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff!important;color:#1A1D27!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0!important}
+  .report-page{box-shadow:none!important;border-radius:0!important;max-width:none!important;background:#FFFFFF!important}
+  .map-wrap{display:none!important}
+  .kpi-card,.progress-bar-wrap,.summary-table-wrap,.school-card{background:#F9FAFB!important;border:1px solid #E5E7EB!important;box-shadow:none!important}
+  .summary-table thead th,.summary-table tfoot td{background:#F3F4F6!important}
+  .school-card-header{background:transparent!important}
+  .report-header,.kpi-grid,.progress-section{break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{break-before:page;page-break-before:always}
+  .section:first-of-type{break-before:auto;page-break-before:auto}
+  .school-card{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin-bottom:8mm}
+  .photo-thumb{break-inside:avoid;page-break-inside:avoid;aspect-ratio:4/3;width:100%;height:auto;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+  .photo-grid .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;max-height:none}
+  .photo-grid{grid-template-columns:repeat(4,1fr);gap:3mm}
+  .header-sub{display:none!important}
+  #metaSchools{display:none!important}
+  .school-card-header{flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px}
+  .school-info{flex:1 1 auto;min-width:0}
+  .header-qty,.school-status,.card-toggle{flex-shrink:0}
+  .lightbox,.live-indicator,.refresh-btn,.no-print,button.no-print{display:none!important}
+  .kpi-card,.progress-bar-wrap,.summary-table-wrap,.school-card{box-shadow:none}
+  .kpi-card,.progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card-body.collapsed{max-height:none!important;opacity:1}
+  a[href]::after{content:none!important}
+}
+a:hover,.summary-table a:hover{text-decoration:underline}
+.drive-link:hover{text-decoration:underline;background:var(--accent-lighter)}
+.kpi-label,.kpi-sub,.progress-detail,.summary-note,.region-tag,.school-addr,.school-status,.qty-item .qty-label,.attach-info-label,.photo-label,.drive-link,.footer-info{font-size:13px}
+a[target="_blank"]::after{content:" \2197";color:var(--text-muted);font-size:.9em}
+</style>
+</head>
+<body>
+<script>(function(){try{
+  var BUILD_TS=1796712733725;
+  // v3.9.10: 무한 새로고침 방지 — 세션당 1회만 체크, 플래그를 "체크 시작 시점"에 바로 세팅.
+  if(sessionStorage.getItem("__verChecked"))return;
+  sessionStorage.setItem("__verChecked","1");
+  fetch(location.pathname+"?_="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
+    var lm=r.headers.get("last-modified");
+    if(!lm)return;
+    var srvTs=new Date(lm).getTime();
+    if(srvTs>BUILD_TS+30000){location.replace(location.pathname+"?v="+srvTs);}
+  }).catch(function(){});
+}catch(e){}})();</script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<div class="report-page">
+<div class="report-header">
+  <div class="header-inner">
+    <div class="header-label">Campaign Report</div>
+    <div class="header-title">신원_마포 아파트게시판광고 결과보고서</div>
+    <div class="header-sub">좋은광고연구소 광고 게첨 실시간 현황</div>
+    <div class="header-meta">
+      <div class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>마감 : 12월 9일 수요일</div>
+      <div class="meta-chip" id="metaSchools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>로딩 중...</div>
+      <div class="live-indicator"><span class="live-dot"></span>실시간</div>
+      <div class="meta-chip" id="metaManager" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="managerName"></span></div>
+      <div class="meta-chip" id="metaUpdated" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="updatedText"></span></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+<div id="printBanner" class="no-print" style="display:none;background:#DBEAFE;border:1px solid #4A8ED6;border-radius:12px;padding:16px 20px;margin:28px 0 16px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"></div>
+<div id="reportContent">
+  <div class="loading-wrap"><div class="loading-spinner"></div><div class="loading-text">데이터를 불러오는 중...</div></div>
+</div>
+<div class="report-footer" style="text-align:left;padding:32px 16px 40px">
+  <div class="footer-inner">
+    <div><img src="https://lh3.googleusercontent.com/d/1bRxTWK1OzoQl4CiX5Wri_dT-swSHxLuU" alt="좋은광고연구소" style="height:19px;object-fit:contain"></div>
+    <div class="footer-info">주식회사 좋은광고연구소 ㅣ goodadlab@goodadlab.co.kr ㅣ 1522-3235</div>
+  </div>
+</div>
+</div>
+</div>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=gcvbnnigi1"></script>
+<script>
+window.__INITIAL_REPORT_DATA__ = {"status":"ok","updatedAt":"2026년 12월 8일 15시 52분","campDriveUrl":"https://drive.google.com/drive/folders/16fL5IwiiPiiTMJUMY0c0QORkNyt0-Nsv","manager":"박시현ㅣ 010-5905-3274 ㅣ sh.park@goodadlab.co.kr","stats":{"totalSchools":51,"totalPoster":574,"totalBanner":0,"donePoster":486,"doneBanner":0,"doneSchools":44,"remainSchools":7,"pct":86,"regionText":"서울 51"},"schools":[{"name":"래미안루센티아","addr":"서울 서대문구 남가좌동 175","addrClean":"서울 서대문구 남가좌동 175","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":27,"bQty":0,"postDate":"2026년 12월 3일 13시 22분","note":"27/55000/관리실전달","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1U96BEOKmar9maqtZMm8w7kg0nWmpA2jd=w1200","https://lh3.googleusercontent.com/d/1Ec3Bux8Oye_9lYQWx0Pv98huAEIhs1fJ=w1200","https://lh3.googleusercontent.com/d/1mscVdnRZhvb6FOagOgyTkZN5iN8gBz-F=w1200","https://lh3.googleusercontent.com/d/1NfxJ9IHgO7yuQyLDVUR4W_OcdtlJSB91=w1200","https://lh3.googleusercontent.com/d/1ldKnH6kIzw-3vLIg7W3vPxDq8ncC9rXu=w1200"],"driveUrl":"https://drive.google.com/drive/folders/16v5RL7uMgN6sr4crTQ6_U5rkSXasuy9k","gps":{"poster":[{"lat":37.575492099722226,"lng":126.91664729972223},{"lat":37.57684509972223,"lng":126.91792409972223},{"lat":37.5769079,"lng":126.917922},{"lat":37.576835099722224,"lng":126.91791399972223},{"lat":37.5769079,"lng":126.917922}],"banner":[]}},{"name":"DMC에코자이","addr":"서울 서대문구 남가좌동 224","addrClean":"서울 서대문구 남가좌동 224","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":26,"bQty":0,"postDate":"2026년 12월 3일 11시 52분","note":"26/55000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1x4m5RD2R5DDICADQboSLdeX3mBhz29-j=w1200","https://lh3.googleusercontent.com/d/1fQrSN_r9m5abB_Z97nFJjlVQtFTjnbr7=w1200","https://lh3.googleusercontent.com/d/1SQAiqiwxsbnCDS8lKFokCK4esk5RJpog=w1200","https://lh3.googleusercontent.com/d/127kSLyW7anv6GsfA8bgrmj8xj5iUhM7N=w1200","https://lh3.googleusercontent.com/d/1StsTtg_AnHw68Jr5neYc2jTKynubqZQs=w1200","https://lh3.googleusercontent.com/d/1JeUndLeeWY8qTOOqXjruTbe6eFgB9l9l=w1200","https://lh3.googleusercontent.com/d/14ym-aeeQOO24BSkCTRv6rPHu8kcPDA0r=w1200","https://lh3.googleusercontent.com/d/1uiG2_g6CowXDwURncr9BcpjQBwPq1NGG=w1200","https://lh3.googleusercontent.com/d/1nEj0ezeolhv2D-3v-sfdHiQhzir3NrGT=w1200","https://lh3.googleusercontent.com/d/1beJfE3jhns8NAeV6GMbMyfumSHXvtG-Z=w1200","https://lh3.googleusercontent.com/d/1AUwlAF0d6yJFT19xiuYyY9V1p-_7U2eU=w1200","https://lh3.googleusercontent.com/d/1UoPxXMPDCYxEzvRLznBotmWWD7paQeHW=w1200","https://lh3.googleusercontent.com/d/1k8tOJZzP7NOYwIMikMTSIbLO3yJnC42f=w1200","https://lh3.googleusercontent.com/d/1LF4v2-Rx6QVcbRbQogWw2XvNg6fHjPOt=w1200","https://lh3.googleusercontent.com/d/1h47mUkDkAcUevvzgy_FIRGFu6HDV7Xja=w1200","https://lh3.googleusercontent.com/d/1kqlaMmHej88g8nFhoDx_tzgZfkLivkrs=w1200","https://lh3.googleusercontent.com/d/1TCVH-q2pEb4k6YnvJtHKiPActBuzNIKu=w1200","https://lh3.googleusercontent.com/d/1z8xjpzQkdKqRQfgZ2vdcE75Tab3gqpA7=w1200","https://lh3.googleusercontent.com/d/1l4_4sPE7a6iLfz3Yn4IMvmFkuE2WOhmF=w1200","https://lh3.googleusercontent.com/d/13nHVHZXkjVoDVANwGLtY3B6A8CKPtfuM=w1200","https://lh3.googleusercontent.com/d/1ImkDKKywyVs-R-kU9aO74nnn0an884nF=w1200","https://lh3.googleusercontent.com/d/1lCQ4SvjYWBjx4KKcR0QbtWgrhM4J5sC8=w1200","https://lh3.googleusercontent.com/d/1eSyWGEo5lPli8IDK5zfJzDqvQcDkYtN_=w1200","https://lh3.googleusercontent.com/d/1yd4bHuH-sUXwsV4Z5-eoI_7fMSPpDaGM=w1200","https://lh3.googleusercontent.com/d/11WrwWcssNG9dNwfT8iceL00aejxgvhz_=w1200","https://lh3.googleusercontent.com/d/1L6CE_iH84wmYybdOlos9ESx1VBIpLePQ=w1200","https://lh3.googleusercontent.com/d/1lhJnJrLbqa-NeO2Bg8V3o4CZYiUt_uKx=w1200","https://lh3.googleusercontent.com/d/1ssKPXAUHTk9uruzKQ6hIsTs0Uuy1_X1s=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1x0TdYS89OIhypmQ12fy07cKxQAzsBR4N","gps":{"poster":[{"lat":37.5778856,"lng":126.9197599},{"lat":37.577742,"lng":126.91890379972223},{"lat":37.5775579,"lng":126.9182753},{"lat":37.576430799722225,"lng":126.91889759972223},{"lat":37.576430799722225,"lng":126.91889759972223},{"lat":37.5762252,"lng":126.91890119972223},{"lat":37.5762252,"lng":126.91890119972223},{"lat":37.5774169,"lng":126.9196278},{"lat":37.5771699,"lng":126.919796},{"lat":37.5771699,"lng":126.919796},{"lat":37.57732109972223,"lng":126.91956509972222},{"lat":37.57732109972223,"lng":126.91956509972222},{"lat":37.5777117,"lng":126.919589},{"lat":37.5776301,"lng":126.9189693},{"lat":37.577714399722225,"lng":126.91908689972223},{"lat":37.5780985,"lng":126.9193383},{"lat":37.576918399722224,"lng":126.9188443},{"lat":37.576918399722224,"lng":126.9188443},{"lat":37.577234099722226,"lng":126.91862489972223},{"lat":37.578005099722226,"lng":126.9192488},{"lat":37.578005099722226,"lng":126.9192488},{"lat":37.57792919972223,"lng":126.91882979972223},{"lat":37.57838879972223,"lng":126.91865079972223},{"lat":37.57838879972223,"lng":126.91865079972223},{"lat":37.577633499722225,"lng":126.91866849972223},{"lat":37.577665099722225,"lng":126.9182816},{"lat":37.577665099722225,"lng":126.9182816},{"lat":37.5775579,"lng":126.9182753}],"banner":[]}},{"name":"DMC금호리첸시아","addr":"서울 서대문구 남가좌동 286-1","addrClean":"서울 서대문구 남가좌동 286-1","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":13,"bQty":0,"postDate":"","note":"자리없음","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1zOccIR01hlbFLlItwjETmTrfJJa8RTJ0","gps":{"poster":[],"banner":[]}},{"name":"남가좌현대","addr":"서울 서대문구 남가좌동 376","addrClean":"서울 서대문구 남가좌동 376","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":24,"bQty":0,"postDate":"","note":"자리없음x","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1llAS2Puq-taqfcbntstMylz1ilYeNU3z","gps":{"poster":[],"banner":[]}},{"name":"DMC래미안클라시스","addr":"서울 서대문구 남가좌동 377","addrClean":"서울 서대문구 남가좌동 377","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":22,"bQty":0,"postDate":"2026년 12월 8일 09시 57분","note":"22장/44000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1pgzcX5hiEzQmdtwXcxYSvmo_NJRxEDJC=w1200","https://lh3.googleusercontent.com/d/1cmD4wEWsF5O39pQnZfHmc9L3Cp4aftMU=w1200","https://lh3.googleusercontent.com/d/1NuizK9lfvFcvpxwAAW_InP_o8tb-kNAW=w1200","https://lh3.googleusercontent.com/d/1fbiNviiR-Om-gV-s3KfWMZW6WTNuhS-j=w1200","https://lh3.googleusercontent.com/d/1KHU-_uW3pnqVm8f5ETTxz4N44r05UafV=w1200","https://lh3.googleusercontent.com/d/1QlHs_pydd2p9uN1_Pg5vapgxINOFI6Ab=w1200","https://lh3.googleusercontent.com/d/1b9mUoTGAdQ52R9GxbOHBuMtYFJuG5G6z=w1200","https://lh3.googleusercontent.com/d/1jLip0ct5KWe18La0yZGD2cGU3K0uJPRs=w1200","https://lh3.googleusercontent.com/d/1h5HQpdB6zTyrMKHyB8W09JZKD5jb1_45=w1200","https://lh3.googleusercontent.com/d/1xlZFPcI7inaOWJ0fK7lZtKVV5Xa93wt4=w1200","https://lh3.googleusercontent.com/d/1_6uE8endxhueMF3-7IDKofTLEVmQYDUj=w1200","https://lh3.googleusercontent.com/d/1cLU0RxFeLLWWVp7BIujTNGfIU9bL3RA7=w1200","https://lh3.googleusercontent.com/d/1HipDsXeHS93-Q6YkSSmS70DxcT0jy-FS=w1200","https://lh3.googleusercontent.com/d/1ezmOM6i11RLOigK9hEchX4c_FKYRVZYZ=w1200","https://lh3.googleusercontent.com/d/1Qz-UcYz-n6HB0e31DkxMl03ELfGJVVZ8=w1200","https://lh3.googleusercontent.com/d/1bkNV9YHGOT3ZUIiJZTEJhcBPdQRaSj9b=w1200","https://lh3.googleusercontent.com/d/1MT5GAeD2i_I366aOtTQa6e2_ZdB0lgyV=w1200","https://lh3.googleusercontent.com/d/1Izg2SZ7Otz8A1w_ClQKVxHRSh-PxSWs3=w1200","https://lh3.googleusercontent.com/d/1seJe6ybALRtY7ksb1XSAoLGfy8ex-goh=w1200","https://lh3.googleusercontent.com/d/1aUyB_W3an3uQEJe4lI5e7qMlDE6KF4wn=w1200","https://lh3.googleusercontent.com/d/1DmxiVupUI6Ho3hQjHm-1UjEfCM3G3pwf=w1200","https://lh3.googleusercontent.com/d/1tRH2fgEVqZzMYEQtmuotVq451M-RNDZY=w1200","https://lh3.googleusercontent.com/d/1z0brNirWO9GhDKpJVbHOOkDsIoTDk4M0=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1xKN8bOkhXhPNlMpeP5P-GiXZgmvsuUQh","gps":{"poster":[{"lat":37.57771944444445,"lng":126.91560277777778},{"lat":37.57784166666667,"lng":126.91738055555555},{"lat":37.577288888888894,"lng":126.91600833333334},{"lat":37.57754166666667,"lng":126.91626111111111},{"lat":37.57780833333334,"lng":126.91711388888889},{"lat":37.57767777777778,"lng":126.91694722222223},{"lat":37.57790000000001,"lng":126.91678611111112},{"lat":37.57826666666667,"lng":126.91741944444445},{"lat":37.57876111111111,"lng":126.91707500000001},{"lat":37.57706944444445,"lng":126.91563333333333},{"lat":37.577175000000004,"lng":126.91533611111112},{"lat":37.57790833333333,"lng":126.9161138888889},{"lat":37.57881666666667,"lng":126.91671111111111},{"lat":37.57913333333334,"lng":126.91726666666668},{"lat":37.57684722222223,"lng":126.91613055555555},{"lat":37.57834722222223,"lng":126.91655},{"lat":37.57749444444445,"lng":126.91665},{"lat":37.57811666666667,"lng":126.91744166666668},{"lat":37.57800277777778,"lng":126.91628333333334},{"lat":37.57850277777778,"lng":126.9165888888889},{"lat":37.57686666666667,"lng":126.91620555555556},{"lat":37.57910555555556,"lng":126.91707500000001},{"lat":37.57924166666667,"lng":126.91707500000001}],"banner":[]}},{"name":"남가좌삼성래미안2차","addr":"서울 서대문구 남가좌동 379","addrClean":"서울 서대문구 남가좌동 379","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":19,"bQty":0,"postDate":"2026년 12월 3일 17시 20분","note":"20/33000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/16BSQ3UItVZm-vRiqXwa2djAoQ_O6Rj25=w1200","https://lh3.googleusercontent.com/d/1YSlFcrJ14spOEB_RerY4WtpVN7nrXx4g=w1200","https://lh3.googleusercontent.com/d/1DV9QpFf6q-1zIecjLBE0AZB2kl4lZfaZ=w1200","https://lh3.googleusercontent.com/d/1m60xs9ZGd107b1W6X2OVkdFQF0VEDbbg=w1200","https://lh3.googleusercontent.com/d/1bgv-8CkP12ROR40oB_Fv__1t2xYzpg-O=w1200","https://lh3.googleusercontent.com/d/1NoUwiyZ519WRQDneFqkTHu-etET7XZww=w1200","https://lh3.googleusercontent.com/d/1OVDwnoNjsFCSQO6IYuXpn8XnauBDpN3S=w1200","https://lh3.googleusercontent.com/d/1VGYkL_YkZIoh7mZvRmp5tDcui2HtIkIZ=w1200","https://lh3.googleusercontent.com/d/17_Lel7lhMylhEPDmkpt5XmsWCEdq23yu=w1200","https://lh3.googleusercontent.com/d/106IPt8WWXF4YqARkPB9MKdKFw2gVgdz-=w1200","https://lh3.googleusercontent.com/d/1vJFRG7Aese3vLEzGmYArYOWz7aieO8eg=w1200","https://lh3.googleusercontent.com/d/1yTHeXkiVYoDVTBORNzVFkQ__FLEDZzts=w1200","https://lh3.googleusercontent.com/d/1hmJr_e6K_2J4uPC8w60mRcGzhcU5AZ20=w1200","https://lh3.googleusercontent.com/d/1LUa3tZzq6lW51b4cTZ7ofHPG_SWgj2tC=w1200","https://lh3.googleusercontent.com/d/1u_AbejRNj2eHweZvXHPXLl14zpVGxSFR=w1200","https://lh3.googleusercontent.com/d/1wXnALmZp6qoOcX8Nz_J6FTD3Jhq3tuEl=w1200","https://lh3.googleusercontent.com/d/1YYKOjzTyKT0pjxmqUh9GPjA6MvyDi7Od=w1200","https://lh3.googleusercontent.com/d/1vDJPtToE0HcvydzFe7dR3hwYsL9ab0CJ=w1200","https://lh3.googleusercontent.com/d/1lKUnrJfYHpQECD8Yrci9tIVeeVcE1Hte=w1200","https://lh3.googleusercontent.com/d/1wMUpq5XrvvtN3NpMCM_WSfXLQm-l-BMm=w1200","https://lh3.googleusercontent.com/d/1O-JTk_GDuoL5yytt9FDmtlqtokY_l1O5=w1200","https://lh3.googleusercontent.com/d/1Y8uz58wQqXFkQPrKEOSKUCGfDpxIS1Pw=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1AZbuQHJ0LMxt9pnJZgCysxJTKFVGJqej","gps":{"poster":[{"lat":37.57214199972223,"lng":126.9136447},{"lat":37.571768499722225,"lng":126.9135188},{"lat":37.571721799722226,"lng":126.91352469972223},{"lat":37.571921,"lng":126.9133329},{"lat":37.5720855,"lng":126.912637},{"lat":37.5722407,"lng":126.9128182},{"lat":37.57156679972223,"lng":126.9126181},{"lat":37.5715866,"lng":126.9123376},{"lat":37.5720425,"lng":126.9132125},{"lat":37.5720425,"lng":126.9132125},{"lat":37.5720669,"lng":126.9124879},{"lat":37.572328599722226,"lng":126.91275339972223},{"lat":37.5724595,"lng":126.91282889972223},{"lat":37.5727448,"lng":126.91288369972223},{"lat":37.5725848,"lng":126.91245829972223},{"lat":37.5725848,"lng":126.91245829972223},{"lat":37.5721038,"lng":126.91212539972223},{"lat":37.572002699722226,"lng":126.91184289972223},{"lat":37.57192799972223,"lng":126.9120276},{"lat":37.57192799972223,"lng":126.9120276},{"lat":37.5721312,"lng":126.91256319972223},{"lat":37.5721312,"lng":126.91256319972223}],"banner":[]}},{"name":"DMC센트레빌","addr":"서울 서대문구 남가좌동 381","addrClean":"서울 서대문구 남가좌동 381","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":14,"bQty":0,"postDate":"2026년 12월 3일 13시 55분","note":"15/55000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1vuzbwxcQKKfnT13Bd56DXuPBEE088Ybt=w1200","https://lh3.googleusercontent.com/d/1B4eA8vkuE10NVrKKfvC_xitqeFn9yAIw=w1200","https://lh3.googleusercontent.com/d/1FExjCGzGt9NVLBIUFLa8cO_pM7-mBAt7=w1200","https://lh3.googleusercontent.com/d/1UVLineNpuJZPLOet3quCDtxgsRE2CqEt=w1200","https://lh3.googleusercontent.com/d/1WYaJW2YO3C2ZvQ3XSQ5hznOeFYzWJu1u=w1200","https://lh3.googleusercontent.com/d/1NBFjYb3UW57BJ0p9wGr9NqY789_g1IBi=w1200","https://lh3.googleusercontent.com/d/1K4iNAhX_ikywoiNB2LtfJsDPSFZt3d6J=w1200","https://lh3.googleusercontent.com/d/13UKKbJ5AfND8SOyqqvpNtWiw9N6cFWG3=w1200","https://lh3.googleusercontent.com/d/1TgYm9K766i_SPR_HbRm5tCFtsNxZ6kK5=w1200","https://lh3.googleusercontent.com/d/1oo3lWvkRmlgpamrf1Yjp5kyAeY4xjfCi=w1200","https://lh3.googleusercontent.com/d/1BBt1gI32R5ZO9SY0jxSgzqzUyeR5E2Oz=w1200","https://lh3.googleusercontent.com/d/1YfsQZizxDF89yVutnZP-muKWTuEX8Trc=w1200","https://lh3.googleusercontent.com/d/1Ls_wocMAO6Zk_AemSQwwTMSLOF1RFLUq=w1200","https://lh3.googleusercontent.com/d/1P1wimAGyyN3_o_8NcIBN8vW2ojcpgC7K=w1200","https://lh3.googleusercontent.com/d/1XEcdw4T6grXSUPsRx1-POLpTlEcgs2t6=w1200","https://lh3.googleusercontent.com/d/1myZOwpJFQeAfSEbVJJ614t7ZzVH2FB2K=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1v4i32YYq6Fll78KQjghzRkG4gjU5_rBc","gps":{"poster":[{"lat":37.5760148,"lng":126.91655409972223},{"lat":37.576931199722225,"lng":126.91536639972223},{"lat":37.5761307,"lng":126.91611269972223},{"lat":37.5761307,"lng":126.91611269972223},{"lat":37.576289699722224,"lng":126.9157366},{"lat":37.575917699722226,"lng":126.91598559972223},{"lat":37.575816,"lng":126.9161114},{"lat":37.5757637,"lng":126.9158314},{"lat":37.5757637,"lng":126.9158314},{"lat":37.57535659972223,"lng":126.9149701},{"lat":37.5758869,"lng":126.91527969972223},{"lat":37.57582359972223,"lng":126.9145362},{"lat":37.5757258,"lng":126.91486059972223},{"lat":37.5760864,"lng":126.9152384},{"lat":37.576227099722225,"lng":126.91550499972223},{"lat":37.576224799722226,"lng":126.91589129972223}],"banner":[]}},{"name":"DMC센트럴아이파크","addr":"서울 서대문구 남가좌동 388","addrClean":"서울 서대문구 남가좌동 388","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":20,"bQty":0,"postDate":"2026년 12월 8일 10시 40분","note":"20장/55000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1La-A3T1mJweVRcBvFzOAQ6Wfr5rcPi0y=w1200","https://lh3.googleusercontent.com/d/1L7v439zo3wFlMsOhq1Vr3XjmZ3vB09wr=w1200","https://lh3.googleusercontent.com/d/1z1oBBZBdOHtZk9ySiQ6P2xbm34hA3Zmp=w1200","https://lh3.googleusercontent.com/d/1tL5i1coQvuglBuZRg3OvXcHdn6PmtatH=w1200","https://lh3.googleusercontent.com/d/1ghEr8XGnkp4lo2x9pOwH9fYE8jn57sF4=w1200","https://lh3.googleusercontent.com/d/19xIaFs74W0iKBr8h99IxwYyrKdoCd4u8=w1200","https://lh3.googleusercontent.com/d/1OAtiS-v91mWa8zzlqsyS-x5jdkeS_59U=w1200","https://lh3.googleusercontent.com/d/13p7tG8WeDoI313BpkvsZRUDWLgeh_byR=w1200","https://lh3.googleusercontent.com/d/1B7ACcrz3ozo-4g0MQZpyoQ9QT90CPWv8=w1200","https://lh3.googleusercontent.com/d/13p-PvXIVsoVRjMMDrkSwH24i_j-y4Uir=w1200","https://lh3.googleusercontent.com/d/1yXXem9wMyKEC0Xoaibp8VvDDIYxSwzjV=w1200","https://lh3.googleusercontent.com/d/1PO56I7MXljpfHsxPs5N5yNEgKM0bgH_s=w1200","https://lh3.googleusercontent.com/d/10SKGQDxP-gxsSYD8Z7b9WJpv5aFYaEHc=w1200","https://lh3.googleusercontent.com/d/1WXwh91Ann5tw1FdVgY3T-DPBPEy8nt2D=w1200","https://lh3.googleusercontent.com/d/1ZoKMPdR-kfKBM1X2UureEZjSIWmXwnwP=w1200","https://lh3.googleusercontent.com/d/1qR9JYqdGWajXqwEnaRYRPONwykXSn1-e=w1200","https://lh3.googleusercontent.com/d/1fn7Q4UZHyWy0oTGSrnEe5pwKvNoVMoWC=w1200","https://lh3.googleusercontent.com/d/1HJvN3MiRHXiusowI3qlI-BQ-lNKlYYoJ=w1200","https://lh3.googleusercontent.com/d/1mkvs4ELnI56TWh-jFmBZi2vpX4YOCFK1=w1200","https://lh3.googleusercontent.com/d/1VN2qjEVXQgx9lkM1VvWD_OGnh4wXwAq2=w1200","https://lh3.googleusercontent.com/d/1LAPlyXiQB_yP6CY3dzHGJx93R3W67Cw6=w1200","https://lh3.googleusercontent.com/d/1k2EQjM3QPmdfV7f0bGloDxw3W2a5ST4i=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1IP8dCdq1wY6ykVu2mJ0CZm9YxunffteW","gps":{"poster":[{"lat":37.57947222222223,"lng":126.92140833333333},{"lat":37.58046666666667,"lng":126.91979166666667},{"lat":37.58088611111111,"lng":126.9202638888889},{"lat":37.5788,"lng":126.92165277777778},{"lat":37.57896388888889,"lng":126.92154722222223},{"lat":37.57888333333334,"lng":126.92070833333334},{"lat":37.579302777777784,"lng":126.92118055555557},{"lat":37.578919444444445,"lng":126.92118055555557},{"lat":37.579413888888894,"lng":126.9203638888889},{"lat":37.57996666666667,"lng":126.92037222222223},{"lat":37.57931944444445,"lng":126.92092777777778},{"lat":37.57876944444445,"lng":126.92069166666667},{"lat":37.58076944444445,"lng":126.92022777777778},{"lat":37.57861666666667,"lng":126.91967777777778},{"lat":37.578383333333335,"lng":126.92029444444445},{"lat":37.57831111111111,"lng":126.92095833333333},{"lat":37.57899722222223,"lng":126.92115833333334},{"lat":37.58004444444445,"lng":126.92021111111112},{"lat":37.57883055555556,"lng":126.91999722222222},{"lat":37.57953888888889,"lng":126.92067777777778},{"lat":37.579475,"lng":126.92149444444445},{"lat":37.579436111111114,"lng":126.92141666666667}],"banner":[]}},{"name":"냉천동부센트레빌","addr":"서울 서대문구 냉천동 260","addrClean":"서울 서대문구 냉천동 260","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":7,"bQty":0,"postDate":"2026년 12월 2일 16시 24분","note":"7/50000/관리실제출/세금계산서x","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1HR2F-qCPNvn4OUcvHqetoPZPf4Ja-3vk=w1200","https://lh3.googleusercontent.com/d/1kxhIlkGl50Dwntt8wkTYdMvvk8yk_GKn=w1200","https://lh3.googleusercontent.com/d/1XTBnm5VWCXbSyK3U4BF3mRzNumDxhAKM=w1200","https://lh3.googleusercontent.com/d/1_lYQNg8CIV8y6vkYTm3-4RyBWiNXDJx4=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1aVknmSjMYyjN9Ysd8Cks1nACmsAjHOga","gps":{"poster":[{"lat":37.56639729972222,"lng":126.96046099972223},{"lat":37.56635179972222,"lng":126.96018359972223},{"lat":37.56638989972222,"lng":126.9603359},{"lat":37.56638989972222,"lng":126.9603359}],"banner":[]}},{"name":"돈의문센트레빌","addr":"서울 서대문구 냉천동 261","addrClean":"서울 서대문구 냉천동 261","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":22,"bQty":0,"postDate":"","note":"자리없음X","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1POtD5NY03bB28rJ6eI5rQ8Zs9zqAwFKp","gps":{"poster":[],"banner":[]}},{"name":"DMC요진","addr":"서울 서대문구 북가좌동 150","addrClean":"서울 서대문구 북가좌동 150","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":2,"bQty":0,"postDate":"","note":"당분간 게시불가","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1Auv5aBmellM5WRtRcIERV6SU2-QhgvS3","gps":{"poster":[],"banner":[]}},{"name":"월드컵현대","addr":"서울 서대문구 북가좌동 371-1","addrClean":"서울 서대문구 북가좌동 371-1","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":8,"bQty":0,"postDate":"","note":"당분간 게시불가","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1H1Ux9RJVduHinNMMguzKEf6m-UKsY-zl","gps":{"poster":[],"banner":[]}},{"name":"DMC한양","addr":"서울 서대문구 북가좌동 431","addrClean":"서울 서대문구 북가좌동 431","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":15,"bQty":0,"postDate":"2026년 12월 3일 15시 20분","note":"15/33000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1DkfceZx0-3ytsrQuoHFrHq05Tt-_3uSQ=w1200","https://lh3.googleusercontent.com/d/1Mf2XJcfHAKa8aX6tFjBnXj8faL2EZQFt=w1200","https://lh3.googleusercontent.com/d/1LuVMME7RxhbDYVva8vvPhNKz0Z5JT4PA=w1200","https://lh3.googleusercontent.com/d/1hPjyfA80eSyhmhmB_Qwbuk2mxghix5s8=w1200","https://lh3.googleusercontent.com/d/1Tc1MuPB5ZaxdTm3wuXFxzKCjHTarP92M=w1200","https://lh3.googleusercontent.com/d/16Vvvm_HiMdTM8CUrEdnKLVfS8m6iVFU1=w1200","https://lh3.googleusercontent.com/d/1mIRThOR_eDFz05FjXXEve6FiOaeSnaT5=w1200","https://lh3.googleusercontent.com/d/1scaSxJ8vRd0wsPFk_Y5Igd_Wc4xJzIgr=w1200","https://lh3.googleusercontent.com/d/18YWUTyr3lc0hCp1QDkAWQowKeQJA1DYw=w1200","https://lh3.googleusercontent.com/d/1zjDx0atwd8Dpr-7oP0OkMJHVdn9TSqh0=w1200","https://lh3.googleusercontent.com/d/1wHgLZ7sPO6ZRN5LYBgtd3j4aaloNvDEE=w1200","https://lh3.googleusercontent.com/d/1EgBV5FkDe_hm6aGeM-ulOp4dLgvv9RRz=w1200","https://lh3.googleusercontent.com/d/1oB6bPKANDjoIVKmwSLYN12ckDJTWgpgv=w1200","https://lh3.googleusercontent.com/d/1T3Lms13vII-GbVANApLCCTHXTQtLkBIg=w1200","https://lh3.googleusercontent.com/d/1bQtblYpuoKqLnbzhDeFrRhmrmwxsFQeE=w1200","https://lh3.googleusercontent.com/d/1HElBtxzaQeadIehReveLrIMU9fzBbkgr=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1NAwqc2HP2KujqtOc2QKroKIv-qd2yK2w","gps":{"poster":[{"lat":37.57601389972223,"lng":126.90859079972223},{"lat":37.5753635,"lng":126.9087968},{"lat":37.575372899722225,"lng":126.90884139972223},{"lat":37.575551099722226,"lng":126.90862409972223},{"lat":37.5754019,"lng":126.9088098},{"lat":37.5757368,"lng":126.9092521},{"lat":37.5761875,"lng":126.90996379972223},{"lat":37.576124999722225,"lng":126.9103384},{"lat":37.5766416,"lng":126.90938339972223},{"lat":37.57662189972223,"lng":126.9090553},{"lat":37.5761564,"lng":126.90889749972223},{"lat":37.5758567,"lng":126.9086027},{"lat":37.575628799722224,"lng":126.908293},{"lat":37.575665,"lng":126.907864},{"lat":37.5756261,"lng":126.90792089972223},{"lat":37.57587589972223,"lng":126.90824829972223}],"banner":[]}},{"name":"북가좌삼호","addr":"서울 서대문구 북가좌동 449","addrClean":"서울 서대문구 북가좌동 449","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":20,"bQty":0,"postDate":"2026년 12월 3일 14시 35분","note":"20/33000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1hug1YBB8iFpQRf3XL-FXTWqO1hybrSXU=w1200","https://lh3.googleusercontent.com/d/1bLOuPWR4ddsle4QvmT1ihKC7nZxRV2D7=w1200","https://lh3.googleusercontent.com/d/1b8RGH6y5GgNzLd8BUnspH6YYL3A6gCUf=w1200","https://lh3.googleusercontent.com/d/1qurq8_Nv1N8yJiGCbdWLhLbErDB73U0V=w1200","https://lh3.googleusercontent.com/d/14P6bKSO78x7RpPn22WmXS3hVMCsFp6V4=w1200","https://lh3.googleusercontent.com/d/11up2aalV6fDTXCnfVJYKYMnog5mF9mGU=w1200","https://lh3.googleusercontent.com/d/1zLEfzXDItt8W8Ui5sh6FzFAM219KGSNK=w1200","https://lh3.googleusercontent.com/d/1suuzs4hYnVovLJehfyPNcUUe-I_Isunv=w1200","https://lh3.googleusercontent.com/d/1S5nQRHH58vh8ZJLw-hxqOycBLBTXvVop=w1200","https://lh3.googleusercontent.com/d/131oHjwsA01VyQDHFzMP_DiSMrtKYS9zA=w1200","https://lh3.googleusercontent.com/d/1fuj4mHCfXcj932hV_g04tNoYWVrUxgFW=w1200","https://lh3.googleusercontent.com/d/1v0ACKgPuX8TITmEtYzCbnyg9_dAvaPCG=w1200","https://lh3.googleusercontent.com/d/1YqEhJxQ9049VxtrXNPorAvZpPxTDZEjU=w1200","https://lh3.googleusercontent.com/d/1z_k8r0J6uXCaRtxJh6Zbk7WjJaP4BXB0=w1200","https://lh3.googleusercontent.com/d/1YLoQxfKk-R5H--Vlu2YxI4u7vZ88gFvV=w1200","https://lh3.googleusercontent.com/d/1CHCm2b7YW6SWboJ7WW5YqV4VcT7LDTzz=w1200","https://lh3.googleusercontent.com/d/1ufPtS9RLQLsy6-YWECPy27_-ri8Z6QvO=w1200","https://lh3.googleusercontent.com/d/1HGX82ZD1wGN4jx9nsFEF0oOaEl--_VFQ=w1200","https://lh3.googleusercontent.com/d/1OYTepvsdHEf5UGysNPe1lPmKLQYyeFbf=w1200","https://lh3.googleusercontent.com/d/1KZMDW0Sz9HyW0ntROydngQkGD8UKQukW=w1200","https://lh3.googleusercontent.com/d/1t_WizPINXr6TsPiDxP9n7T_enkr6jUFT=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1AwQ4ol3Zmag0N84fmyfTIWjH2iO8Xp4V","gps":{"poster":[{"lat":37.577198,"lng":126.9120754},{"lat":37.576425899722224,"lng":126.91394649972223},{"lat":37.5762566,"lng":126.9139911},{"lat":37.5762566,"lng":126.9139911},{"lat":37.576183399722225,"lng":126.9138367},{"lat":37.57602059972223,"lng":126.91365369972223},{"lat":37.57602059972223,"lng":126.91365369972223},{"lat":37.57587039972223,"lng":126.91309449972223},{"lat":37.5763849,"lng":126.9125405},{"lat":37.5761696,"lng":126.9128285},{"lat":37.5761696,"lng":126.9128285},{"lat":37.576389499722225,"lng":126.91326619972223},{"lat":37.5766908,"lng":126.913691},{"lat":37.5766908,"lng":126.913691},{"lat":37.576474699722226,"lng":126.9132335},{"lat":37.576474699722226,"lng":126.9132335},{"lat":37.57687609972223,"lng":126.91274769972223},{"lat":37.57687609972223,"lng":126.91274769972223},{"lat":37.576636999722226,"lng":126.9141395},{"lat":37.5763875,"lng":126.9136952},{"lat":37.576762,"lng":126.9138018}],"banner":[]}},{"name":"DMC현대","addr":"서울 서대문구 북가좌동 453","addrClean":"서울 서대문구 북가좌동 453","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":9,"bQty":0,"postDate":"2026년 12월 3일 16시 07분","note":"9/55000/직접게시/세금계산서x","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1luYniyxF1MjdXHfFRdUXC-d91VlWSjTt=w1200","https://lh3.googleusercontent.com/d/1RAk0AKY7xiwEyaOS5e50mNmIQf0NTpOU=w1200","https://lh3.googleusercontent.com/d/1BqDcPP3sRMpFs_b2M4JNasRWrIdHf4A5=w1200","https://lh3.googleusercontent.com/d/1OXzqxZwdMgn0TvJIbh_Ng2aID15v1CVd=w1200","https://lh3.googleusercontent.com/d/1x6w_ZY0khF_yVNju_9uSrx3dAcfUOupF=w1200","https://lh3.googleusercontent.com/d/1o0vYEUaVJ7FcuVDMCJn-NYCMCS3iAsZX=w1200","https://lh3.googleusercontent.com/d/12hIlN4nzr_KDstGLaqj4-Lfn06g2ON0x=w1200","https://lh3.googleusercontent.com/d/1khWMTfsbdolp_2DayynWK4CiHO26wY3Z=w1200","https://lh3.googleusercontent.com/d/1yqeQZoudvBwl0ku0nZGQ7aPHZv91HjhL=w1200","https://lh3.googleusercontent.com/d/1ScfXLW1ABZl8ZfM0rannrwvOJ5J8FiI5=w1200","https://lh3.googleusercontent.com/d/1qyRJT_PmVm-u32sedcoqzh1Z8XF5UT3j=w1200","https://lh3.googleusercontent.com/d/1HGvedTSBZ11IRZM-bqY0KxqRv8dfbkpm=w1200"],"driveUrl":"https://drive.google.com/drive/folders/10qsnHS_bQ-8KusQwehe4hcuwcBnN_ojW","gps":{"poster":[{"lat":37.576843799722226,"lng":126.9083655},{"lat":37.57692839972223,"lng":126.9077436},{"lat":37.5769025,"lng":126.90778539972223},{"lat":37.5769025,"lng":126.90778539972223},{"lat":37.5769402,"lng":126.9077094},{"lat":37.576722099722225,"lng":126.9079463},{"lat":37.5767632,"lng":126.90797039972223},{"lat":37.5767632,"lng":126.90797039972223},{"lat":37.5767552,"lng":126.90765939972223},{"lat":37.5767552,"lng":126.90765939972223},{"lat":37.576729399722225,"lng":126.90780569972223},{"lat":37.5766208,"lng":126.90813439972223}],"banner":[]}},{"name":"북가좌신일해피트리","addr":"서울 서대문구 북가좌동 455","addrClean":"서울 서대문구 북가좌동 455","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":6,"bQty":0,"postDate":"2026년 12월 3일 16시 27분","note":"5/50000/관리실게시/세금계산서발행x","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1NfZsoYS9hs9maTo9hfkPy6fv_z6rOry8=w1200","https://lh3.googleusercontent.com/d/11Kuy4v3Uqn8e_P805_wZJ7oMGcDhA1Oj=w1200","https://lh3.googleusercontent.com/d/169Q0ajhPmDjQ299E5VVA6RWL7RXsdHBF=w1200","https://lh3.googleusercontent.com/d/11tIy0SQzVAqdaaj_IZviE1u0suQtxbpQ=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1RIVeo9Tv4hL0uYNBnsn_kDNJ60oX2s18","gps":{"poster":[{"lat":37.5749451,"lng":126.9048906},{"lat":37.574663,"lng":126.90493569972223},{"lat":37.5746747,"lng":126.90495909972223},{"lat":37.5746443,"lng":126.9049449}],"banner":[]}},{"name":"DMC휴먼빌","addr":"서울 서대문구 북가좌동 456","addrClean":"서울 서대문구 북가좌동 456","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":8,"bQty":0,"postDate":"2026년 12월 3일 14시 47분","note":"8/33000/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1REHKlafjVvrx0lJtONdB1NVItYva0rGp=w1200","https://lh3.googleusercontent.com/d/18zK7oDkcM9fEEFQEWxlTRDsMYHWnrNbY=w1200","https://lh3.googleusercontent.com/d/1ZSDYNrdBJyBiIZUCG55ra4VzEs6DbDIX=w1200","https://lh3.googleusercontent.com/d/1V9X-AQTZPBpuVNhLEo4aGHG9ENxLTiLb=w1200"],"driveUrl":"https://drive.google.com/drive/folders/18pK39Amah35e95avpNHR-TsSZ3FGxWSw","gps":{"poster":[{"lat":37.57708889972223,"lng":126.9116345},{"lat":37.57715579972223,"lng":126.91155849972223},{"lat":37.5775007,"lng":126.9114002},{"lat":37.5774321,"lng":126.9114004}],"banner":[]}},{"name":"DMC아이파크","addr":"서울 서대문구 북가좌동 458","addrClean":"서울 서대문구 북가좌동 458","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":11,"bQty":0,"postDate":"","note":"자리없음x","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1CsWb8YuvpOzi3HK7BXbdv7f_2TqD1QKH","gps":{"poster":[],"banner":[]}},{"name":"DMC두산위브","addr":"서울 서대문구 북가좌동 459","addrClean":"서울 서대문구 북가좌동 459","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":8,"bQty":0,"postDate":"2026년 12월 3일 10시 47분","note":"8/33000/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1t0eplCcZUDyV-Z0VwCjbrGuq_TS8Sc94=w1200","https://lh3.googleusercontent.com/d/1_ywh-aV3_xR84UBWAA7G9Q7DvNaMbufi=w1200","https://lh3.googleusercontent.com/d/13Kk5L81nlX7nJ6uZCEtwICq_T90wSzB6=w1200","https://lh3.googleusercontent.com/d/1LrDk0oo2-MCZ34DxIS2F9Mu_8mJSPxyz=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1I1rnctpQFAFKkZ9hxVMHxkwjF9B7f7mO","gps":{"poster":[{"lat":37.579998099722225,"lng":126.9169179},{"lat":37.5801929,"lng":126.9170129},{"lat":37.5801517,"lng":126.91700889972223},{"lat":37.580166499722225,"lng":126.9170838}],"banner":[]}},{"name":"이랜드해가든","addr":"서울 서대문구 북가좌동 460","addrClean":"서울 서대문구 북가좌동 460","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":8,"bQty":0,"postDate":"","note":"단지 내 공지가 많아 게시불가","isDone":false,"photos":[],"driveUrl":"https://drive.google.com/drive/folders/1wDDF-EDdK9k8IKn82b2dzLH-fypf4s2n","gps":{"poster":[],"banner":[]}},{"name":"북아현두산","addr":"서울 서대문구 북아현동 1009","addrClean":"서울 서대문구 북아현동 1009","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 13시 30분","note":"8/44000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1-J26AXKQ0KH5ME5kgZYJqDP3bHqczj8x=w1200","https://lh3.googleusercontent.com/d/1m0yCOFSUdsU3YG8y05vI2bRX2YRDVIjx=w1200","https://lh3.googleusercontent.com/d/1jObemAm29AOTmBRBL1sxJgc4dc0b5lBY=w1200","https://lh3.googleusercontent.com/d/1LgjNtVP-07g72fbQZQGWu1JJ5ETniur9=w1200","https://lh3.googleusercontent.com/d/1-go-9GC9LBf1TtOnYJ9IBYl1xXho2wkn=w1200","https://lh3.googleusercontent.com/d/13mYa5wp4Vg7PbOcI7L9SNS_CkF_tREwu=w1200","https://lh3.googleusercontent.com/d/1MkyG8ymrX6eQRpLPRJABi6ZnW6WYyoZu=w1200","https://lh3.googleusercontent.com/d/1Y2GgoZ-OmgRZmFjkiuGN9bNKnqQnw5Rs=w1200","https://lh3.googleusercontent.com/d/1dlsBDxgN1SOdTWrPi67MktnBs1S9q0K5=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1-Zxm8AdY_m08S_40v9oIn2s1UtWlFW7C","gps":{"poster":[{"lat":37.5589826,"lng":126.94935259972223},{"lat":37.558980999999996,"lng":126.9499483},{"lat":37.55898299972222,"lng":126.9495835},{"lat":37.559004699999996,"lng":126.94951679972223},{"lat":37.558943199999995,"lng":126.94978369972223},{"lat":37.55926399972222,"lng":126.95013819972222},{"lat":37.55952709972222,"lng":126.95046499972223},{"lat":37.55964259972222,"lng":126.9503001},{"lat":37.55917939972222,"lng":126.95006419972222}],"banner":[]}},{"name":"연희대림","addr":"서울 서대문구 연희동 700","addrClean":"서울 서대문구 연희동 700","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":13,"bQty":0,"postDate":"2026년 12월 2일 14시 23분","note":"13/33000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1rmh0JlulYcdmUe7H5ggkVAjiiiNiYNl8=w1200","https://lh3.googleusercontent.com/d/13mK46lOExve90F0v41X0pKeiH28565KZ=w1200","https://lh3.googleusercontent.com/d/1wpBR-QPUUO9xyOqmYtL1h0zvTAqt6Oo_=w1200","https://lh3.googleusercontent.com/d/1lfJkNxWPihfX9H_IoPYFesl4YwpMxWJr=w1200","https://lh3.googleusercontent.com/d/1BXSw0piWyXRSOth0lYWZHs9lAoHeCBxG=w1200","https://lh3.googleusercontent.com/d/1AaWIidQ0hp5PjzzLv20D-bdfW9S_w3V7=w1200","https://lh3.googleusercontent.com/d/1cH3k7804xuuWv3zwUtRqenV8eC7b540K=w1200","https://lh3.googleusercontent.com/d/1MAnPCA6XNZ70m3Zj3aMXvoMfoZzVsL0j=w1200","https://lh3.googleusercontent.com/d/14ZtFdsoEYxz2PPMFytOpl1nTFFBHhfYQ=w1200","https://lh3.googleusercontent.com/d/1VABFjAtahkaeF2q1CQ8LMu-6glysqo2X=w1200","https://lh3.googleusercontent.com/d/1IEsuw1VAy_clIae2JEjRDQB3ZBGKWZYa=w1200","https://lh3.googleusercontent.com/d/1cQUUcdO6ZwDouwDVUl68KtXPfaJfOjk6=w1200","https://lh3.googleusercontent.com/d/1z5yAAm41SG8fxAbKWHZW9ypAdbbiycYm=w1200","https://lh3.googleusercontent.com/d/1CgHyKeYMkfraXYPL58aiBBIAsQPtzNIY=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1jlLLIpzHFQb6qL6JpLJoehi-qfx4TZ-9","gps":{"poster":[{"lat":37.576002199722225,"lng":126.9362983},{"lat":37.575966399722226,"lng":126.93624529972223},{"lat":37.5758213,"lng":126.9365219},{"lat":37.5758213,"lng":126.9365219},{"lat":37.575507799722224,"lng":126.93650019972223},{"lat":37.575276,"lng":126.93638769972223},{"lat":37.57500879972223,"lng":126.9358146},{"lat":37.575610599722225,"lng":126.93625889972222},{"lat":37.575524299722225,"lng":126.9362303},{"lat":37.5753883,"lng":126.93580509972223},{"lat":37.5754116,"lng":126.93586679972222},{"lat":37.5754116,"lng":126.93586679972222},{"lat":37.5753283,"lng":126.936605},{"lat":37.5752606,"lng":126.9366959}],"banner":[]}},{"name":"연희임광","addr":"서울 서대문구 연희동 738","addrClean":"서울 서대문구 연희동 738","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":5,"bQty":0,"postDate":"2026년 12월 2일 11시 09분","note":"5/20000/관리사무소전달/세금계산서발급x","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1uuItlLsGyhLBY9sioYSrFyeQVtrTKkEJ=w1200","https://lh3.googleusercontent.com/d/1uyXWzvHCnQL_AU_JliXjEzfAdoHjVXTZ=w1200","https://lh3.googleusercontent.com/d/14nScj80TXd5CkFcsM0kuu_PUW4PXmFpB=w1200","https://lh3.googleusercontent.com/d/1TOg9R7CHaW3TTfdt0rYhaTh6s8t1DBfy=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1V0QBPZzRh0b8kcIz3i9V8MwHCJESZlG8","gps":{"poster":[{"lat":37.564986299999994,"lng":126.92726089972223},{"lat":37.56530419972222,"lng":126.9269665},{"lat":37.56525609972222,"lng":126.92715859972223},{"lat":37.5653018,"lng":126.92710569972223}],"banner":[]}},{"name":"연희대우","addr":"서울 서대문구 연희동 739","addrClean":"서울 서대문구 연희동 739","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":13,"bQty":0,"postDate":"2026년 12월 2일 11시 41분","note":"13/55000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/12eqNhtlfdgN99WhVM6oXtKgpUd6Rpmx_=w1200","https://lh3.googleusercontent.com/d/14Pkrkj6x0CBt4G8tHQ157EJ0MFs61Ay_=w1200","https://lh3.googleusercontent.com/d/1RBOJO8JDNgbTXD4TiMZSqIwoKE8xe31-=w1200","https://lh3.googleusercontent.com/d/1PYl2AfwBaj5oqk5sGs-2k6QpEIkP-kjI=w1200","https://lh3.googleusercontent.com/d/1i9zWaq1Vqhze5fdRDhjqYQNggvIIiSE9=w1200","https://lh3.googleusercontent.com/d/1AuVvZNF00ylqiQtH8Y9ovZWkjsA3IzcR=w1200","https://lh3.googleusercontent.com/d/1NVBEGHe8nE4pdUJjDnWX8L-aj2GYcqpn=w1200","https://lh3.googleusercontent.com/d/17_Pp6ix4v_WKkOXDLw5-qesgLHb1GSAw=w1200","https://lh3.googleusercontent.com/d/1qliFTpSpF_EZCgezFiRPp57fzkBDbTjO=w1200","https://lh3.googleusercontent.com/d/1IIX7EjdbVXlVaplHNscE2ycPgwp2-HRy=w1200","https://lh3.googleusercontent.com/d/1cUxkUpw5gbA-upFZ5T_vtEkJuZc3UES8=w1200","https://lh3.googleusercontent.com/d/1Rov6lznpBLjPY13D4nz2S9N62lby_5zr=w1200","https://lh3.googleusercontent.com/d/1ItS2FjMvoiyJqx52xIom3OE0fRn7rj-x=w1200","https://lh3.googleusercontent.com/d/1sGktVjgvkfKLNmwh8Y-VGCLvHx3K5KlX=w1200","https://lh3.googleusercontent.com/d/1XAmyGvaD_5jZjD3nsmE-9T4NywXenpl9=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1ORDUuM5ynNviZjrhNmQMCzH1hIsAFcMY","gps":{"poster":[{"lat":37.562209599999996,"lng":126.92846199972223},{"lat":37.56142959972222,"lng":126.9291249},{"lat":37.561284,"lng":126.9291707},{"lat":37.56137429972222,"lng":126.92912259972222},{"lat":37.56138419972222,"lng":126.92917749972223},{"lat":37.56138419972222,"lng":126.92917749972223},{"lat":37.56148019972222,"lng":126.92965479972223},{"lat":37.561378999999995,"lng":126.9302828},{"lat":37.561378999999995,"lng":126.9302828},{"lat":37.56123949972222,"lng":126.93011119972223},{"lat":37.56119559972222,"lng":126.92987639972223},{"lat":37.56150399972222,"lng":126.92904169972223},{"lat":37.56200119972222,"lng":126.9289861},{"lat":37.561883599999994,"lng":126.9290402},{"lat":37.561303099999996,"lng":126.9294801}],"banner":[]}},{"name":"연희성원","addr":"서울 서대문구 연희동 740","addrClean":"서울 서대문구 연희동 740","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":17,"bQty":0,"postDate":"2026년 12월 2일 14시 54분","note":"17/33000/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1Pd15AIvv7CVBOMgwopeFsV_wD2KvmTPs=w1200","https://lh3.googleusercontent.com/d/1yydFUI8hc9dRStQ_JPA2FAl4alJEEhuC=w1200","https://lh3.googleusercontent.com/d/14aBxgQASYFcA7Reip3dVZdWoHHh1kggQ=w1200","https://lh3.googleusercontent.com/d/1eBgo1kYWtdjg1JfOT6a6K4utPKM32i_6=w1200","https://lh3.googleusercontent.com/d/1lj47mfunqpdjORiSkM9lyPm5AJtavMCY=w1200","https://lh3.googleusercontent.com/d/1NK8aI2taqrhwlBKmO14EE3MZ_3vtzQc-=w1200","https://lh3.googleusercontent.com/d/1ok2M1La-VNI5P9tVbupxGF627jejgh8M=w1200","https://lh3.googleusercontent.com/d/1fOVF279VjbxI7YKAt6_NVpzt3FzwMxy5=w1200","https://lh3.googleusercontent.com/d/1UueFG1g25_V456qjBnHiVUJlxbZ8has3=w1200","https://lh3.googleusercontent.com/d/1nUjefHln5jMXhXR5HUgYjWU3t5dED7DI=w1200","https://lh3.googleusercontent.com/d/1_OoxdggDEBLwFmbfmKjTTSejVwwsHj13=w1200","https://lh3.googleusercontent.com/d/1bvX3HJXGXTwhH3m0F0U-KbIupGEfA-HO=w1200","https://lh3.googleusercontent.com/d/1eOBsy5sAM4YJzWdmsvrhZBq9mk2aBM4x=w1200","https://lh3.googleusercontent.com/d/1vNzitUEIm0Upav-eeL2QnxgaYOk87fnz=w1200","https://lh3.googleusercontent.com/d/1cHVo0y1WOe9g1_yxAAqczecqubGZEu7b=w1200","https://lh3.googleusercontent.com/d/154u-SPZPNOc1bPyGD-tIGgbZb-fsRucP=w1200","https://lh3.googleusercontent.com/d/1ejWt4raHkLJdhRAb9_U-w_JKvDBOEDYr=w1200","https://lh3.googleusercontent.com/d/1cHLCLsLI8saVBo9B-3_Snfc5TxgXr2Wz=w1200","https://lh3.googleusercontent.com/d/1fAY2axMr4Plip9C6REnOT1aR0onsy-8Y=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1bhdiDTGhd09jucAJkuB7eifGqLkR5XEx","gps":{"poster":[{"lat":37.576132299722225,"lng":126.93736409972223},{"lat":37.5760045,"lng":126.93753769972223},{"lat":37.575861,"lng":126.9372343},{"lat":37.5759011,"lng":126.93765729972223},{"lat":37.57632029972223,"lng":126.93815929972223},{"lat":37.57630329972223,"lng":126.938139},{"lat":37.57627959972223,"lng":126.93819449972223},{"lat":37.5759224,"lng":126.93869569972223},{"lat":37.576456299722224,"lng":126.9387356},{"lat":37.5764435,"lng":126.9387298},{"lat":37.5762815,"lng":126.9388969},{"lat":37.5765126,"lng":126.93914879972223},{"lat":37.5765752,"lng":126.93953079972222},{"lat":37.5761976,"lng":126.939609},{"lat":37.5763182,"lng":126.9391925},{"lat":37.575844799722226,"lng":126.9395688},{"lat":37.575844799722226,"lng":126.9395688},{"lat":37.575597299722226,"lng":126.93944319972222},{"lat":37.575556499722225,"lng":126.93980059972223}],"banner":[]}},{"name":"연희성원상떼빌팰리스","addr":"서울 서대문구 연희동 742-1","addrClean":"서울 서대문구 연희동 742-1","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":9,"bQty":0,"postDate":"2026년 12월 2일 15시 06분","note":"9/30000/관리실게시/세금계산서x","isDone":true,"photos":["https://lh3.googleusercontent.com/d/10LdorMf9rK_RdHW-fri8xWPrkZNNUK1z=w1200","https://lh3.googleusercontent.com/d/1p6fHdOAOqKFHhiMXlux_Jo6kHC663pbt=w1200","https://lh3.googleusercontent.com/d/1DuW8lHHjgyU01hwf2edZshAxgELV6h-W=w1200","https://lh3.googleusercontent.com/d/1gv-uX00dXJFrtUp6kpVUKhjq0grKfne3=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1MtpwDFkPo4NqChtMkXfY4r1oLytyztOl","gps":{"poster":[{"lat":37.5760529,"lng":126.93840849972223},{"lat":37.5753587,"lng":126.9383327},{"lat":37.57534749972223,"lng":126.9383372},{"lat":37.57537669972223,"lng":126.9383696}],"banner":[]}},{"name":"충정로 SK VIEW","addr":"서울 서대문구 합동 118","addrClean":"서울 서대문구 합동 118","region":"서울","regionOrd":1,"subAddr":"서대문구","pQty":4,"bQty":0,"postDate":"2026년 12월 2일 15시 59분","note":"4/33000/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1ICZX764rQI3QoqwWMeNVQp6vGbQWTeo-=w1200","https://lh3.googleusercontent.com/d/1YnzsmSx4nTmRvSXhH3eDw6UH-rDorcvS=w1200","https://lh3.googleusercontent.com/d/1IDuHKd0DZ3yswgr96Pql4rxsy6oRkf74=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1nOxoQYu8S-q7zJA61V-jieR7V_8FwVUq","gps":{"poster":[{"lat":37.561439699999994,"lng":126.9660654},{"lat":37.5622623,"lng":126.96603079972222},{"lat":37.562229499999994,"lng":126.96611629972223}],"banner":[]}},{"name":"갈현동베르빌(아파트)","addr":"서울 은평구 갈현동 465-12","addrClean":"서울 은평구 갈현동 465-12","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":7,"bQty":0,"postDate":"2026년 12월 3일 12시 13분","note":"7장/30000원/입금증/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1kN9KEfpqDOHun1-pqwiiJ5oTAHZLwhgs=w1200","https://lh3.googleusercontent.com/d/12MadIsZnYUj7t_ISVQfUVGQ7kRk2xmaf=w1200","https://lh3.googleusercontent.com/d/1OafALQsW3AXZw8MzpfdLb6Bh7i6vwX5C=w1200","https://lh3.googleusercontent.com/d/1vPHQRm_PIg2Yg0ukT5BSGRNrHxtvepPy=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1E4UNKXdzkGgU2KJxZo5fMrV1F9kYitDQ","gps":{"poster":[{"lat":37.61218888888889,"lng":126.91648055555557},{"lat":37.612636111111115,"lng":126.91642777777778},{"lat":37.61228611111111,"lng":126.91636666666668}],"banner":[]}},{"name":"갈현현대","addr":"서울 은평구 갈현동 537","addrClean":"서울 은평구 갈현동 537","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 3일 10시 29분","note":"8장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1oBMBaKKrxAwcLNaOKVrZEu3kP5S0Sqv5=w1200","https://lh3.googleusercontent.com/d/1G4_Habhs60ScuQgLchJv60Q37TfXUOGN=w1200","https://lh3.googleusercontent.com/d/1BNYu4UMhF6rZq-P8rR8XXqTmvVjEO744=w1200","https://lh3.googleusercontent.com/d/1JwjHZ3KCWDud20It0XhrTXQeXNlfmTX0=w1200","https://lh3.googleusercontent.com/d/13nPAJX5Pq7XN01cT4DuQYoz_ZgKWorom=w1200","https://lh3.googleusercontent.com/d/1_opJxzTdJl4ko6znuXO3kmebsp3Cqib8=w1200","https://lh3.googleusercontent.com/d/1kCIoD0HvY1wJXUziIix-eZB7JvXR-bis=w1200","https://lh3.googleusercontent.com/d/11O7Fe82kH9aGcciFNoNyWQM_Z3FT-hr_=w1200","https://lh3.googleusercontent.com/d/1dXQwZwDbfD0z8X3ei_tpLt1nTsR-cc88=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1SUWBjffjFlK2nSRCh5SsC2NfpXsSLwI9","gps":{"poster":[{"lat":37.62249722222222,"lng":126.91435277777778},{"lat":37.62159722222222,"lng":126.91419166666667},{"lat":37.62201944444445,"lng":126.91446666666667},{"lat":37.62231111111111,"lng":126.91438333333333},{"lat":37.62185,"lng":126.91434444444445},{"lat":37.62210833333334,"lng":126.91408611111112},{"lat":37.622527777777776,"lng":126.91430555555556},{"lat":37.62213888888889,"lng":126.9141388888889},{"lat":37.62220833333333,"lng":126.91416111111111}],"banner":[]}},{"name":"갈현미미","addr":"서울 은평구 갈현동 538","addrClean":"서울 은평구 갈현동 538","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":9,"bQty":0,"postDate":"2026년 12월 3일 10시 08분","note":"9장/33000원/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1PXkLdiV4Hpu5zUudQR01bmiG410oICKP=w1200","https://lh3.googleusercontent.com/d/1rtegnUgb6C8I7q2vj6tATZI9PJtZUvN9=w1200","https://lh3.googleusercontent.com/d/1SuoM1Z_HIE8ywfTavunwA2sf17KY1FF9=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1Zt5x7UAMRwagLuXr7xo9M918-TJFQ0R8","gps":{"poster":[{"lat":37.61915277777778,"lng":126.91389444444445},{"lat":37.61898333333333,"lng":126.91378055555556},{"lat":37.619083333333336,"lng":126.91389444444445}],"banner":[]}},{"name":"갈현동건영","addr":"서울 은평구 갈현동 541-1","addrClean":"서울 은평구 갈현동 541-1","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 3일 11시 17분","note":"8장/30000원/입금증/관리실 게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1D7X01-9pYGnRHT12o2coE5iPQAyz75j7=w1200","https://lh3.googleusercontent.com/d/1y4HnbD81gll03Dw4C0sYgp-eh4H90CtX=w1200","https://lh3.googleusercontent.com/d/1KuIAQFTZgRwvLT93eywfMMqqY9-1i2Sk=w1200"],"driveUrl":"https://drive.google.com/drive/folders/16irb089tm40pyWBUfhNidFlrhlYDLct9","gps":{"poster":[{"lat":37.62896666666667,"lng":126.91352777777779},{"lat":37.62884444444445,"lng":126.91370277777779},{"lat":37.62889166666667,"lng":126.91355833333334}],"banner":[]}},{"name":"갈현코오롱하늘채","addr":"서울 은평구 갈현동 545","addrClean":"서울 은평구 갈현동 545","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":9,"bQty":0,"postDate":"2026년 12월 3일 10시 48분","note":"9장/22000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1JAv0ZUHTB_f0kTUGAUNlkHsSomNmL3sP=w1200","https://lh3.googleusercontent.com/d/15KQ4uwjwIytwuruQkZEapN-pz4-ZC4E-=w1200","https://lh3.googleusercontent.com/d/1Bt8BBVxb8uhaChf4kNe2pSlH2qeW9Ji9=w1200","https://lh3.googleusercontent.com/d/1Ty9iV342zGv4WXf6QNSRTy0xwJ55-l1z=w1200","https://lh3.googleusercontent.com/d/1ckQ73fIfarUmERDB3XLHh1CpjsyXztaD=w1200","https://lh3.googleusercontent.com/d/14KmkYNnFkQdb3UVJcWHNpEmdO1kmIe6F=w1200","https://lh3.googleusercontent.com/d/110hbicqrlCf_7vsxdBylE_ueKHeBJ7EK=w1200","https://lh3.googleusercontent.com/d/1Bmg08qY80AYzR-5o2pQXQo8QhsK6niJf=w1200","https://lh3.googleusercontent.com/d/1df05j9hs9YnvQO6wqVltoZfO7jfrU-oK=w1200","https://lh3.googleusercontent.com/d/10h6jDzTVXed8KxdpoAwlXRAphrS-pNxj=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1hL24G03HIP1jJeGedrR6ccbzEW9ezhPQ","gps":{"poster":[{"lat":37.623241666666665,"lng":126.91119444444445},{"lat":37.62321111111111,"lng":126.91046944444444},{"lat":37.62314722222222,"lng":126.91111666666667},{"lat":37.62309722222222,"lng":126.91110277777778},{"lat":37.62308055555555,"lng":126.91089722222223},{"lat":37.62310277777778,"lng":126.91085000000001},{"lat":37.623019444444445,"lng":126.91178055555557},{"lat":37.62301388888889,"lng":126.91201111111111},{"lat":37.622975000000004,"lng":126.91111666666667},{"lat":37.62314722222222,"lng":126.91150555555556}],"banner":[]}},{"name":"갈현e편한세상2단지","addr":"서울 은평구 갈현동 546(2단지)","addrClean":"서울 은평구 갈현동 546(2단지)","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":11,"bQty":0,"postDate":"2026년 12월 3일 11시 55분","note":"10장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1Bdwoz_sQaCoE_Dc6Z8Catug2R2OiZeVR=w1200","https://lh3.googleusercontent.com/d/1FvGcevPRrO258hYcY-jRyinGhF_KGiWe=w1200","https://lh3.googleusercontent.com/d/1eyKzGqygecBL57r3rKUN4ddMUwuMetsP=w1200","https://lh3.googleusercontent.com/d/1Fo7rlqf_KF4614zSA3OmX6z1O9mkHCox=w1200","https://lh3.googleusercontent.com/d/1xkxRmL-45hnaKBoJr7OFvVQkuiTMbcvK=w1200","https://lh3.googleusercontent.com/d/1MUfIXhEuq7dROUbdEhypWAcJ5PpyPFDq=w1200","https://lh3.googleusercontent.com/d/13jL6PuePlg3i7DIE7ClTQdbOYzkQhoQc=w1200","https://lh3.googleusercontent.com/d/16O8Ln0fsdWOdBYj84eg-RZ2ACmZQi1Wy=w1200","https://lh3.googleusercontent.com/d/1xXnGuJkrMVI0MFvCOSCul8SbUj6zH1_t=w1200","https://lh3.googleusercontent.com/d/1oiCBujIOY5wanB_HPMyMpUQsq5F7oTse=w1200","https://lh3.googleusercontent.com/d/1HyxfH8WjDKC9JGCe92tgu4xlEgLZNWR4=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1Q-Bx0BZwYUxuT20NfoOJwh4sfvfTdnM9","gps":{"poster":[{"lat":37.61210555555556,"lng":126.90664722222223},{"lat":37.61236666666667,"lng":126.9067388888889},{"lat":37.61221944444445,"lng":126.90668611111111},{"lat":37.61241944444445,"lng":126.90663055555557},{"lat":37.61253055555556,"lng":126.90673055555555},{"lat":37.61226388888889,"lng":126.90651666666668},{"lat":37.61236666666667,"lng":126.90641666666667},{"lat":37.61250277777778,"lng":126.90653333333334},{"lat":37.61163333333334,"lng":126.90572222222222},{"lat":37.61179444444445,"lng":126.90603611111112},{"lat":37.612072222222224,"lng":126.90645555555557}],"banner":[]}},{"name":"브라운스톤구산","addr":"서울 은평구 구산동 159-10","addrClean":"서울 은평구 구산동 159-10","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":9,"bQty":0,"postDate":"2026년 12월 2일 16시 35분","note":"9장/33000원/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1a3h6p7YaXNSTR9XvUf_Wub58Dy9u5lo-=w1200","https://lh3.googleusercontent.com/d/1cjgjC3LjvDWXE5cYxk4j3rlItO8ikTyF=w1200","https://lh3.googleusercontent.com/d/1VkS4OaU9V93EXbUtT3oA7s6qqqnCm3Id=w1200","https://lh3.googleusercontent.com/d/1K5raljLCyAnFgHAerqNHKV9ppjcICydN=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1Bw0vox6rjHO96y85_aQwL5BQixD_NAMt","gps":{"poster":[{"lat":37.61193333333333,"lng":126.90901111111111},{"lat":37.611805555555556,"lng":126.90893611111112},{"lat":37.611691666666665,"lng":126.90909444444445}],"banner":[]}},{"name":"갈현동현대","addr":"서울 은평구 구산동 382","addrClean":"서울 은평구 구산동 382","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":10,"bQty":0,"postDate":"2026년 12월 3일 09시 53분","note":"10장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1FG7MmlgI0BC5AZv0xnFJTtSqORVHGuUQ=w1200","https://lh3.googleusercontent.com/d/1a4IZzCPaA58RvboYhyTNASxnchT3PWAz=w1200","https://lh3.googleusercontent.com/d/1q2xSKVnBnEhcw4-I9dGKAeD0Ay9XFnWL=w1200","https://lh3.googleusercontent.com/d/1xrLbgALViG0jFITRnjv3UMm4xW-sDYzn=w1200","https://lh3.googleusercontent.com/d/1d5Hp1Xs0piPivhh_0pWVLaT6rj5FypWj=w1200","https://lh3.googleusercontent.com/d/1TTsQIiIuKXJimVsQWHCsVZnuB2MAfFW6=w1200","https://lh3.googleusercontent.com/d/1zIKI_81a-wjNOkcqwZ0lwBSUpZCOQiCb=w1200","https://lh3.googleusercontent.com/d/1ndPW0PWHmtYYRmyeTFujgDuKBpMCo2TH=w1200","https://lh3.googleusercontent.com/d/1ui75kcVUU1mn3yX8NK9OEhDLX86JKo_l=w1200","https://lh3.googleusercontent.com/d/1MJ92ZdzZHWsN-RFqdNqubhULpWOK1KFG=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1o-AZwouk425qrz2uFXRJ-8Q1APKe_RQk","gps":{"poster":[{"lat":37.612725000000005,"lng":126.90521111111111},{"lat":37.612675,"lng":126.90519722222223},{"lat":37.61292777777778,"lng":126.90534166666667},{"lat":37.612975,"lng":126.90535833333334},{"lat":37.613347222222224,"lng":126.90526666666668},{"lat":37.61326666666667,"lng":126.90513611111112},{"lat":37.612972222222226,"lng":126.9059},{"lat":37.61295277777778,"lng":126.90585277777778},{"lat":37.61278055555556,"lng":126.906525},{"lat":37.61283888888889,"lng":126.90663888888889}],"banner":[]}},{"name":"갈현1단지e-편한세상","addr":"서울 은평구 구산동 547","addrClean":"서울 은평구 구산동 547","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":10,"bQty":0,"postDate":"2026년 12월 3일 09시 27분","note":"12장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/18bFuPSDnqCGd0zxjPD_ZcHSL0bs1VpGn=w1200","https://lh3.googleusercontent.com/d/1ngCSa78EoGWZlNm0MvpuaV2GpVY-Wphr=w1200","https://lh3.googleusercontent.com/d/1RE_WsWg-xt04uzZ8qevc57vuifUgbLlm=w1200","https://lh3.googleusercontent.com/d/15yTX4ncRYxLccUNQoTROn1Q9p_qhNd9-=w1200","https://lh3.googleusercontent.com/d/1By6Qfh7BchApBZ8IhhpX_bE4Or-88Y2w=w1200","https://lh3.googleusercontent.com/d/1aJr2VWjGI7KnH-HQsKuB_AzitbFXskSf=w1200","https://lh3.googleusercontent.com/d/1yaWmNdnmS9L0AzVUNujWYIO-7xvlzTV5=w1200","https://lh3.googleusercontent.com/d/18IB3ujPurL_pqcDBInQ6bfiQUp8zRuhL=w1200","https://lh3.googleusercontent.com/d/1EqotX3UOVHcn5RomQoa1RDV-9U4WrUba=w1200","https://lh3.googleusercontent.com/d/1Rihp3p3f6n0NoSuJCFLr4lpKBRpP0Ori=w1200","https://lh3.googleusercontent.com/d/168cuAYUz0aQsXfX-JcwTuDkN4trwVIaF=w1200","https://lh3.googleusercontent.com/d/1IbyHK82ws-7EylLb7blG_nmACtutgodf=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1aL7ZxrTQw1F779saKpy1_oGUGLATfQDk","gps":{"poster":[{"lat":37.61271666666667,"lng":126.90648611111112},{"lat":37.612725000000005,"lng":126.90613611111111},{"lat":37.61270833333334,"lng":126.90589166666668},{"lat":37.61270833333334,"lng":126.90589166666668},{"lat":37.6124,"lng":126.90556388888889},{"lat":37.612697222222224,"lng":126.90545},{"lat":37.61258055555556,"lng":126.90559444444445},{"lat":37.61249166666667,"lng":126.90542500000001},{"lat":37.61270555555556,"lng":126.90653888888889},{"lat":37.61258055555556,"lng":126.90559444444445},{"lat":37.612725000000005,"lng":126.90546388888889},{"lat":37.612658333333336,"lng":126.90654722222223}],"banner":[]}},{"name":"녹번2차 현대","addr":"서울 은평구 녹번동 278-1","addrClean":"서울 은평구 녹번동 278-1","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":10,"bQty":0,"postDate":"2026년 12월 2일 14시 18분","note":"10장/30000원/입금증/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1suTVjL6XSIa3WYjCEz3MjByRZuMpJ-K2=w1200","https://lh3.googleusercontent.com/d/1p_Guu_Xvb1gAxlTrSVvduP6GPzOdZXOt=w1200","https://lh3.googleusercontent.com/d/1Xxxs___jo49aAxUsIK_bM3WI69G3E7Lg=w1200","https://lh3.googleusercontent.com/d/1HjcRRKMr-qj7GRmG9hpAyELIP6ivG86P=w1200","https://lh3.googleusercontent.com/d/1IzaJLU2QOZgSL5dzwQAjfyVxsYJLXyMP=w1200","https://lh3.googleusercontent.com/d/1hJt7x2LPwwsC_bQ3VNywPrmeLksxzqzQ=w1200","https://lh3.googleusercontent.com/d/184x9PJDRfm0UikG6YYMIXfO6wEfT3WA0=w1200","https://lh3.googleusercontent.com/d/1Bg127LLpSH3tJS7AMdJqN_iLZr_WeSf5=w1200","https://lh3.googleusercontent.com/d/1QomFDrFv2o4AGboCNdcp_PgyQ_lrgTy6=w1200","https://lh3.googleusercontent.com/d/1cy9MviAnTcpCXMkfMfxdRd17540t2Gpl=w1200","https://lh3.googleusercontent.com/d/1pZCuSfkUWyf5PUlPTN-cPLevofTVsXok=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1p09H8SBG-KddKZBkgEhG7W8gjpum10Ff","gps":{"poster":[{"lat":37.605136111111115,"lng":126.92469722222222},{"lat":37.60567777777778,"lng":126.92545277777778},{"lat":37.60518888888889,"lng":126.92534722222223},{"lat":37.605469444444445,"lng":126.92566666666667},{"lat":37.604847222222226,"lng":126.92438611111112},{"lat":37.604875,"lng":126.92473611111112},{"lat":37.605133333333335,"lng":126.92420833333334},{"lat":37.60546388888889,"lng":126.92503333333333},{"lat":37.60510277777778,"lng":126.92499444444445},{"lat":37.60523888888889,"lng":126.92453055555556},{"lat":37.60518888888889,"lng":126.92445277777779}],"banner":[]}},{"name":"녹번JR","addr":"서울 은평구 녹번동 280-1","addrClean":"서울 은평구 녹번동 280-1","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 13시 35분","note":"8장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1VvsNkOXIGrPGOqWelnDMb3rDQsnz6EYl=w1200","https://lh3.googleusercontent.com/d/13efiJbY7Tdb0PRrnib82OllQVmD2U5St=w1200","https://lh3.googleusercontent.com/d/1qaut81CmbLzKY1_OrIqkDuK3IO_C5zd6=w1200","https://lh3.googleusercontent.com/d/15OMe8mE3FmEo9Qa6ozRhbTO9T6hmRMqa=w1200","https://lh3.googleusercontent.com/d/1FFj7QA7TQOJCJbRdQoogwAG-hf11PlA6=w1200","https://lh3.googleusercontent.com/d/1r4lKarrhGYU_SPU2FnVDKk1IEELCPP4V=w1200","https://lh3.googleusercontent.com/d/1lmv2597d7hyyI5WIM5pgBz2IvnBSet9b=w1200","https://lh3.googleusercontent.com/d/1W3qeCmHxOf7yglTw2hL-UKMvX-WN2Pw8=w1200","https://lh3.googleusercontent.com/d/15WEWo_hMatAG2puQNwA0KuZukgSuoP88=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1-CtuO2YTV63TmQYhaSTSdpo_btepT8ZQ","gps":{"poster":[{"lat":37.59993333333333,"lng":126.93811111111111},{"lat":37.59978888888889,"lng":126.93844722222222},{"lat":37.60015833333333,"lng":126.93788888888889},{"lat":37.600116666666665,"lng":126.93782777777778},{"lat":37.59988333333334,"lng":126.93828611111111},{"lat":37.600236111111116,"lng":126.93763611111112},{"lat":37.600005555555555,"lng":126.937775},{"lat":37.60010277777778,"lng":126.93817777777778},{"lat":37.599975,"lng":126.938225}],"banner":[]}},{"name":"대조삼성타운","addr":"서울 은평구 대조동 231","addrClean":"서울 은평구 대조동 231","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 14시 42분","note":"8장/33000원/관리실 게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1n7GiC0eNJbQ4rjSv85g69tAYt6h3Sdf0=w1200","https://lh3.googleusercontent.com/d/1fbhzsQVgQQd3uS27g7MfGX_uh9PyPkRw=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1XAeflCoge-jZ0Bn1UgSgyXih5BiQOGPq","gps":{"poster":[{"lat":37.609519444444445,"lng":126.92156944444444},{"lat":37.609525,"lng":126.921525}],"banner":[]}},{"name":"북한산수자인","addr":"서울 은평구 불광동 189-37","addrClean":"서울 은평구 불광동 189-37","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 16시 04분","note":"7장/2주/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1KlMdRk5UysVp-j4zSOBgVNtVRjtlke5B=w1200","https://lh3.googleusercontent.com/d/12Tw6pUApO8lKFXnrtmdtJHaoci1avQnh=w1200","https://lh3.googleusercontent.com/d/1Vfxe5rjx16NltCnpz-w4gp5GzqvfDdXf=w1200","https://lh3.googleusercontent.com/d/1cQSmnkLpXbkqyHAKneOsOfrGziRSizZS=w1200","https://lh3.googleusercontent.com/d/1Gc4E9lURkquq73csN7p9n6hPZ443_VKK=w1200","https://lh3.googleusercontent.com/d/15nWgkYUV1r6USsYFA6iWOHh0q8Wq-olu=w1200","https://lh3.googleusercontent.com/d/1XoFSc2HF8HB52-8wWeeFONxFepbPESbs=w1200","https://lh3.googleusercontent.com/d/1rjecROQgM_MH44NyF2MJnQ2SgvPjU7v7=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1qDK7kDv9NHTDJb4XNRDR0XiDJN12jbwR","gps":{"poster":[{"lat":37.62168055555556,"lng":126.932725},{"lat":37.62166666666667,"lng":126.93250277777778},{"lat":37.621583333333334,"lng":126.93163333333334},{"lat":37.62155277777778,"lng":126.93223611111111},{"lat":37.621625,"lng":126.93161666666667},{"lat":37.62200277777778,"lng":126.93186944444444},{"lat":37.62159722222222,"lng":126.93164166666668},{"lat":37.62190277777778,"lng":126.93201388888889}],"banner":[]}},{"name":"불광미성","addr":"서울 은평구 불광동 248","addrClean":"서울 은평구 불광동 248","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":16,"bQty":0,"postDate":"2026년 12월 2일 15시 23분","note":"16장/55000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1JN9IHLO68l08R_djWe-FMQlvBbDYwy_C=w1200","https://lh3.googleusercontent.com/d/1T5gnQHPubcjdh__JsSwKRGgn9wRwXQGc=w1200","https://lh3.googleusercontent.com/d/1aFfNkK53I9y8yFj81vAh4oU9jTuujTg5=w1200","https://lh3.googleusercontent.com/d/12lmq_DcqDlfgB7lKUJRW0SFgqhJvJ4F0=w1200","https://lh3.googleusercontent.com/d/1r5xdVtuYjS5xP_5VJWpZ7BisBVjEIAJT=w1200","https://lh3.googleusercontent.com/d/1BDl7qoGoDNUxRF3QGRx24FR6oqnGeXhE=w1200","https://lh3.googleusercontent.com/d/1yTMHEHQPhKXM1JzZz3dd3MM044UFDFRo=w1200","https://lh3.googleusercontent.com/d/1Y9QkCvlsZoKRzMDdOn9LKpW7F1IFwHmC=w1200","https://lh3.googleusercontent.com/d/1J8yfZTzRf6MIrgJgyKEpMF24EIv2-296=w1200","https://lh3.googleusercontent.com/d/1MffV--pUxX5ytKRoqU1WAwoze1p4nMhL=w1200","https://lh3.googleusercontent.com/d/1_o29UejxqIoVgApU7HS5Dvo9yCvNJ-Il=w1200","https://lh3.googleusercontent.com/d/1aRmOkWKOJ59l183IwcLpPoQZlByewLlj=w1200","https://lh3.googleusercontent.com/d/1gBLWozUI-ZnSsQSjKEvFXDcfSfXOGeE7=w1200","https://lh3.googleusercontent.com/d/19dx_hJIkHDSZF9RxFtIFGWz8jQg4DFO5=w1200","https://lh3.googleusercontent.com/d/18dC2Q4g7a7KCeATaq-E8l8FWNPgpWH5m=w1200","https://lh3.googleusercontent.com/d/1iMNl3gTbh1kUUaEDbzLeg0qzOueN_K7k=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1lcw1hQ5fDWRnodn8aO_nB003KPtuIlUn","gps":{"poster":[{"lat":37.61578055555556,"lng":126.92942777777779},{"lat":37.615319444444445,"lng":126.92914444444445},{"lat":37.61486111111111,"lng":126.92776388888889},{"lat":37.61398333333334,"lng":126.92833611111112},{"lat":37.615744444444445,"lng":126.9284888888889},{"lat":37.614475,"lng":126.92797222222222},{"lat":37.61479444444445,"lng":126.9278638888889},{"lat":37.61511111111111,"lng":126.92861944444445},{"lat":37.61503888888889,"lng":126.92839166666667},{"lat":37.615186111111115,"lng":126.92772777777778},{"lat":37.614241666666665,"lng":126.92871944444445},{"lat":37.615744444444445,"lng":126.92880277777778},{"lat":37.61496388888889,"lng":126.928475},{"lat":37.61479166666667,"lng":126.92863333333334},{"lat":37.615097222222225,"lng":126.92816944444445},{"lat":37.615180555555554,"lng":126.92795555555556}],"banner":[]}},{"name":"남해그린힐아파트","addr":"서울 은평구 불광동 632","addrClean":"서울 은평구 불광동 632","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":6,"bQty":0,"postDate":"2026년 12월 2일 15시 46분","note":"6장/50000원/입금증/관리실 게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1lUis60Ckqrzjkbfw-JED3k8i2n-k77EX=w1200","https://lh3.googleusercontent.com/d/1dg3nlgmHgvDB60-s8xcfvehOSohZGztd=w1200","https://lh3.googleusercontent.com/d/1ZeMWYxD_js2K4CeyTszNDh-1H4OWCFLr=w1200","https://lh3.googleusercontent.com/d/1BQtzicCSZlFz8Avw1Bm0o384VCd0f93Q=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1SRT7KvrBGpWBxyzoRMP_2PRL_ck5mxyK","gps":{"poster":[{"lat":37.61381111111111,"lng":126.93476111111111},{"lat":37.61382777777778,"lng":126.93463055555556},{"lat":37.613822222222225,"lng":126.93463055555556},{"lat":37.61391388888889,"lng":126.93458611111112}],"banner":[]}},{"name":"응암푸르지오","addr":"서울 은평구 응암동 176","addrClean":"서울 은평구 응암동 176","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":19,"bQty":0,"postDate":"2026년 12월 2일 12시 56분","note":"19장/33000원/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1Cy8En0jrw5J2ipE29-vzEbPntCrnYxGv=w1200","https://lh3.googleusercontent.com/d/1K2uOoY_P0HeFBqoHg3n8z4kMdCaYu-ix=w1200","https://lh3.googleusercontent.com/d/1SzxNx993cYN_u7d4kVQYeaBwH7JV2j-a=w1200","https://lh3.googleusercontent.com/d/10ogt6bkupBySMHKOibvBj1ruX9LFPyMt=w1200","https://lh3.googleusercontent.com/d/15eCoIgK160lGgXzHdujgiifMO6eLDlZm=w1200","https://lh3.googleusercontent.com/d/1Kkv5-Yds_xy5CAFLMVVX6mWvgpG2Odmk=w1200","https://lh3.googleusercontent.com/d/1RdhQag1ClkxEQpuOEw6uGn9REQyt3ssS=w1200","https://lh3.googleusercontent.com/d/1pdsna_5w6X9bjQAPNgPBPrmeC81ijLam=w1200","https://lh3.googleusercontent.com/d/1AqDjH50jJzzQICfIsHBvn2ifMN8lbVtm=w1200","https://lh3.googleusercontent.com/d/1AdCfoQ19rxgAoteOYxpQboUUKrvmj0uD=w1200","https://lh3.googleusercontent.com/d/13FDquug3Z1PI5VUav8X9AZ9CLb3fdLXL=w1200","https://lh3.googleusercontent.com/d/1fQ0RuCyQac5DtmNOsA4t9osUXobIcXWI=w1200","https://lh3.googleusercontent.com/d/1Fg2f3Zb5nQPhznzwHFysd2M8TjGlRvHS=w1200","https://lh3.googleusercontent.com/d/1Oiz9xNcse73qKGdrAVdE0zgenCQGTDyF=w1200","https://lh3.googleusercontent.com/d/1wRrqVTSepoDmj0td5E7swQ4m9FsL9UFR=w1200","https://lh3.googleusercontent.com/d/1Odz-vA1n9dq3xtE7bcw8gfJvI1R6s0pm=w1200","https://lh3.googleusercontent.com/d/1Cx43b6H53uzGOaLSmjoa2bBdEdg6xj23=w1200","https://lh3.googleusercontent.com/d/1UZ9Wj7v1Iy3CTIEO0S19MB_bZ29Fi9pZ=w1200","https://lh3.googleusercontent.com/d/10vPLpLAZd7hE48gQBWnSY6jPcAzvzkcD=w1200","https://lh3.googleusercontent.com/d/1p4ZUf2PKs9Za3-Ey5Hmedv5LhwvByasM=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1UO1Rp2bJ_EcZklDgNqY4Cpiy2cuAw8Cs","gps":{"poster":[{"lat":37.59769166666667,"lng":126.92553611111111},{"lat":37.59767222222222,"lng":126.92526944444445},{"lat":37.596986111111114,"lng":126.92655277777779},{"lat":37.597747222222225,"lng":126.925925},{"lat":37.59713333333334,"lng":126.92659722222223},{"lat":37.59754166666667,"lng":126.92665000000001},{"lat":37.59762222222223,"lng":126.92595},{"lat":37.597725000000004,"lng":126.925475},{"lat":37.597855555555554,"lng":126.92615555555557},{"lat":37.597875,"lng":126.92623055555556},{"lat":37.59773333333334,"lng":126.92610277777779},{"lat":37.59758055555556,"lng":126.92540833333334},{"lat":37.597033333333336,"lng":126.92590277777778},{"lat":37.59770277777778,"lng":126.92649166666668},{"lat":37.59732777777778,"lng":126.925775},{"lat":37.59782777777778,"lng":126.9256888888889},{"lat":37.59715277777778,"lng":126.92652777777778},{"lat":37.597225,"lng":126.92611666666667},{"lat":37.59776666666667,"lng":126.92591111111112},{"lat":37.597775000000006,"lng":126.92580277777778}],"banner":[]}},{"name":"응암대주파크빌","addr":"서울 은평구 응암동 669-1","addrClean":"서울 은평구 응암동 669-1","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":10,"bQty":0,"postDate":"2026년 12월 2일 11시 38분","note":"10장/55000원/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1AqqpRm-_u9HMigTebnxAX8vSZJGMgHN6=w1200","https://lh3.googleusercontent.com/d/1knKIxE8MIJ5XDw-vYhSDXhLjEdRY6jNj=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1mI4pOWKEaUkQw8L_8b5yk-sIbuvyB_77","gps":{"poster":[{"lat":37.586175000000004,"lng":126.92352222222223}],"banner":[]}},{"name":"응암경남","addr":"서울 은평구 응암동 714","addrClean":"서울 은평구 응암동 714","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 12시 16분","note":"8장/30000원/입금증/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1e6M2zgcDAsN1616IVzM3CfFP1ceKyhbz=w1200","https://lh3.googleusercontent.com/d/1IGfAVjKOCaxsOJxj99ZEJ_TZuOcsRvVE=w1200","https://lh3.googleusercontent.com/d/1PCqxD06O0Oa7PyzbfPwccLSSVJdAtzWN=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1hjv2reZCHcz5ViFJGfvZojF-0p_4e6aY","gps":{"poster":[{"lat":37.583419444444445,"lng":126.92114166666667},{"lat":37.58330277777778,"lng":126.92093611111112}],"banner":[]}},{"name":"응암동금호","addr":"서울 은평구 응암동 739","addrClean":"서울 은평구 응암동 739","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 13시 07분","note":"8장/33000원/관리실 게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1kBpFUaYi1_7rXDJk5zy25VGIR5J533Ao=w1200","https://lh3.googleusercontent.com/d/10FLoArQuKeE_YzH369Yf4wcgDe1RiKwN=w1200"],"driveUrl":"https://drive.google.com/drive/folders/18NQrvYD4CmKQwInJUI9NYOlyTilwV1KJ","gps":{"poster":[{"lat":37.59968888888889,"lng":126.92188888888889},{"lat":37.59930555555556,"lng":126.92253055555555}],"banner":[]}},{"name":"경향렉스빌","addr":"서울 은평구 응암동 96-28","addrClean":"서울 은평구 응암동 96-28","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":4,"bQty":0,"postDate":"2026년 12월 2일 13시 48분","note":"4장/30000원/입금증/직접게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/13vU8jGIO3OHtFiJLZuILG3hzX3s2bfEY=w1200","https://lh3.googleusercontent.com/d/1LxezUwtRLPIsh4vkzip1BJlyHcFIBi4g=w1200","https://lh3.googleusercontent.com/d/1_hLs8LPuV2z63X4OAw_Of8DfML7-ztg6=w1200","https://lh3.googleusercontent.com/d/1AFRRSsln4za_hBlqoYZMVMTDHaXeWqCC=w1200","https://lh3.googleusercontent.com/d/1W-Jl13RbB5EsbFaqWrliy48hw4l6t4M0=w1200"],"driveUrl":"https://drive.google.com/drive/folders/15hp7et23QOZtdahpexX_nnrTyJJ8yGvG","gps":{"poster":[{"lat":37.60073888888889,"lng":126.92611666666667},{"lat":37.60069722222222,"lng":126.92609444444444},{"lat":37.60072777777778,"lng":126.92614722222223},{"lat":37.60073888888889,"lng":126.92607222222223},{"lat":37.601080555555555,"lng":126.92559166666668}],"banner":[]}},{"name":"수색자이2단지","addr":"서울 은평구 증산동 223-28","addrClean":"서울 은평구 증산동 223-28","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":6,"bQty":0,"postDate":"2026년 12월 2일 10시 18분","note":"6장/55000원/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1ooXthE8ml1mhzUrj4YJpkV4uyeLcwnvV=w1200","https://lh3.googleusercontent.com/d/1kAqO5PetlsKo3MX50PSiC2bz1FR-2t9n=w1200","https://lh3.googleusercontent.com/d/1dlEGZbpnlhI_Gy2Rokp9k80DKa_GPGvv=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1w6ak1S6T8iN4c3Gox38txh_P5ildXeIm","gps":{"poster":[{"lat":37.57896111111111,"lng":126.89970277777779},{"lat":37.578922222222225,"lng":126.89953611111112},{"lat":37.57896666666667,"lng":126.89951388888889}],"banner":[]}},{"name":"증산우방","addr":"서울 은평구 증산동 244","addrClean":"서울 은평구 증산동 244","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":10,"bQty":0,"postDate":"2026년 12월 2일 10시 43분","note":"10장/33000원","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1gPFFQiPZl66kQFmBa0jN-yWLauGS7Tcu=w1200","https://lh3.googleusercontent.com/d/1iOYfE9bko7_4mB9pMoATb8OVfa9Td9ju=w1200","https://lh3.googleusercontent.com/d/1Qo5y4mt-D2jM-xoKJfoP24OlqDV-zjpr=w1200","https://lh3.googleusercontent.com/d/1ghE4jw0Wd49KDdtNbUoRvlXuSY0IkqKG=w1200","https://lh3.googleusercontent.com/d/1OhmOQAUuisRJu1U0SWhJdbUxkuDkTLzo=w1200","https://lh3.googleusercontent.com/d/1taLuy4_ehje8VVQ42k5W544FPqMNLDxH=w1200","https://lh3.googleusercontent.com/d/1PdsWBDrGXgOe-QAuye6ELwh8TdujoOGf=w1200","https://lh3.googleusercontent.com/d/1_MRF00U62ZRIupusfsYEJrlhqckYaClr=w1200","https://lh3.googleusercontent.com/d/14yCnlPLdGIRUjR4w1A9bYD42RrfV-dOQ=w1200","https://lh3.googleusercontent.com/d/1zGEC4J1uyC9CaHhtBf13rQMoJVvc_zi9=w1200","https://lh3.googleusercontent.com/d/1BHZGkf38vVPxGX4uRIgO5q8wwdaXxOZT=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1keGaHPYbUdFr2jY789XydJvAUU5KAZDT","gps":{"poster":[{"lat":37.58213888888889,"lng":126.90376944444445},{"lat":37.58211388888889,"lng":126.90309166666667},{"lat":37.58175277777778,"lng":126.90265555555555},{"lat":37.581272222222225,"lng":126.90234444444445},{"lat":37.58226666666667,"lng":126.90341111111111},{"lat":37.582275,"lng":126.90375555555556},{"lat":37.582302777777784,"lng":126.90358055555556},{"lat":37.58134166666667,"lng":126.90255833333335},{"lat":37.58163888888889,"lng":126.90316111111112},{"lat":37.58171111111111,"lng":126.90310555555556},{"lat":37.58173333333334,"lng":126.90357222222222}],"banner":[]}},{"name":"증산월드빌","addr":"서울 은평구 증산동 250","addrClean":"서울 은평구 증산동 250","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":6,"bQty":0,"postDate":"2026년 12월 2일 11시 05분","note":"4장/30000/지류영수증/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1mjkjKIuFYcblg-0FvFcudA2srUeFZOkR=w1200","https://lh3.googleusercontent.com/d/1P0xopIsCZGng_LNQHNCVc6hZh2LfVauG=w1200","https://lh3.googleusercontent.com/d/13_IIcjQiErq9jMBXhSixezfTWWhvj1q0=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1dGNmCM4yDQPe19Mv9CjrXUjxEMM_mcAg","gps":{"poster":[{"lat":37.58601388888889,"lng":126.91121666666668},{"lat":37.58611666666667,"lng":126.91137777777779}],"banner":[]}},{"name":"문영마운틴","addr":"서울 은평구 증산동 254","addrClean":"서울 은평구 증산동 254","region":"서울","regionOrd":1,"subAddr":"은평구","pQty":8,"bQty":0,"postDate":"2026년 12월 2일 11시 20분","note":"4장/30000/입금증/관리실게시","isDone":true,"photos":["https://lh3.googleusercontent.com/d/1XZ_J90gwmUF8FE26RGHUGetUHKG4A7ln=w1200","https://lh3.googleusercontent.com/d/1CY-YcmeGzmmZfeb903HzBmdErOfbUODu=w1200","https://lh3.googleusercontent.com/d/1JlrMU8W95Z1xRSML6ha5-43jX2BMk6T4=w1200"],"driveUrl":"https://drive.google.com/drive/folders/1eKfAFGrIW5Dzln3QqovCZ7kFxboSBoe8","gps":{"poster":[{"lat":37.58744444444444,"lng":126.90766944444445},{"lat":37.58742222222222,"lng":126.90747777777779}],"banner":[]}}]};
+window.fetch = function(){
+  return Promise.resolve({
+    json: function(){ return Promise.resolve(window.__INITIAL_REPORT_DATA__); },
+    text: function(){ return Promise.resolve(JSON.stringify(window.__INITIAL_REPORT_DATA__)); }
+  });
+};
+var WEB_APP_URL = "";
+var CAMP_KEY = "신원_마포 아파트게시판광고";
+var NAVER_CLIENT_ID = "gcvbnnigi1";
+var AUTO_REFRESH_SEC = 300;
+
+function escHtml(s){if(!s)return"";return s.toString().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+// 인쇄용 모드: URL에 ?print=1 이 있으면 학교당 사진 4장으로 제한 + eager 로드
+try{window._printMode=(new URLSearchParams(location.search)).get("print")==="1";}catch(e){window._printMode=false;}
+if(window._printMode){
+  document.documentElement.classList.add("print-mode");
+  document.body&&document.body.classList.add("print-mode");
+  document.addEventListener("DOMContentLoaded",function(){
+    var b=document.getElementById("printBanner");if(!b)return;
+    b.style.display="flex";
+    b.innerHTML='<div style="flex:1;min-width:240px"><div style="font-size:14px;font-weight:700;color:#1E3F75;margin-bottom:4px">📄 인쇄용 보고서 모드</div><div style="font-size:12px;color:#374151;line-height:1.5">학교당 사진을 <b>대표 8장</b>으로 제한해 PDF 저장이 빨라지도록 구성했습니다. 전체 사진은 일반 보고서 화면에서 확인 가능합니다.</div></div><button onclick="window.print()" style="display:inline-flex;align-items:center;gap:8px;background:#0D1B3E;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:inherit;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>인쇄 / PDF 저장 (Ctrl+P)</button>';
+  });
+}
+function openPrintMode(){
+  try{var u=new URL(location.href);u.searchParams.set("print","1");window.open(u.toString(),"_blank");}
+  catch(e){window.open(location.href+(location.search?"&":"?")+"print=1","_blank");}
+}
+// 인쇄 직전 lazy 사진 강제 로드 (Ctrl+P / 메뉴 인쇄 대응)
+window.addEventListener("beforeprint",function(){
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.loading="eager";});
+});
+
+function loadReportData(){
+  fetch(WEB_APP_URL+"?action=report_data&camp="+encodeURIComponent(CAMP_KEY))
+  .then(function(r){return r.json()})
+  .then(function(json){
+    if(json.status!=="ok"){showError(json.message||"데이터 로딩 실패");return}
+    renderReport(json);
+  })
+  .catch(function(err){showError("네트워크 오류: "+err.message)})
+}
+
+function showError(msg){
+  document.getElementById("reportContent").innerHTML=
+    '<div class="error-wrap"><div style="font-size:48px;margin-bottom:16px">⚠️</div>'
+    +'<div style="font-size:16px;font-weight:700">'+escHtml(msg)+'</div>'
+    +'<button class="refresh-btn" onclick="loadReportData()">다시 시도</button></div>';
+}
+
+function renderReport(data){
+  window._reportData=data;
+  var s=data.stats, schools=data.schools;
+  var mgrEl=document.getElementById("metaManager");if(data.manager){mgrEl.style.display="";document.getElementById("managerName").textContent="담당: "+data.manager;}else{mgrEl.style.display="";document.getElementById("managerName").textContent="좋은광고연구소";}
+  if(data.updatedAt){var updEl=document.getElementById("metaUpdated");updEl.style.display="";document.getElementById("updatedText").textContent="업데이트: "+data.updatedAt;}
+  var schoolsEl=document.getElementById("metaSchools");if(schoolsEl)schoolsEl.textContent=s.totalSchools+"개교 ("+s.regionText+")";
+  var h="";
+  h+='<div class="kpi-grid fade-in">';
+  h+='<div class="kpi-card schools"><div class="kpi-value">'+s.totalSchools+'</div><div class="kpi-label">대상 학교</div></div>';
+  h+='<div class="kpi-card poster"><div class="kpi-value">'+s.totalPoster+'</div><div class="kpi-label">포스터 (장)</div><div class="kpi-sub">완료 '+s.donePoster+' / 잔여 '+(s.totalPoster-s.donePoster)+'</div></div>';
+  h+='<div class="kpi-card banner"><div class="kpi-value">'+s.totalBanner+'</div><div class="kpi-label">현수막 (장)</div><div class="kpi-sub">완료 '+s.doneBanner+' / 잔여 '+(s.totalBanner-s.doneBanner)+'</div></div>';
+  h+='<div class="kpi-card progress"><div class="kpi-value">'+s.pct+'%</div><div class="kpi-label">진행률</div><div class="kpi-sub">'+s.doneSchools+'/'+s.totalSchools+'개교 완료</div></div>';
+  h+='</div>';
+  h+='<div class="progress-section fade-in" style="animation-delay:0.1s"><div class="progress-bar-wrap">';
+  h+='<div class="progress-header"><span class="progress-title">전체 진행 현황</span><span class="progress-pct">'+s.pct+'%</span></div>';
+  h+='<div class="progress-track"><div class="progress-fill" style="width:'+s.pct+'%"></div></div>';
+  h+='<div class="progress-detail"><span><span class="dot dot-done"></span>완료 '+s.doneSchools+'개교</span>';
+  h+='<span><span class="dot dot-remain"></span>잔여 '+s.remainSchools+'개교</span>';
+  h+='<span style="margin-left:auto;color:var(--text-secondary)">최종 업데이트 : '+data.updatedAt+'</span></div></div></div>';
+  var campDriveUrlSaved=data.campDriveUrl||"";
+  h+='<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap">';
+  if(campDriveUrlSaved){
+    h+='<a href="'+campDriveUrlSaved+'" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm);transition:opacity 0.15s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>전체 원본 사진 다운로드</a>';
+  }
+  if(!window._printMode){
+    h+='<button class="no-print" onclick="openPrintMode()" style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;color:#0D1B3E;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid #0D1B3E;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-sm);transition:opacity 0.15s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>인쇄용 보고서 (PDF용)</button>';
+  }
+  h+='</div>';
+  var gpsPoints=[];
+  for(var gi=0;gi<schools.length;gi++){
+    var gd=schools[gi].gps;
+    if(gd){
+      var pts=gd.poster||[];
+      for(var gj=0;gj<pts.length;gj++){
+        if(pts[gj].lat&&pts[gj].lng&&schools[gi].isDone)gpsPoints.push({name:schools[gi].name,lat:pts[gj].lat,lng:pts[gj].lng});
+      }
+    }
+  }
+  if(gpsPoints.length>0 && !window._printMode){
+    h+='<div class="section fade-in" style="animation-delay:0.11s"><div class="section-title">부착 위치 현황</div>';
+    h+='<div style="margin:0 16px 14px;padding:14px 16px;background:#FFF8E1;border:1px solid #FFE0B2;border-left:4px solid #E6940A;border-radius:8px;display:flex;gap:12px;align-items:flex-start">';
+    h+='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6940A" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+    h+='<div style="flex:1;font-size:13px;line-height:1.6;color:#7A5A00"><b style="display:block;font-size:13px;font-weight:800;color:#0D1B3E;margin-bottom:4px">부착 위치 현황 — 시범 운영 안내</b>본 지도는 현재 시범 운영 단계로, 일부 학교의 GPS 정보가 수집되지 않을 수 있는 점 양해 부탁드립니다. 정확한 부착 현장은 아래 <b>학교별 상세 사진</b>을 참고해 주시기 바라며, 지속적인 시스템 안정화를 통해 모든 학교의 위치 정보를 제공할 수 있도록 개선해 나가겠습니다.</div>';
+    h+='</div>';
+    h+='<div class="map-wrap" style="padding:0 16px 16px"><div id="reportMap" style="width:100%;height:520px;border-radius:12px;border:1px solid var(--border);overflow:hidden"></div>';
+    h+='<div style="margin-top:10px;padding:10px 14px;background:#D4EDDA;border:1px solid #D4EDDA;border-radius:8px;font-size:12px;color:#0EA47A;display:flex;align-items:center;gap:8px">';
+    h+='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0EA47A" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>';
+    h+='GPS 및 사진은 1시간 간격으로 자동 업데이트 됩니다.<br><span style="color:#6B7280;font-weight:500">실내 깊은곳에서는 GPS가 수집되지 않습니다.</span>';
+    h+='</div></div></div>';
+  }
+  h+='<div class="section fade-in" style="animation-delay:0.12s"><div class="section-title">전체 학교 요약</div>';
+  h+='<div class="summary-table-wrap"><div style="overflow-x:auto"><table class="summary-table">';
+  h+='<thead><tr><th>No.</th><th>학교이름</th><th>주소</th><th>포스터</th><th>현수막</th><th>부착일시</th><th>상태</th><th>부착장소 및 특이사항</th></tr></thead><tbody>';
+  var SVG_DONE='<span class="school-status status-done" style="display:inline-flex;font-size:12px;padding:2px 8px"><svg width="12" height="12" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#0EA47A"/><path d="M7 11l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</span>';
+  var SVG_PENDING='<span class="school-status status-pending" style="display:inline-flex;font-size:12px;padding:2px 8px"><svg width="12" height="12" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#D1D5DB" stroke-width="2"/></svg>대기</span>';
+  for(var i=0;i<schools.length;i++){
+    var sc=schools[i];
+    var pq=typeof sc.pQty==="number"&&sc.pQty>0?sc.pQty:"-";
+    var bq=typeof sc.bQty==="number"&&sc.bQty>0?sc.bQty:"-";
+    var dateCell=sc.postDate?'<td class="date-text">'+escHtml(sc.postDate)+'</td>':'<td style="color:var(--text-muted)">-</td>';
+    var noteText=sc.note||"";
+    var noteCell=noteText?'<td class="summary-note">'+escHtml(noteText)+'</td>':'<td class="summary-note" style="color:var(--text-muted)">-</td>';
+    h+='<tr><td>'+(i+1)+'</td><td><a href="#school-'+(i+1)+'" style="color:var(--accent);text-decoration:none;font-weight:700;cursor:pointer" onclick="event.preventDefault();var el=document.getElementById(\'school-'+(i+1)+'\');if(el)el.scrollIntoView({behavior:\'smooth\',block:\'center\'})">'+escHtml(sc.name)+'</a></td><td class="region-tag">'+escHtml(sc.region+" "+sc.subAddr)+'</td>';
+    h+='<td'+(pq!=="-"?' class="qty-poster"':"")+">"+pq+'</td>';
+    h+='<td'+(bq!=="-"?' class="qty-banner"':"")+">"+bq+'</td>';
+    h+=dateCell+'<td>'+(sc.isDone?SVG_DONE:SVG_PENDING)+'</td>'+noteCell+'</tr>';
+  }
+  h+='</tbody><tfoot><tr><td></td><td>합계 '+s.totalSchools+'개교</td><td></td><td class="qty-poster">'+s.totalPoster+'장</td><td class="qty-banner">'+s.totalBanner+'장</td><td></td><td></td><td></td></tr></tfoot></table></div></div>';
+  h+='</div>';
+  h+='<div class="section fade-in" style="animation-delay:0.15s"><div class="section-title">학교별 부착 결과</div>';
+  var curRegion="", regionCounts={};
+  for(var rc=0;rc<schools.length;rc++)regionCounts[schools[rc].region]=(regionCounts[schools[rc].region]||0)+1;
+  var doneRegionCounts={};
+  for(var drc=0;drc<schools.length;drc++){if(schools[drc].isDone)doneRegionCounts[schools[drc].region]=(doneRegionCounts[schools[drc].region]||0)+1;}
+  var TOGGLE_SVG='<svg class="card-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  for(var si=0;si<schools.length;si++){
+    var sc2=schools[si];
+    if(sc2.region!==curRegion){if(curRegion)h+='</div>';curRegion=sc2.region;h+='<div class="region-group"><div class="region-label">'+curRegion+' <span class="region-count">'+regionCounts[curRegion]+'개교 (완료 '+(doneRegionCounts[curRegion]||0)+')</span></div>'}
+    var numBg=sc2.isDone?"var(--accent)":"var(--text-muted)";
+    var statusHtml2=sc2.isDone?'<div class="school-status status-done"><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#0EA47A"/><path d="M7 11l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>완료</div>':'<div class="school-status status-pending"><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#D1D5DB" stroke-width="2"/></svg>대기</div>';
+    var qtyHtml2="";
+    if(sc2.pQty)qtyHtml2+='<div class="qty-item"><span class="qty-label">포스터</span><span class="qty-poster">'+sc2.pQty+'장</span></div>';
+    if(sc2.bQty)qtyHtml2+='<div class="qty-item"><span class="qty-label">현수막</span><span class="qty-banner">'+sc2.bQty+'장</span></div>';
+    var cardClass=sc2.isDone?"school-card card-done":"school-card card-pending";
+    var collapsed=sc2.isDone?"":"collapsed";
+    var toggleOpen=sc2.isDone?"open":"";
+    h+='<div id="school-'+(si+1)+'" class="'+cardClass+'">';
+    h+='<div class="school-card-header" onclick="toggleCard(this)"><div class="school-info"><div class="school-num" style="background:'+numBg+'">' +(si+1)+'</div><div><div class="school-name">'+escHtml(sc2.name)+'</div><div class="school-addr">'+escHtml(sc2.addr)+'</div></div></div><div class="header-qty">'+qtyHtml2+'</div>'+statusHtml2+TOGGLE_SVG+'</div>';
+    h+='<div class="card-body '+collapsed+'">';
+    if(sc2.isDone){
+      var noteText2=sc2.note||"";
+      h+='<div class="attach-info">';
+      if(sc2.postDate){h+='<div class="attach-info-item"><span class="attach-info-label">부착일시</span><span class="attach-info-value">'+escHtml(sc2.postDate)+'</span>';
+        h+='</div>';}
+      if(noteText2)h+='<div class="attach-info-item"><span class="attach-info-label">부착장소 및 특이사항</span><span class="attach-info-value">'+escHtml(noteText2)+'</span></div>';
+      h+='</div>';
+      var photos=sc2.photos||[];
+      if(photos.length>0){
+        var sc2GpsForLink=(sc2.gps&&sc2.gps.poster)||[];
+        h+='<div class="photo-section" style="padding-top:12px"><div class="photo-label" style="display:flex;align-items:center;gap:12px"><span>부착 사진</span>';
+        if(sc2GpsForLink.length>0)h+='<a href="javascript:void(0)" class="drive-link" onclick="event.stopPropagation();openSchoolMap(\''+escHtml(sc2.name)+'\','+JSON.stringify(sc2GpsForLink).replace(/"/g,"&quot;")+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>지도보기</a>';
+        h+='</div><div class="photo-grid">';
+        var maxPhotos=window._printMode?Math.min(photos.length,8):photos.length;
+        var loadingAttr=window._printMode?"eager":"lazy";
+        for(var pi=0;pi<maxPhotos;pi++){h+='<div class="photo-thumb" onclick="openLightbox(\''+photos[pi]+'\')"><img src="'+photos[pi]+'" alt="'+escHtml(sc2.name)+' 부착사진 '+(pi+1)+'" loading="'+loadingAttr+'" decoding="async" onerror="handleImgError(this)"></div>'}
+        h+='</div></div>';
+      }
+    } else {
+      h+='<div class="attach-info"><div class="attach-info-item"><span class="attach-info-label">상태</span><span class="attach-info-value" style="color:var(--text-muted)">부착 대기 중</span></div></div>';
+    }
+    h+='</div></div>';
+  }
+  if(curRegion)h+='</div>';
+  h+='</div>';
+  document.getElementById("reportContent").innerHTML=h;
+  if(gpsPoints.length>0&&typeof naver!=="undefined"&&naver.maps){
+    var mapEl=document.getElementById("reportMap");
+    if(mapEl){
+      var bounds=new naver.maps.LatLngBounds();
+      var map=new naver.maps.Map(mapEl,{center:new naver.maps.LatLng(36.5,127.5),zoom:7,zoomControl:false,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}});
+      (function addMapControls(){
+        mapEl.style.position="relative";
+        var btnStyle="position:absolute;right:10px;background:#fff;border:1px solid #D1D5DB;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.15);z-index:100;padding:0";
+        var fsBtn=document.createElement("button");fsBtn.type="button";fsBtn.title="전체화면";
+        fsBtn.style.cssText=btnStyle+";top:10px";
+        fsBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+        var fsExitSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>';
+        var fsEnterSvg=fsBtn.innerHTML;
+        fsBtn.onclick=function(){
+          var doc=document;
+          var isFs=doc.fullscreenElement||doc.webkitFullscreenElement;
+          if(isFs){var ex=doc.exitFullscreen||doc.webkitExitFullscreen;if(ex)ex.call(doc);}
+          else{var req=mapEl.requestFullscreen||mapEl.webkitRequestFullscreen;if(req)req.call(mapEl);else alert("전체화면 지원 안됨");}
+        };
+        function onFsChange(){
+          var isFs=document.fullscreenElement||document.webkitFullscreenElement;
+          fsBtn.innerHTML=isFs?fsExitSvg:fsEnterSvg;
+          setTimeout(function(){try{naver.maps.Event.trigger(map,"resize");}catch(e){}},200);
+        }
+        document.addEventListener("fullscreenchange",onFsChange);
+        document.addEventListener("webkitfullscreenchange",onFsChange);
+        mapEl.appendChild(fsBtn);
+        var locBtn=document.createElement("button");locBtn.type="button";locBtn.title="내 위치";
+        locBtn.style.cssText=btnStyle+";top:58px";
+        locBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>';
+        var myLocMarker=null;
+        locBtn.onclick=function(){
+          if(!navigator.geolocation){alert("이 브라우저는 위치 정보를 지원하지 않습니다");return;}
+          locBtn.disabled=true;locBtn.style.opacity="0.5";
+          navigator.geolocation.getCurrentPosition(function(pos){
+            var ll=new naver.maps.LatLng(pos.coords.latitude,pos.coords.longitude);
+            map.setCenter(ll);map.setZoom(15);
+            if(myLocMarker)myLocMarker.setMap(null);
+            var dot=document.createElement("div");
+            dot.style.cssText="width:16px;height:16px;background:#4A8ED6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(59,130,246,0.2),0 2px 6px rgba(0,0,0,0.3)";
+            myLocMarker=new naver.maps.Marker({position:ll,map:map,icon:{content:dot,anchor:new naver.maps.Point(8,8)},zIndex:999});
+            locBtn.disabled=false;locBtn.style.opacity="1";
+          },function(err){
+            alert("위치를 가져올 수 없습니다. 위치 권한을 확인해 주세요.");
+            locBtn.disabled=false;locBtn.style.opacity="1";
+          },{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+        };
+        mapEl.appendChild(locBtn);
+      })();
+      var activeInfoOverlay=null;
+      var allMarkerDots=[];
+      function getMarkerSize(z){return z<=7?10:z<=9?13:z<=11?16:18;}
+      for(var mi=0;mi<gpsPoints.length;mi++){
+        var pos=new naver.maps.LatLng(gpsPoints[mi].lat,gpsPoints[mi].lng);
+        bounds.extend(pos);
+        (function(pos2,name,map2){
+          var sz=getMarkerSize(map2.getZoom());
+          var color="#0EA47A";
+          var wrap=document.createElement("div");
+          wrap.style.cssText="width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer";
+          var dot=document.createElement("div");
+          dot.style.cssText="width:"+sz+"px;height:"+sz+"px;background:"+color+";border:2px solid #fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.35);transition:width .25s ease,height .25s ease";
+          wrap.appendChild(dot);
+          allMarkerDots.push(dot);
+          var marker=new naver.maps.Marker({position:pos2,map:map2,icon:{content:wrap,anchor:new naver.maps.Point(12,12)}});
+          var infoEl=document.createElement("div");
+          infoEl.style.cssText="padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.15)";
+          infoEl.textContent=name;
+          var infoOverlay=new naver.maps.Marker({position:pos2,map:map2,icon:{content:infoEl,anchor:new naver.maps.Point(0,30)},visible:false});
+          naver.maps.Event.addListener(marker,"click",function(e){if(activeInfoOverlay)activeInfoOverlay.setVisible(false);if(activeInfoOverlay===infoOverlay){activeInfoOverlay=null}else{infoOverlay.setVisible(true);activeInfoOverlay=infoOverlay}});
+        })(pos,gpsPoints[mi].name,map);
+      }
+      naver.maps.Event.addListener(map,"zoom_changed",function(){var ns=getMarkerSize(map.getZoom());for(var di=0;di<allMarkerDots.length;di++){allMarkerDots[di].style.width=ns+"px";allMarkerDots[di].style.height=ns+"px";}});
+      naver.maps.Event.addListener(map,"click",function(){if(activeInfoOverlay){activeInfoOverlay.setVisible(false);activeInfoOverlay=null}});
+      map.fitBounds(bounds);
+    }
+  }
+}
+
+function buildPlaceholder(text){
+  return '<div class="photo-thumb"><div class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>'+(text||"")+'</span></div></div>';
+}
+
+function openSchoolMap(name,gpsArr){
+  var existing=document.getElementById("schoolMapOverlay");
+  if(existing)existing.remove();
+  var overlay=document.createElement("div");
+  overlay.id="schoolMapOverlay";
+  overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)";
+  var popup=document.createElement("div");
+  popup.style.cssText="background:#fff;border-radius:16px;width:90vw;max-width:700px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3)";
+  var header=document.createElement("div");
+  header.style.cssText="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #E5E7EB";
+  var titleDiv=document.createElement("div");
+  titleDiv.style.cssText="font-size:14px;font-weight:800";
+  titleDiv.innerHTML=escHtml(name)+" <span style=\"color:#0EA47A;font-size:12px\">GPS "+gpsArr.length+"건</span>";
+  var closeBtn=document.createElement("button");
+  closeBtn.textContent="\u2715";
+  closeBtn.style.cssText="background:none;border:none;font-size:20px;cursor:pointer;color:#9CA3AF;padding:4px";
+  closeBtn.addEventListener("click",function(){var el=document.getElementById("schoolMapOverlay");if(el)el.remove()});
+  header.appendChild(titleDiv);
+  header.appendChild(closeBtn);
+  var mapDiv=document.createElement("div");
+  mapDiv.style.cssText="width:100%;height:520px";
+  popup.appendChild(header);
+  popup.appendChild(mapDiv);
+  overlay.appendChild(popup);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.remove()});
+  document.body.appendChild(overlay);
+  var map=new naver.maps.Map(mapDiv,{center:new naver.maps.LatLng(gpsArr[0].lat,gpsArr[0].lng),zoom:15});
+  var bounds=new naver.maps.LatLngBounds();
+  for(var i=0;i<gpsArr.length;i++){
+    var pos=new naver.maps.LatLng(gpsArr[i].lat,gpsArr[i].lng);
+    bounds.extend(pos);
+    var el=document.createElement("div");
+    el.style.cssText="width:16px;height:16px;background:#0EA47A;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.3)";
+    new naver.maps.Marker({position:pos,map:map,icon:{content:el,anchor:new naver.maps.Point(8,8)}});
+  }
+  if(gpsArr.length>1)map.fitBounds(bounds);
+  var labelEl=document.createElement("div");
+  labelEl.style.cssText="padding:4px 10px;font-size:11px;font-weight:700;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.1)";
+  labelEl.textContent=name+" ("+gpsArr.length+"건)";
+  new naver.maps.Marker({position:new naver.maps.LatLng(gpsArr[0].lat,gpsArr[0].lng),map:map,icon:{content:labelEl,anchor:new naver.maps.Point(0,30)}});
+}
+
+function handleImgError(img){
+  var src=img.src;
+  var idMatch=src.match(/\/d\/([^=\/]+)/) || src.match(/[?&]id=([^&]+)/);
+  if(idMatch&&!img.dataset.retried){
+    img.dataset.retried="1";
+    img.src="https://drive.google.com/thumbnail?id="+idMatch[1]+"&sz=w1200";
+    return;
+  }
+  // v3.9.7: 재시도도 실패 → Drive에서 삭제된 사진이므로 썸네일 자체를 제거 + 번호 재카운트
+  try{
+    var thumb=img.closest(".photo-thumb");
+    var grid=thumb&&thumb.parentNode;
+    if(thumb)thumb.remove();
+    if(grid){
+      var remaining=grid.querySelectorAll(".photo-thumb img");
+      for(var i=0;i<remaining.length;i++){
+        var alt=remaining[i].alt||"";
+        remaining[i].alt=alt.replace(/\s\d+$/," "+(i+1));
+      }
+      if(remaining.length===0){var sec=grid.closest(".photo-section");if(sec)sec.style.display="none";}
+    }
+  }catch(e){}
+}
+function toggleCard(headerEl){
+  var card=headerEl.parentElement;
+  var body=card.querySelector(".card-body");
+  var toggle=headerEl.querySelector(".card-toggle");
+  if(body.classList.contains("collapsed")){
+    body.classList.remove("collapsed");
+    body.style.maxHeight=body.scrollHeight+"px";
+    if(toggle)toggle.classList.add("open");
+    setTimeout(function(){body.style.maxHeight="none"},350);
+  } else {
+    body.style.maxHeight=body.scrollHeight+"px";
+    body.offsetHeight;
+    body.classList.add("collapsed");
+    if(toggle)toggle.classList.remove("open");
+  }
+}
+function openLightbox(src){var lb=document.getElementById("lightbox");document.getElementById("lightbox-img").src=src;lb.classList.add("show");document.body.style.overflow="hidden"}
+function closeLightbox(){document.getElementById("lightbox").classList.remove("show");document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox()});
+
+loadReportData();
+if(!window._printMode){setInterval(loadReportData, AUTO_REFRESH_SEC * 1000);}
+
+</script>
+</body></html>
